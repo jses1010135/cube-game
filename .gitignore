@@ -1,0 +1,8 @@
+[Ll]ibrary/
+[Ll]ogs/
+[Tt]emp/
+[Oo]bj/
+[Uu]serSettings/
+[Bb]uild/
+*.csproj
+*.sln

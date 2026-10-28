@@ -1,0 +1,48 @@
+namespace CubeRhythm.Contracts
+{
+    /// <summary>對局階段。<c>Result</c> 時模擬步停止。</summary>
+    public enum GamePhase
+    {
+        Playing = 0,
+        Boss = 1,
+        Result = 2,
+        Menu = 3
+    }
+
+    /// <summary>主角燈號與敵人顏色共用的顏色列舉。敵人不會是 <c>None</c>。</summary>
+    public enum LightColor
+    {
+        None,
+        Red,
+        Green
+    }
+
+    /// <summary>同一條線上的兩個高度。</summary>
+    public enum Lane
+    {
+        Low,
+        High
+    }
+
+    public enum EnemyShape
+    {
+        Triangle,
+        Circle,
+        Rect
+    }
+
+    /// <summary><c>Left</c> 表示這一模擬步世界 X 減少。</summary>
+    public enum MobHeading
+    {
+        Left,
+        Right
+    }
+
+    public enum BossMotion
+    {
+        Telegraph,
+        Dash,
+        Return,
+        Cooldown
+    }
+}

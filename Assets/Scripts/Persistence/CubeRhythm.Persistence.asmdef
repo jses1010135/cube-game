@@ -1,0 +1,16 @@
+{
+    "name": "CubeRhythm.Persistence",
+    "rootNamespace": "CubeRhythm.Persistence",
+    "references": [
+        "CubeRhythm.Contracts"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

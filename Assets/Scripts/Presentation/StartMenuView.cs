@@ -1,0 +1,225 @@
+using CubeRhythm.Application;
+using CubeRhythm.Contracts;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace CubeRhythm.Presentation
+{
+    /// <summary>
+    /// C-24、FR-12。開始介面：開始、設定、退出遊戲。風格與暫停介面相同（DEC-57）。
+    /// 設定頁可切換顏色鍵：方向鍵左右，或 A／D（DEC-58）。
+    /// </summary>
+    public sealed class StartMenuView : MonoBehaviour
+    {
+        [SerializeField] private GameSessionController session;
+        [SerializeField] private GameObject menuPanel;
+        [SerializeField] private GameObject settingsPanel;
+        private Text _inputLabel;
+
+        /// <summary>
+        /// DEC-59。場景載入、各物件 Awake 之後、Controller.Start 切到 Menu 之前補上開始介面，
+        /// 不依賴場景裡有沒有 PauseView 或 ProjectBuilder 有沒有重跑。
+        /// </summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void EnsureAfterSceneLoad()
+        {
+            Ensure(Object.FindAnyObjectByType<GameSessionController>());
+        }
+
+        public static void Ensure(GameSessionController controller)
+        {
+            if (controller == null || Object.FindAnyObjectByType<StartMenuView>() != null)
+            {
+                return;
+            }
+
+            Canvas canvas = Object.FindAnyObjectByType<Canvas>();
+            if (canvas == null)
+            {
+                Debug.LogWarning("StartMenuView: 場景沒有 Canvas，無法建立開始介面。");
+                return;
+            }
+
+            var go = new GameObject("StartMenu", typeof(RectTransform));
+            var rt = go.GetComponent<RectTransform>();
+            rt.SetParent(canvas.rootCanvas.transform, false);
+            rt.SetAsLastSibling();
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = Vector2.zero;
+            rt.offsetMax = Vector2.zero;
+            var view = go.AddComponent<StartMenuView>();
+            view.Bind(controller);
+        }
+
+        public void Bind(GameSessionController controller)
+        {
+            if (session != null)
+            {
+                session.PhaseChanged -= OnPhaseChanged;
+            }
+
+            session = controller;
+            if (isActiveAndEnabled && session != null)
+            {
+                session.PhaseChanged += OnPhaseChanged;
+                OnPhaseChanged(session.Phase);
+            }
+        }
+
+        public void Configure(GameSessionController controller, GameObject menu, GameObject settings)
+        {
+            session = controller;
+            menuPanel = menu;
+            settingsPanel = settings;
+        }
+
+        private void Awake()
+        {
+            if (menuPanel == null)
+            {
+                Build(GetComponent<RectTransform>());
+            }
+        }
+
+        private void OnEnable()
+        {
+            if (session != null)
+            {
+                session.PhaseChanged += OnPhaseChanged;
+                OnPhaseChanged(session.Phase);
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (session != null)
+            {
+                session.PhaseChanged -= OnPhaseChanged;
+            }
+        }
+
+        private void OnPhaseChanged(GamePhase phase)
+        {
+            bool show = phase == GamePhase.Menu;
+            if (!show && settingsPanel != null)
+            {
+                settingsPanel.SetActive(false);
+            }
+
+            if (menuPanel != null && menuPanel.activeSelf != show)
+            {
+                menuPanel.SetActive(show);
+            }
+        }
+
+        private void Build(RectTransform root)
+        {
+            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            menuPanel = CreateOverlay(root, "Menu", font, out RectTransform menu);
+            CreateCaption(menu, font, "方塊節奏");
+            CreateButton(menu, font, "開始", new Vector2(0f, 40f), () => session?.StartNew());
+            CreateButton(menu, font, "設定", new Vector2(0f, -20f), ShowSettings);
+#if !UNITY_WEBGL
+            // 瀏覽器不能結束程式，網頁版不放退出鈕（DEC-61）。
+            CreateButton(menu, font, "退出遊戲", new Vector2(0f, -80f), () => session?.Quit());
+#endif
+
+            settingsPanel = CreateOverlay(root, "Settings", font, out RectTransform settings);
+            CreateCaption(settings, font, "設定");
+            _inputLabel = CreateButton(settings, font, ColorKeySettings.ButtonLabel(), new Vector2(0f, 0f), ToggleColorKeys);
+            CreateButton(settings, font, "返回", new Vector2(0f, -70f), ShowMenu);
+            settingsPanel.SetActive(false);
+            menuPanel.SetActive(false);
+        }
+
+        private void ToggleColorKeys()
+        {
+            ColorKeySettings.Toggle();
+            if (_inputLabel != null)
+            {
+                _inputLabel.text = ColorKeySettings.ButtonLabel();
+            }
+        }
+
+        private void ShowSettings()
+        {
+            if (menuPanel != null) menuPanel.SetActive(false);
+            if (settingsPanel != null) settingsPanel.SetActive(true);
+        }
+
+        private void ShowMenu()
+        {
+            if (settingsPanel != null) settingsPanel.SetActive(false);
+            if (menuPanel != null && session != null && session.Phase == GamePhase.Menu)
+            {
+                menuPanel.SetActive(true);
+            }
+        }
+
+        private static GameObject CreateOverlay(RectTransform parent, string name, Font font, out RectTransform panel)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            panel = go.GetComponent<RectTransform>();
+            panel.SetParent(parent, false);
+            panel.anchorMin = Vector2.zero;
+            panel.anchorMax = Vector2.one;
+            panel.offsetMin = Vector2.zero;
+            panel.offsetMax = Vector2.zero;
+            var image = go.AddComponent<Image>();
+            Color backdrop = Palette.CameraClear;
+            backdrop.a = 0.94f;
+            image.color = backdrop;
+            return go;
+        }
+
+        private static void CreateCaption(RectTransform parent, Font font, string label)
+        {
+            var go = new GameObject("Caption", typeof(RectTransform));
+            var rt = go.GetComponent<RectTransform>();
+            rt.SetParent(parent, false);
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(300f, 40f);
+            rt.anchoredPosition = new Vector2(0f, 70f);
+            var text = go.AddComponent<Text>();
+            text.font = font;
+            text.fontSize = 24;
+            text.alignment = TextAnchor.MiddleCenter;
+            text.color = Palette.HudText;
+            text.text = label;
+            text.raycastTarget = false;
+        }
+
+        private static Text CreateButton(RectTransform parent, Font font, string label, Vector2 position, UnityEngine.Events.UnityAction onClick)
+        {
+            var go = new GameObject(label, typeof(RectTransform));
+            var rt = go.GetComponent<RectTransform>();
+            rt.SetParent(parent, false);
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(220f, 48f);
+            rt.anchoredPosition = position;
+            var image = go.AddComponent<Image>();
+            image.color = Palette.RestartButton;
+            var button = go.AddComponent<Button>();
+            button.targetGraphic = image;
+            button.onClick.AddListener(onClick);
+            var textGo = new GameObject("Label", typeof(RectTransform));
+            var textRt = textGo.GetComponent<RectTransform>();
+            textRt.SetParent(rt, false);
+            textRt.anchorMin = Vector2.zero;
+            textRt.anchorMax = Vector2.one;
+            textRt.offsetMin = Vector2.zero;
+            textRt.offsetMax = Vector2.zero;
+            var text = textGo.AddComponent<Text>();
+            text.font = font;
+            text.fontSize = 16;
+            text.alignment = TextAnchor.MiddleCenter;
+            text.color = Palette.RestartText;
+            text.text = label;
+            text.raycastTarget = false;
+            return text;
+        }
+    }
+}

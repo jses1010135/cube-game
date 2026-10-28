@@ -1,0 +1,8 @@
+﻿<Solution>
+  <Project Path="CubeRhythm.Application.csproj" />
+  <Project Path="CubeRhythm.Tests.csproj" />
+  <Project Path="CubeRhythm.Persistence.csproj" />
+  <Project Path="CubeRhythm.Presentation.csproj" />
+  <Project Path="CubeRhythm.Contracts.csproj" />
+  <Project Path="CubeRhythm.Editor.csproj" />
+</Solution>
