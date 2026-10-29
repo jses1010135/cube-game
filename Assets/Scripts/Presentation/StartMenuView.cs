@@ -181,7 +181,7 @@ namespace CubeRhythm.Presentation
             rt.anchorMin = new Vector2(0.5f, 0.5f);
             rt.anchorMax = new Vector2(0.5f, 0.5f);
             rt.sizeDelta = new Vector2(300f, 40f);
-            rt.anchoredPosition = new Vector2(0f, 70f);
+            rt.anchoredPosition = new Vector2(0f, 110f); // 下緣 90，與「開始」上緣 64 留 26
             var text = go.AddComponent<Text>();
             text.font = font;
             text.fontSize = 24;

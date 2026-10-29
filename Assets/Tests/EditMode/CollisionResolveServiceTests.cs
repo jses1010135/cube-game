@@ -44,13 +44,11 @@ namespace CubeRhythm.Tests
             Assert.IsFalse(o.PlayerHit);
             Assert.IsFalse(o.MobKilled);
             Assert.AreEqual(1, _spawner.Alive.Count);
-            Assert.IsFalse(mob.PendingReverse);
             Assert.AreEqual(MobHeading.Left, mob.Heading);
 
             mob.X = PlayerX - 200f;
             Resolve(Lane.Low, LightColor.None);
             Assert.AreEqual(MobHeading.Left, mob.Heading);
-            Assert.IsFalse(mob.PendingReverse);
         }
 
         [Test]
@@ -64,7 +62,6 @@ namespace CubeRhythm.Tests
             mob.X = PlayerX + 200f;
             Resolve(Lane.Low, LightColor.None);
             Assert.AreEqual(MobHeading.Right, mob.Heading);
-            Assert.IsFalse(mob.PendingReverse);
         }
 
         [Test]
@@ -81,7 +78,6 @@ namespace CubeRhythm.Tests
             Resolve(Lane.Low, LightColor.None);
             Assert.AreEqual(0, hits);
             Assert.AreEqual(MobHeading.Left, mob.Heading);
-            Assert.IsFalse(mob.PendingReverse);
             Assert.AreEqual(1, _spawner.Alive.Count);
         }
 

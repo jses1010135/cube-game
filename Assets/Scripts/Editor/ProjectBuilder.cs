@@ -103,7 +103,7 @@ namespace CubeRhythm.EditorTools
             for (int i = 0; i < count; i++)
             {
                 QualitySettings.SetQualityLevel(i, false);
-                QualitySettings.vSyncCount = 0;
+                QualitySettings.vSyncCount = 1;
             }
 
             QualitySettings.SetQualityLevel(current, false);

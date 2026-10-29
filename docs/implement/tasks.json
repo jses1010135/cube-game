@@ -1,0 +1,1126 @@
+{
+  "$schema": "./tasks.schema.json",
+  "phases": [
+    {
+      "id": "P0",
+      "name": "專案骨架"
+    },
+    {
+      "id": "P1",
+      "name": "契約"
+    },
+    {
+      "id": "P2",
+      "name": "純規則與存檔"
+    },
+    {
+      "id": "P3",
+      "name": "敵人、碰撞、BOSS"
+    },
+    {
+      "id": "P4",
+      "name": "對局迴圈"
+    },
+    {
+      "id": "P5",
+      "name": "世界表現"
+    },
+    {
+      "id": "P6",
+      "name": "介面"
+    },
+    {
+      "id": "P7",
+      "name": "總驗收"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T-P0-01",
+      "title": "校正 Player Settings",
+      "phase": "P0",
+      "dependsOn": [],
+      "spec": [
+        "§6.5",
+        "NFR-02",
+        "NFR-03"
+      ],
+      "decisions": [
+        "DEC-02",
+        "DEC-28",
+        "DEC-29",
+        "DEC-34",
+        "DEC-40"
+      ],
+      "cases": [],
+      "outputs": [
+        "ProjectSettings/ProjectSettings.asset",
+        "ProjectSettings/QualitySettings.asset"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。 設定由 `ProjectBuilder.ApplyProjectSettings()` 套用。"
+      ]
+    },
+    {
+      "id": "T-P0-02",
+      "title": "目錄與組件",
+      "phase": "P0",
+      "dependsOn": [],
+      "decisions": [
+        "DEC-21"
+      ],
+      "cases": [],
+      "outputs": [
+        "Assets/Scripts/Contracts/CubeRhythm.Contracts.asmdef",
+        "Assets/Scripts/Persistence/CubeRhythm.Persistence.asmdef",
+        "Assets/Scripts/Application/CubeRhythm.Application.asmdef",
+        "Assets/Scripts/Presentation/CubeRhythm.Presentation.asmdef",
+        "Assets/Tests/EditMode/CubeRhythm.Tests.asmdef"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 六個 asmdef 建立；六個組件以 Unity 6000.6.0f1 內附 Roslyn 離線編譯通過。"
+      ]
+    },
+    {
+      "id": "T-P0-03",
+      "title": "PlayfieldLayout",
+      "phase": "P0",
+      "dependsOn": [
+        "T-P0-02"
+      ],
+      "decisions": [
+        "DEC-03",
+        "DEC-04"
+      ],
+      "layout": "[04-介面版面對照.md](./04-介面版面對照.md) 第 2 節",
+      "cases": [],
+      "outputs": [
+        "Assets/Scripts/Application/PlayfieldLayout.cs",
+        "Assets/Settings/PlayfieldLayout.asset"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。 `PlayfieldLayout.cs` 的預設值即版面對照表；AT-A84 已通過。"
+      ]
+    },
+    {
+      "id": "T-P0-04",
+      "title": "Main 場景骨架",
+      "phase": "P0",
+      "dependsOn": [
+        "T-P0-02"
+      ],
+      "layout": "第 3、9 節",
+      "cases": [],
+      "outputs": [
+        "Assets/Scenes/Main.unity"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。"
+      ]
+    },
+    {
+      "id": "T-P0-05",
+      "title": "隨機縫",
+      "phase": "P0",
+      "dependsOn": [
+        "T-P0-02"
+      ],
+      "decisions": [
+        "DEC-22"
+      ],
+      "cases": [],
+      "outputs": [
+        "Assets/Scripts/Contracts/IRandomSource.cs",
+        "Assets/Scripts/Application/UnityRandomSource.cs",
+        "Assets/Tests/EditMode/TestSupport.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 `IRandomSource`、`UnityRandomSource`、測試用 `SequenceRandom` 完成。"
+      ]
+    },
+    {
+      "id": "T-P1-01",
+      "title": "GameTypes",
+      "phase": "P1",
+      "dependsOn": [
+        "T-P0-02"
+      ],
+      "spec": [
+        "§7.1，加上 [03](./03-模擬與規則.md) 第 3 節的四個列舉"
+      ],
+      "cases": [],
+      "outputs": [
+        "Assets/Scripts/Contracts/GameTypes.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 完成。"
+      ]
+    },
+    {
+      "id": "T-P1-02",
+      "title": "GameBalance 與量子",
+      "phase": "P1",
+      "dependsOn": [
+        "T-P0-02"
+      ],
+      "spec": [
+        "§7.3"
+      ],
+      "decisions": [
+        "DEC-27"
+      ],
+      "cases": [],
+      "outputs": [
+        "Assets/Scripts/Contracts/GameBalance.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 完成，含 `SimQuantum`。"
+      ]
+    },
+    {
+      "id": "T-P1-03",
+      "title": "五個介面",
+      "phase": "P1",
+      "dependsOn": [
+        "T-P1-01"
+      ],
+      "spec": [
+        "§7.1",
+        "§7.2"
+      ],
+      "cases": [],
+      "outputs": [
+        "Assets/Scripts/Contracts/IGameSession.cs",
+        "Assets/Scripts/Contracts/IPlayerCommand.cs",
+        "Assets/Scripts/Contracts/IScore.cs",
+        "Assets/Scripts/Contracts/ILife.cs",
+        "Assets/Scripts/Contracts/IHighScoreRepository.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 完成。"
+      ]
+    },
+    {
+      "id": "T-P2-01",
+      "title": "WorldSpeedService",
+      "phase": "P2",
+      "dependsOn": [
+        "T-P1-02"
+      ],
+      "spec": [
+        "§5.1",
+        "§5.2",
+        "FR-01",
+        "FR-06"
+      ],
+      "cases": [
+        "AT-A01",
+        "AT-A02",
+        "AT-A03",
+        "AT-A04",
+        "AT-A05",
+        "AT-A06",
+        "AT-A07"
+      ],
+      "outputs": [
+        "Assets/Scripts/Application/WorldSpeedService.cs",
+        "Assets/Tests/EditMode/WorldSpeedServiceTests.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式完成；所列 AT-A 案例在 Mono 替身執行器通過（DEC-42），待 Unity Test Runner 正式執行（T-P7-01）。"
+      ]
+    },
+    {
+      "id": "T-P2-02",
+      "title": "高度與燈號",
+      "phase": "P2",
+      "dependsOn": [
+        "T-P1-01",
+        "T-P1-02"
+      ],
+      "spec": [
+        "§5.1",
+        "§5.3",
+        "§5.7",
+        "FR-02",
+        "INV-01"
+      ],
+      "cases": [
+        "AT-A10",
+        "AT-A11",
+        "AT-A12",
+        "AT-A13",
+        "AT-A14",
+        "AT-A15",
+        "AT-A16",
+        "AT-A17"
+      ],
+      "outputs": [
+        "Assets/Scripts/Application/HeightSwitchController.cs",
+        "Assets/Scripts/Application/LightSignalController.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式完成；所列 AT-A 案例在 Mono 替身執行器通過（DEC-42），待 Unity Test Runner 正式執行（T-P7-01）。"
+      ]
+    },
+    {
+      "id": "T-P2-03",
+      "title": "生命與分數",
+      "phase": "P2",
+      "dependsOn": [
+        "T-P1-03"
+      ],
+      "spec": [
+        "§5.6",
+        "FR-07",
+        "FR-08",
+        "INV-04"
+      ],
+      "cases": [
+        "AT-A20",
+        "AT-A21",
+        "AT-A22",
+        "AT-A23"
+      ],
+      "outputs": [
+        "Assets/Scripts/Application/LifeService.cs",
+        "Assets/Scripts/Application/ScoreService.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式完成；所列 AT-A 案例在 Mono 替身執行器通過（DEC-42），待 Unity Test Runner 正式執行（T-P7-01）。"
+      ]
+    },
+    {
+      "id": "T-P2-04",
+      "title": "距離與公里",
+      "phase": "P2",
+      "dependsOn": [
+        "T-P1-02"
+      ],
+      "spec": [
+        "§5.5",
+        "§5.6",
+        "§5.7",
+        "FR-06",
+        "FR-07"
+      ],
+      "cases": [
+        "AT-A30",
+        "AT-A31",
+        "AT-A32",
+        "AT-A33",
+        "AT-A34",
+        "AT-A35"
+      ],
+      "outputs": [
+        "Assets/Scripts/Application/DistanceScoreService.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式完成；所列 AT-A 案例在 Mono 替身執行器通過（DEC-42），待 Unity Test Runner 正式執行（T-P7-01）。"
+      ]
+    },
+    {
+      "id": "T-P2-05",
+      "title": "HighScoreRepository",
+      "phase": "P2",
+      "dependsOn": [
+        "T-P1-02",
+        "T-P1-03"
+      ],
+      "spec": [
+        "§5.6",
+        "NFR-04",
+        "INV-06"
+      ],
+      "decisions": [
+        "DEC-32"
+      ],
+      "cases": [
+        "AT-A86",
+        "AT-A87"
+      ],
+      "outputs": [
+        "Assets/Scripts/Persistence/HighScoreRepository.cs",
+        "Assets/Tests/EditMode/HighScoreRepositoryTests.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式完成；所列 AT-A 案例在 Mono 替身執行器（PlayerPrefs 為記憶體替身）通過（DEC-42），待 Unity Test Runner 正式執行（T-P7-01）。"
+      ]
+    },
+    {
+      "id": "T-P3-01",
+      "title": "小怪資料與移動",
+      "phase": "P3",
+      "dependsOn": [
+        "T-P1-01",
+        "T-P1-02"
+      ],
+      "spec": [
+        "§5.2",
+        "FR-03",
+        "FR-05"
+      ],
+      "cases": [
+        "AT-A46",
+        "AT-A47"
+      ],
+      "outputs": [
+        "Assets/Scripts/Application/MobEnemy.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式完成；所列 AT-A 案例在 Mono 替身執行器通過（DEC-42），待 Unity Test Runner 正式執行（T-P7-01）。 2026-10-06 晚間依 DEC-07/08 v1.2 加入 `HasReversed`。2026-10-07 改為鏡頭左右緣持續折返 `ReverseAtCameraEdges`（DEC-52，AT-A48）。"
+      ]
+    },
+    {
+      "id": "T-P3-02",
+      "title": "碰撞結算",
+      "phase": "P3",
+      "dependsOn": [
+        "T-P2-02",
+        "T-P2-03",
+        "T-P3-01",
+        "T-P3-04"
+      ],
+      "dependsNote": "T-P2-02、T-P2-03、T-P3-01、T-P3-04 的 `BeginReturn` 與生命欄位",
+      "spec": [
+        "§3.2",
+        "§5.4",
+        "FR-04",
+        "FR-05",
+        "INV-05"
+      ],
+      "decisions": [
+        "DEC-07",
+        "DEC-13",
+        "DEC-39"
+      ],
+      "cases": [
+        "AT-A50",
+        "AT-A50c",
+        "AT-A51",
+        "AT-A52",
+        "AT-A53",
+        "AT-A54",
+        "AT-A55",
+        "AT-A56",
+        "AT-A57",
+        "AT-A58",
+        "AT-A59"
+      ],
+      "outputs": [
+        "Assets/Scripts/Application/CollisionResolveService.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式完成；所列 AT-A 案例在 Mono 替身執行器通過（DEC-42），待 Unity Test Runner 正式執行（T-P7-01）。 去向依 DEC-07 v1.1：穿過後反轉。 2026-10-06 晚間依 DEC-07 v1.2 改為只反轉一次（AT-A50c、A55c 通過）；依 DEC-47 失敗接觸小怪自扣 1 命消滅、`MobsConsumed` 不計分。"
+      ]
+    },
+    {
+      "id": "T-P3-03",
+      "title": "生成服務",
+      "phase": "P3",
+      "dependsOn": [
+        "T-P3-01",
+        "T-P0-05"
+      ],
+      "spec": [
+        "§5.5",
+        "FR-03",
+        "INV-02",
+        "INV-05"
+      ],
+      "decisions": [
+        "DEC-08",
+        "DEC-09"
+      ],
+      "cases": [
+        "AT-A40",
+        "AT-A41",
+        "AT-A42",
+        "AT-A43",
+        "AT-A44",
+        "AT-A45"
+      ],
+      "outputs": [
+        "Assets/Scripts/Application/EnemySpawnService.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式完成；所列 AT-A 案例在 Mono 替身執行器通過（DEC-42），待 Unity Test Runner 正式執行（T-P7-01）。"
+      ]
+    },
+    {
+      "id": "T-P3-04",
+      "title": "BOSS 狀態機",
+      "phase": "P3",
+      "dependsOn": [
+        "T-P1-02",
+        "T-P0-05"
+      ],
+      "spec": [
+        "§3.4",
+        "§5.2",
+        "§5.5",
+        "FR-06"
+      ],
+      "decisions": [
+        "DEC-06",
+        "DEC-11",
+        "DEC-12"
+      ],
+      "cases": [
+        "AT-A60",
+        "AT-A61",
+        "AT-A62",
+        "AT-A63",
+        "AT-A63c",
+        "AT-A64"
+      ],
+      "outputs": [
+        "Assets/Scripts/Application/BossEncounterController.cs",
+        "Assets/Scripts/Application/BossView.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式完成；所列 AT-A 案例在 Mono 替身執行器通過（DEC-42），待 Unity Test Runner 正式執行（T-P7-01）。"
+      ]
+    },
+    {
+      "id": "T-P4-01",
+      "title": "GameSimulation 與 SimClock",
+      "phase": "P4",
+      "dependsOn": [
+        "T-P2-01",
+        "T-P2-04",
+        "T-P3-02",
+        "T-P3-03",
+        "T-P3-04",
+        "T-P2-02",
+        "T-P2-03"
+      ],
+      "spec": [
+        "§2.2",
+        "§3.1",
+        "§3.3",
+        "§5.7",
+        "NFR-03"
+      ],
+      "decisions": [
+        "DEC-23",
+        "DEC-31"
+      ],
+      "cases": [
+        "AT-A70",
+        "AT-A71",
+        "AT-A72",
+        "AT-A80"
+      ],
+      "outputs": [
+        "Assets/Scripts/Application/GameSessionController.cs",
+        "Assets/Tests/EditMode/SimClockTests.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式完成；所列 AT-A 案例在 Mono 替身執行器通過（DEC-42），待 Unity Test Runner 正式執行（T-P7-01）。"
+      ]
+    },
+    {
+      "id": "T-P4-02",
+      "title": "Controller、開局、結束、重來",
+      "phase": "P4",
+      "dependsOn": [
+        "T-P4-01",
+        "T-P2-05"
+      ],
+      "spec": [
+        "§3.1",
+        "§5.6",
+        "§7.1",
+        "FR-08"
+      ],
+      "decisions": [
+        "DEC-05",
+        "DEC-14",
+        "DEC-26",
+        "DEC-30",
+        "DEC-37"
+      ],
+      "cases": [
+        "AT-A78",
+        "AT-A79",
+        "AT-A85"
+      ],
+      "outputs": [],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式完成；所列 AT-A 案例在 Mono 替身執行器通過（DEC-42），待 Unity Test Runner 正式執行（T-P7-01）。 「Console 沒有第二個 Update」併入 T-P7-02 檢查。"
+      ]
+    },
+    {
+      "id": "T-P4-03",
+      "title": "公里、欠戰、抑制的整合測試",
+      "phase": "P4",
+      "dependsOn": [
+        "T-P4-02"
+      ],
+      "spec": [
+        "§3.4",
+        "§5.5",
+        "INV-03",
+        "INV-05",
+        "INV-07"
+      ],
+      "decisions": [
+        "DEC-10",
+        "DEC-11"
+      ],
+      "cases": [
+        "AT-A73",
+        "AT-A74",
+        "AT-A75",
+        "AT-A76",
+        "AT-A77",
+        "AT-A81",
+        "AT-A82",
+        "AT-A83",
+        "AT-A84"
+      ],
+      "outputs": [
+        "Assets/Tests/EditMode/SessionFlowTests.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式完成；所列 AT-A 案例在 Mono 替身執行器通過（DEC-42），待 Unity Test Runner 正式執行（T-P7-01）。"
+      ]
+    },
+    {
+      "id": "T-P5-01",
+      "title": "程式貼圖與授權",
+      "phase": "P5",
+      "dependsOn": [
+        "T-P0-02"
+      ],
+      "spec": [
+        "NFR-05"
+      ],
+      "decisions": [
+        "DEC-19"
+      ],
+      "cases": [
+        "AT-M12"
+      ],
+      "outputs": [
+        "Assets/Art/LICENSES.md"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。 `LICENSES.md` 已寫；四張 PNG 由建置器產生。"
+      ]
+    },
+    {
+      "id": "T-P5-02",
+      "title": "主角預製物與 PlayerMotor",
+      "phase": "P5",
+      "dependsOn": [
+        "T-P0-03",
+        "T-P0-04",
+        "T-P5-01",
+        "T-P4-02"
+      ],
+      "spec": [
+        "FR-01",
+        "§6"
+      ],
+      "decisions": [
+        "DEC-38"
+      ],
+      "layout": "第 5 節",
+      "cases": [],
+      "outputs": [
+        "Assets/Prefabs/Player.prefab",
+        "Assets/Scripts/Application/PlayerMotor.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。"
+      ]
+    },
+    {
+      "id": "T-P5-03",
+      "title": "小怪預製物",
+      "phase": "P5",
+      "dependsOn": [
+        "T-P3-01",
+        "T-P5-01",
+        "T-P4-02"
+      ],
+      "spec": [
+        "FR-03"
+      ],
+      "layout": "第 5 節",
+      "cases": [],
+      "outputs": [
+        "Assets/Prefabs/MobEnemy.prefab"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。"
+      ]
+    },
+    {
+      "id": "T-P5-04",
+      "title": "BOSS 預製物",
+      "phase": "P5",
+      "dependsOn": [
+        "T-P3-04",
+        "T-P5-01",
+        "T-P4-02"
+      ],
+      "spec": [
+        "FR-06",
+        "§6"
+      ],
+      "layout": "第 5 節",
+      "cases": [
+        "AT-M02"
+      ],
+      "casesNote": "AT-M02 的外觀部分",
+      "outputs": [
+        "Assets/Prefabs/Boss.prefab"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。"
+      ]
+    },
+    {
+      "id": "T-P5-05",
+      "title": "地面捲動",
+      "phase": "P5",
+      "dependsOn": [
+        "T-P4-02",
+        "T-P0-04"
+      ],
+      "spec": [
+        "§5.2"
+      ],
+      "decisions": [
+        "DEC-26"
+      ],
+      "cases": [],
+      "outputs": [],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。 以 `GroundView`（X-10）實作。"
+      ]
+    },
+    {
+      "id": "T-P6-01",
+      "title": "LandscapeBootstrap",
+      "phase": "P6",
+      "dependsOn": [
+        "T-P0-01",
+        "T-P0-04"
+      ],
+      "spec": [
+        "§6.5",
+        "NFR-02"
+      ],
+      "decisions": [
+        "DEC-28",
+        "DEC-29"
+      ],
+      "cases": [
+        "AT-M11"
+      ],
+      "outputs": [
+        "Assets/Scripts/Presentation/LandscapeBootstrap.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。"
+      ]
+    },
+    {
+      "id": "T-P6-02",
+      "title": "HUDView",
+      "phase": "P6",
+      "dependsOn": [
+        "T-P4-02",
+        "T-P0-04"
+      ],
+      "spec": [
+        "§6.2",
+        "FR-10"
+      ],
+      "decisions": [
+        "DEC-17",
+        "DEC-49"
+      ],
+      "layout": "第 4 節",
+      "cases": [
+        "AT-M03",
+        "AT-M13"
+      ],
+      "outputs": [
+        "Assets/Scripts/Presentation/HUDView.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。 文字改用 uGUI Text（DEC-24 v1.1）。"
+      ]
+    },
+    {
+      "id": "T-P6-03",
+      "title": "KeyboardInputBinder",
+      "phase": "P6",
+      "dependsOn": [
+        "T-P4-02"
+      ],
+      "spec": [
+        "§5.3",
+        "FR-09"
+      ],
+      "decisions": [
+        "DEC-14",
+        "DEC-15"
+      ],
+      "cases": [
+        "AT-M01",
+        "AT-M06"
+      ],
+      "casesNote": "AT-M01 的鍵盤、AT-M06",
+      "outputs": [
+        "Assets/Scripts/Presentation/KeyboardInputBinder.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。"
+      ]
+    },
+    {
+      "id": "T-P6-04",
+      "title": "VirtualPadView",
+      "phase": "P6",
+      "dependsOn": [
+        "T-P0-04",
+        "T-P4-02"
+      ],
+      "spec": [
+        "§5.3",
+        "§6.3",
+        "FR-09"
+      ],
+      "decisions": [
+        "DEC-16",
+        "DEC-35",
+        "DEC-36",
+        "DEC-60"
+      ],
+      "layout": "第 6 節",
+      "cases": [
+        "AT-M08",
+        "AT-M09"
+      ],
+      "outputs": [
+        "Assets/Scripts/Presentation/VirtualPadView.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。 2026-10-06 晚間依 DEC-45 改用 `PointerDownTrigger`，按下當幀觸發。 2026-10-07 依 DEC-60 紅綠鍵改到右下角左右排列：`VirtualPadView.Awake` 重新錨定右群組與兩鍵（舊場景免重建），安全區加垂直內縮，`ProjectBuilder.BuildVirtualPad` 同步；Application、Presentation、Editor 以 Unity 內附 Roslyn 編譯通過，待編輯器 AT-M08、AT-M09。"
+      ]
+    },
+    {
+      "id": "T-P6-05",
+      "title": "ResultView",
+      "phase": "P6",
+      "dependsOn": [
+        "T-P4-02",
+        "T-P2-05",
+        "T-P6-02"
+      ],
+      "spec": [
+        "§6.4",
+        "FR-08"
+      ],
+      "decisions": [
+        "DEC-37"
+      ],
+      "layout": "第 7 節",
+      "cases": [
+        "AT-M04"
+      ],
+      "outputs": [
+        "Assets/Scripts/Presentation/ResultView.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。"
+      ]
+    },
+    {
+      "id": "T-P6-07",
+      "title": "PauseView",
+      "phase": "P6",
+      "dependsOn": [
+        "T-P4-02",
+        "T-P6-02"
+      ],
+      "spec": [
+        "§6.4",
+        "§7.1",
+        "FR-10"
+      ],
+      "decisions": [
+        "DEC-49"
+      ],
+      "layout": "第 7a 節",
+      "cases": [
+        "AT-A88",
+        "AT-M13"
+      ],
+      "outputs": [
+        "Assets/Scripts/Presentation/PauseView.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-07 依規格書 1.6 新增；程式與 `ProjectBuilder.BuildPause` 已寫好並編譯通過，AT-A88～A90 在 Mono 替身通過；場景需重建。"
+      ]
+    },
+    {
+      "id": "T-P6-08",
+      "title": "KeyboardHintView",
+      "phase": "P6",
+      "dependsOn": [
+        "T-P6-04"
+      ],
+      "spec": [
+        "§6.3",
+        "FR-11"
+      ],
+      "decisions": [
+        "DEC-50",
+        "DEC-58",
+        "DEC-60"
+      ],
+      "layout": "第 6a 節",
+      "cases": [
+        "AT-M14"
+      ],
+      "outputs": [
+        "Assets/Scripts/Presentation/KeyboardHintView.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-07 依規格書 1.6 新增；程式與 `ProjectBuilder.BuildKeyboardHint` 已寫好並編譯通過；場景需重建。 同日依 DEC-60 紅綠提示改到右下角左右排列，與虛擬鍵共用常數；文字由 `ColorKeySettings` 即時更新；`ProjectBuilder.BuildKeyboardHint` 同步，編譯通過，待編輯器 AT-M14。"
+      ]
+    },
+    {
+      "id": "T-P6-09",
+      "title": "StartMenuView",
+      "phase": "P6",
+      "dependsOn": [
+        "T-P4-02",
+        "T-P6-07"
+      ],
+      "spec": [
+        "§6.1",
+        "FR-12"
+      ],
+      "decisions": [
+        "DEC-57",
+        "DEC-58",
+        "DEC-59"
+      ],
+      "layout": "第 7b 節",
+      "cases": [
+        "AT-A92",
+        "AT-M15"
+      ],
+      "outputs": [
+        "Assets/Scripts/Presentation/StartMenuView.cs",
+        "Assets/Scripts/Presentation/ColorKeySettings.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-10-07 依規格書 2.4 新增（DEC-57）。同日修正按 Play 凍結：開場進入 `Menu` 但開始介面沒有建出來（DEC-59）。`PauseView.Awake` 的補建移到早退之前、`StartMenuView` 加場景載入後自動補建、`ProjectBuilder` 直接建 `StartMenu` 物件；Presentation 與 Editor 組件以 Unity 內附 Roslyn 編譯通過，待編輯器 Play 確認。"
+      ]
+    },
+    {
+      "id": "T-P6-06",
+      "title": "場景接線",
+      "phase": "P6",
+      "dependsOn": [
+        "T-P5-02",
+        "T-P5-05",
+        "T-P6-01",
+        "T-P6-05",
+        "T-P6-07",
+        "T-P6-08",
+        "T-P6-09",
+        "T-P0-03",
+        "T-P5-03",
+        "T-P5-04"
+      ],
+      "decisions": [
+        "DEC-14",
+        "DEC-38"
+      ],
+      "cases": [],
+      "outputs": [],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。 接線由 `ProjectBuilder.BuildScene` 完成。"
+      ]
+    },
+    {
+      "id": "T-P7-01",
+      "title": "Edit Mode 全數通過",
+      "phase": "P7",
+      "dependsOn": [
+        "T-P4-03"
+      ],
+      "dependsNote": "T-P4-03 以及所有帶 AT-A 的任務",
+      "cases": [
+        "AT-A01",
+        "AT-A02",
+        "AT-A03",
+        "AT-A04",
+        "AT-A05",
+        "AT-A06",
+        "AT-A07",
+        "AT-A10",
+        "AT-A11",
+        "AT-A12",
+        "AT-A13",
+        "AT-A14",
+        "AT-A15",
+        "AT-A16",
+        "AT-A17",
+        "AT-A20",
+        "AT-A21",
+        "AT-A22",
+        "AT-A23",
+        "AT-A30",
+        "AT-A31",
+        "AT-A32",
+        "AT-A33",
+        "AT-A34",
+        "AT-A35",
+        "AT-A86",
+        "AT-A87",
+        "AT-A40",
+        "AT-A41",
+        "AT-A42",
+        "AT-A43",
+        "AT-A44",
+        "AT-A45",
+        "AT-A46",
+        "AT-A47",
+        "AT-A48",
+        "AT-A50",
+        "AT-A50c",
+        "AT-A51",
+        "AT-A52",
+        "AT-A53",
+        "AT-A54",
+        "AT-A55",
+        "AT-A56",
+        "AT-A57",
+        "AT-A58",
+        "AT-A59",
+        "AT-A60",
+        "AT-A61",
+        "AT-A62",
+        "AT-A63",
+        "AT-A63c",
+        "AT-A64",
+        "AT-A70",
+        "AT-A71",
+        "AT-A72",
+        "AT-A73",
+        "AT-A74",
+        "AT-A75",
+        "AT-A76",
+        "AT-A77",
+        "AT-A78",
+        "AT-A79",
+        "AT-A80",
+        "AT-A81",
+        "AT-A82",
+        "AT-A83",
+        "AT-A84",
+        "AT-A85",
+        "AT-A88",
+        "AT-A89",
+        "AT-A90",
+        "AT-A92",
+        "AT-A91"
+      ],
+      "outputs": [],
+      "manualResults": [],
+      "log": [
+        "2026-10-06 19:11 Unity 6000.6.0f1 Test Runner Edit Mode 73/73 通過（`TestResults_20261006_191140.xml`）。之後燈號改為 10 幀（DEC-44）、小怪反轉一次與右緣回收（DEC-07/08 v1.2，新增 AT-A48、A50c、A55c），再改燈號 15 幀（DEC-46）、失敗接觸小怪消滅（DEC-47，AT-A51/A52/A54/A55/A55c 改寫）、小怪抑制 0.25 公里（DEC-48），Mono 替身重跑 76/76 通過；請在編輯器再 Run All 一次後勾選。",
+        "2026-10-06 6000.6.0f1 Test Runner：cube game 73 tests 通過（0.022s）"
+      ]
+    },
+    {
+      "id": "T-P7-02",
+      "title": "手動版面與操作",
+      "phase": "P7",
+      "dependsOn": [
+        "T-P6-06",
+        "T-P7-01"
+      ],
+      "cases": [
+        "AT-M01",
+        "AT-M02",
+        "AT-M03",
+        "AT-M04",
+        "AT-M05",
+        "AT-M06",
+        "AT-M07",
+        "AT-M08",
+        "AT-M09",
+        "AT-M10",
+        "AT-M11",
+        "AT-M12"
+      ],
+      "outputs": [],
+      "manualResults": [],
+      "log": []
+    },
+    {
+      "id": "T-P7-03",
+      "title": "四平台編譯",
+      "phase": "P7",
+      "dependsOn": [
+        "T-P6-06",
+        "T-P0-01"
+      ],
+      "spec": [
+        "NFR-01"
+      ],
+      "cases": [
+        "AT-M10"
+      ],
+      "outputs": [],
+      "manualResults": [],
+      "log": []
+    }
+  ]
+}

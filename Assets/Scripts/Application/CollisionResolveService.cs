@@ -84,18 +84,6 @@ namespace CubeRhythm.Application
                 if (!overlapping)
                 {
                     _contacts.Remove(mob.Id);
-                    if (mob.PendingReverse)
-                    {
-                        // 已經穿過主角。只有第一次會反轉、由另一側再撞一次；
-                        // 之後維持朝向往右離場（DEC-07 v1.2、INV-08）。
-                        mob.PendingReverse = false;
-                        if (!mob.HasReversed)
-                        {
-                            mob.HasReversed = true;
-                            mob.FlipHeading();
-                        }
-                    }
-
                     continue;
                 }
 
@@ -148,7 +136,6 @@ namespace CubeRhythm.Application
                     return;
                 }
 
-                mob.PendingReverse = true;
                 return;
             }
 
@@ -160,10 +147,7 @@ namespace CubeRhythm.Application
                 spawner.Remove(mob.Id);
                 _contacts.Remove(mob.Id);
                 outcome.MobsConsumed++;
-                return;
             }
-
-            mob.PendingReverse = true;
         }
 
         private void ResolveBoss(BossRuntime b, BossEncounterController boss, Lane playerLane, LightColor playerLight, IRandomSource rng, ref ContactOutcome outcome)

@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/docs/implement/progress.py\" >/dev/null",
+            "timeout": 30,
+            "statusMessage": "更新 progress.md"
+          }
+        ]
+      }
+    ]
+  }
+}

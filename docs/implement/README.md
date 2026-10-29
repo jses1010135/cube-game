@@ -6,7 +6,7 @@
 | 版本 | 1.0 |
 | 日期 | 2026-10-06 |
 | 依據 | [系統規格書](../spec/方塊節奏遊戲-系統規格書.md)、[需求規格書](../spec/方塊節奏遊戲-需求規格書.md)、[網頁 demo](../page/web/index.html) |
-| 狀態記載處 | [02-工作分解.md](./02-工作分解.md) 各任務的勾選與「狀態」列 |
+| 狀態記載處 | [progress.md](./progress.md)，由 `progress.py` 依 tasks.json 與測試結果產生 |
 
 本目錄是實作工作單。規格已寫死的數字以系統規格書第 5 章為準。規格沒有寫死、但實作必須二選一的地方，以 [00-決策紀錄.md](./00-決策紀錄.md) 為準。決策只補空白，不改平衡數字。
 
@@ -51,19 +51,35 @@ Unity **6000.6.0f1** 專案已建立，`Assets/` 尚無場景與腳本。已安�
 
 ## 怎麼追蹤
 
-狀態只改 [02-工作分解.md](./02-工作分解.md)：
+狀態不手寫，由腳本算出：
 
-| 記載 | 意義 |
+```text
+tasks.json（任務、相依、案例、產出檔、手動結果）
+  + test-results/EditMode.xml（Unity Test Runner 匯出）
+  + 產出檔是否存在
+  → python3 docs/implement/progress.py
+  → progress.md（圓餅圖、各階段進度、相依圖、任務表）
+```
+
+| 狀態 | 成立條件（由上往下，第一個成立的就是） |
 |------|------|
-| `- [ ]` 且狀態「未開始」 | 尚未動工 |
-| `- [ ]` 且狀態「進行中」 | 正在做；同一時間只留一個進行中 |
-| `- [x]` 且狀態「完成」 | 該任務列出的驗收全部通過 |
-| 狀態「阻擋」 | 寫上阻擋原因，保留未勾選 |
-| 狀態「待編輯器驗收」 | 程式與產生器已寫好並編譯通過，產出資產或手動案例要在 Unity 編輯器執行後才勾選 |
+| 阻擋 | 任務的 `blocked` 有值 |
+| 失敗 | 任一 AT-A 測試失敗，或任一 AT-M 最後一筆是 `fail` |
+| 缺產出 | `outputs` 裡有檔案不存在 |
+| 待跑測試 | 沒有結果檔，或結果檔裡找不到任務的某條 AT-A |
+| 待手動驗收 | 有 AT-M 還沒有 `pass` 或 `na` |
+| 完成 | 以上都不成立 |
 
-完成的意思是：產出檔存在於 `/Users/jason_chon/cube game`，任務所列 AT-A 在 Unity Test Runner 的 Edit Mode 通過，任務所列 AT-M 已在編輯器裡操作過。只編譯通過不算完成。
+測試方法名以案例編號開頭（`AT_A50_…`、`AT_A74_to_A77_…`），腳本用名稱對到 05 的案例。
 
-施工順序跟任務編號相同。後一個任務的「相依」沒完成時，不把它標成進行中。
+每次改動後：
+
+1. 在 Unity Test Runner 跑 Edit Mode 全部，匯出結果到 `docs/implement/test-results/EditMode.xml`；或用批次模式：`Unity -batchmode -projectPath "/Users/jason_chon/cube game" -runTests -testPlatform EditMode -testResults docs/implement/test-results/EditMode.xml`。
+2. 手動驗收的結果寫進 tasks.json 該任務的 `manualResults`（`pass`、`fail`、`na`）。
+3. 跑 `python3 docs/implement/progress.py`。tasks.json 有引用錯誤（相依或案例不存在）時會列出並以結束碼 1 結束。
+4. 新的工作先在 tasks.json 開任務，再寫 [02-工作分解.md](./02-工作分解.md) 的施工說明。
+
+tasks.json 的格式由 [tasks.schema.json](./tasks.schema.json) 定義，VS Code 會依檔頭的 `$schema` 即時檢查。
 
 ## 目錄
 
@@ -71,17 +87,20 @@ Unity **6000.6.0f1** 專案已建立，`Assets/` 尚無場景與腳本。已安�
 |------|------|
 | [00-決策紀錄.md](./00-決策紀錄.md) | 規格未寫死的定案、定點時間、組件邊界 |
 | [01-追蹤矩陣.md](./01-追蹤矩陣.md) | FR／NFR／INV／版面畫面 → 任務 → 驗收 |
-| [02-工作分解.md](./02-工作分解.md) | 可勾選任務、產出路徑、完成條件 |
+| [02-工作分解.md](./02-工作分解.md) | 每個任務的做法與完成條件 |
+| [tasks.json](./tasks.json) | 任務、相依、案例、產出檔、手動結果（[tasks.schema.json](./tasks.schema.json)） |
+| [progress.md](./progress.md) | 自動產生的進度（`progress.py`） |
 | [03-模擬與規則.md](./03-模擬與規則.md) | 型別、函式、模擬步、碰撞、BOSS |
 | [04-介面版面對照.md](./04-介面版面對照.md) | canvas 五個畫面的座標、錨點、字級 |
 | [05-驗收案例.md](./05-驗收案例.md) | AT-A、AT-M 的步驟與期望 |
+| [06-設定資料.schema.json](./06-設定資料.schema.json) | `GameBalance`、`PlayfieldLayout` 的 JSON Schema（DEC-62，只當文件） |
 
 ## 在編輯器裡接手
 
 程式已寫進 `/Users/jason_chon/cube game/Assets`。接下來在 Unity 6000.6.0f1 裡做三件事：
 
 1. 用 Unity Hub 打開專案。第一次載入、`Assets/Scenes/Main.unity` 還不存在時，`ProjectBuilder` 會自動產生貼圖、`PlayfieldLayout.asset`、三個預製物、`Main.unity`，並套用 Player Settings（DEC-41）。沒有自動執行時，用選單 `Cube Rhythm/Build Project`；只缺場景時用 `Cube Rhythm/Rebuild Main Scene Only`。
-2. Window → General → Test Runner → Edit Mode → Run All。73 個案例全綠後，把日期與編輯器版本填進 [02-工作分解.md](./02-工作分解.md) 的 T-P7-01。
+2. Window → General → Test Runner → Edit Mode → Run All。結果存到 `docs/implement/test-results/EditMode.xml`，再跑 `python3 docs/implement/progress.py`；編輯器版本寫進 tasks.json 裡 T-P7-01 的 `log`。
 3. 打開 `Main.unity` 按 Play，依 [05-驗收案例.md](./05-驗收案例.md) 第 10 節做 AT-M01 到 AT-M12，填進 T-P7-02；切換四個 Build Target 填 T-P7-03。
 
 批次模式備註：`Unity -batchmode -executeMethod CubeRhythm.EditorTools.ProjectBuilder.BuildAll` 與 `-runTests -testPlatform EditMode` 都可用，但本機目前主機名稱（`hostname` 回報 `Mac`）與 Personal 授權綁定的主機名稱不同，批次啟動會以代碼 198 退出。互動式編輯器經 Hub 登入後不受影響。

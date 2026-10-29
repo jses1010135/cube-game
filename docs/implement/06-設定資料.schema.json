@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cube-rhythm/settings.schema.json",
+  "title": "方塊節奏遊戲　設定資料",
+  "description": "DEC-62。只描述 GameBalance 與 PlayfieldLayout 的欄位、型別、範圍，供文件對照；程式不讀這個檔。default 等於程式現值，平衡數字以系統規格書第 5、7 章為準。",
+  "type": "object",
+  "properties": {
+    "gameBalance": { "$ref": "#/$defs/gameBalance" },
+    "playfieldLayout": { "$ref": "#/$defs/playfieldLayout" }
+  },
+  "required": ["gameBalance", "playfieldLayout"],
+  "additionalProperties": false,
+  "$defs": {
+    "vector2": {
+      "type": "object",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      },
+      "required": ["x", "y"],
+      "additionalProperties": false
+    },
+    "size": {
+      "description": "碰撞矩形寬高（世界單位 = 版面像素，DEC-03）。",
+      "allOf": [{ "$ref": "#/$defs/vector2" }],
+      "properties": {
+        "x": { "exclusiveMinimum": 0 },
+        "y": { "exclusiveMinimum": 0 }
+      }
+    },
+    "gameBalance": {
+      "description": "系統規格書 §7.3，對應 Assets/Scripts/Contracts/GameBalance.cs。",
+      "type": "object",
+      "properties": {
+        "SimStepSeconds": { "type": "number", "exclusiveMinimum": 0, "default": 0.016666666666666666, "description": "1/60 秒" },
+        "PixelsPerMeter": { "type": "number", "exclusiveMinimum": 0, "default": 20 },
+        "PixelsPerDistancePoint": { "type": "number", "exclusiveMinimum": 0, "default": 200 },
+        "PixelsPerKilometer": { "type": "number", "exclusiveMinimum": 0, "default": 20000 },
+        "PixelsBeforeMobsResume": { "type": "number", "minimum": 0, "default": 5000, "description": "DEC-48" },
+        "LightSimFrames": { "type": "integer", "minimum": 1, "default": 15 },
+        "ResumeCountdownSeconds": { "type": "number", "minimum": 0, "default": 3 },
+        "SpeedInitial": { "type": "number", "exclusiveMinimum": 0, "default": 6 },
+        "SpeedMax": { "type": "number", "exclusiveMinimum": 0, "default": 13, "description": "必須 >= SpeedInitial；JSON Schema 不做跨欄位比較" },
+        "SpeedAccelPerStep": { "type": "number", "minimum": 0, "default": 0.001, "description": "程式以 SimQuantum 整數累加（DEC-27）" },
+        "PlayerLives": { "type": "integer", "minimum": 1, "default": 3 },
+        "MobHp": { "type": "integer", "minimum": 1, "default": 1 },
+        "MobMaxAlive": { "type": "integer", "minimum": 1, "default": 2 },
+        "MobMinGapPx": { "type": "number", "minimum": 0, "default": 280 },
+        "MobExtraGapPx": { "type": "number", "minimum": 0, "default": 320 },
+        "MobSpeedMultiplier": { "type": "number", "exclusiveMinimum": 0, "default": 1 },
+        "MobKillScore": { "type": "integer", "minimum": 0, "default": 1 },
+        "BossFirstHp": { "type": "integer", "minimum": 1, "default": 5 },
+        "BossHpIncrease": { "type": "integer", "minimum": 0, "default": 1 },
+        "BossKillScore": { "type": "integer", "minimum": 0, "default": 5 },
+        "BossTelegraphSeconds": { "type": "number", "exclusiveMinimum": 0, "default": 0.4 },
+        "BossCooldownMinSeconds": { "type": "number", "minimum": 0, "default": 0.8 },
+        "BossCooldownMaxSeconds": { "type": "number", "minimum": 0, "default": 1.5, "description": "必須 >= BossCooldownMinSeconds" },
+        "BossDashMultiplier": { "type": "number", "exclusiveMinimum": 0, "default": 2 },
+        "HighScoreKey": { "type": "string", "minLength": 1, "default": "cube_rhythm_high_score", "description": "DEC-32" }
+      },
+      "required": [
+        "SimStepSeconds", "PixelsPerMeter", "PixelsPerDistancePoint", "PixelsPerKilometer",
+        "PixelsBeforeMobsResume", "LightSimFrames", "ResumeCountdownSeconds",
+        "SpeedInitial", "SpeedMax", "SpeedAccelPerStep", "PlayerLives",
+        "MobHp", "MobMaxAlive", "MobMinGapPx", "MobExtraGapPx", "MobSpeedMultiplier", "MobKillScore",
+        "BossFirstHp", "BossHpIncrease", "BossKillScore", "BossTelegraphSeconds",
+        "BossCooldownMinSeconds", "BossCooldownMaxSeconds", "BossDashMultiplier", "HighScoreKey"
+      ],
+      "additionalProperties": false
+    },
+    "playfieldLayout": {
+      "description": "X-01（DEC-04），對應 Assets/Scripts/Application/PlayfieldLayout.cs；數值見 04-介面版面對照.md 第 2 節。",
+      "type": "object",
+      "properties": {
+        "playerX": { "type": "number", "default": -230 },
+        "highY": { "type": "number", "default": 50, "description": "必須 > lowY" },
+        "lowY": { "type": "number", "default": -90 },
+        "bossAnchorX": { "type": "number", "default": -50 },
+        "playerSize": { "$ref": "#/$defs/size", "default": { "x": 52, "y": 52 } },
+        "mobSize": { "$ref": "#/$defs/size", "default": { "x": 44, "y": 44 } },
+        "bossSize": { "$ref": "#/$defs/size", "default": { "x": 104, "y": 104 } },
+        "separationEpsilon": { "type": "number", "minimum": 0, "default": 1, "description": "只用在出生 X（DEC-07）" },
+        "zoneMin": { "$ref": "#/$defs/vector2", "default": { "x": -348, "y": -146 }, "description": "DEC-60" },
+        "zoneMax": { "$ref": "#/$defs/vector2", "default": { "x": 348, "y": 142 } }
+      },
+      "required": [
+        "playerX", "highY", "lowY", "bossAnchorX", "playerSize", "mobSize", "bossSize",
+        "separationEpsilon", "zoneMin", "zoneMax"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

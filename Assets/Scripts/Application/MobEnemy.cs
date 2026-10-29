@@ -14,12 +14,6 @@ namespace CubeRhythm.Application
         public float X;
         public MobHeading Heading = MobHeading.Left;
 
-        /// <summary>非擊殺接觸後為真；離開主角矩形時清除（DEC-07）。</summary>
-        public bool PendingReverse;
-
-        /// <summary>已反轉過一次。為真時離開主角矩形不再反轉，往右離場回收（INV-08）。</summary>
-        public bool HasReversed;
-
         public void Move(float stepPixels)
         {
             float delta = stepPixels * GameBalance.MobSpeedMultiplier;
