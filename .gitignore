@@ -6,3 +6,6 @@
 [Bb]uild/
 *.csproj
 *.sln
+
+# WebGL build served by GitHub Pages
+!docs/page/web/Build/
