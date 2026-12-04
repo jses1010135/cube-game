@@ -984,7 +984,8 @@
       ],
       "manualResults": [],
       "log": [
-        "2026-12-05 WebGL 版中文空白，改打包 Noto Sans TC 並統一用 `UiFont.Get()`（DEC-63）；`BuildWebGL` 改輸出 `docs/page/main`。Unity 編輯器開著，批次模式不能跑，待重建場景、WebGL 與測試。"
+        "2026-12-05 WebGL 版中文空白，改打包 Noto Sans TC 並統一用 `UiFont.Get()`（DEC-63）；`BuildWebGL` 改輸出 `docs/page/main`。Unity 編輯器開著，批次模式不能跑，待重建場景、WebGL 與測試。",
+        "2026-12-05 使用者在編輯器重建場景與 WebGL，推上 GitHub Pages（`main.data` 含字型，16.5 MB）。AT-A93 未跑、AT-M16 待使用者在瀏覽器確認。"
       ]
     },
     {
