@@ -115,7 +115,7 @@ namespace CubeRhythm.Presentation
 
         private void Build(RectTransform root)
         {
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            Font font = UiFont.Get();
             menuPanel = CreateOverlay(root, "Menu", font, out RectTransform menu);
             CreateCaption(menu, font, "方塊節奏");
             CreateButton(menu, font, "開始", new Vector2(0f, 40f), () => session?.StartNew());

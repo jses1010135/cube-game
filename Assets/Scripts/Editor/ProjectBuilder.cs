@@ -62,7 +62,7 @@ namespace CubeRhythm.EditorTools
         }
 
         /// <summary>
-        /// 網頁版 demo，輸出到 docs/page/web。batchmode：-executeMethod CubeRhythm.EditorTools.ProjectBuilder.BuildWebGL
+        /// 網頁版 demo，輸出到 docs/page/main（GitHub Pages）。batchmode：-executeMethod CubeRhythm.EditorTools.ProjectBuilder.BuildWebGL
         /// 不壓縮，任何靜態伺服器都能直接放，不必設定 Content-Encoding。
         /// </summary>
         [MenuItem("Cube Rhythm/Build WebGL Demo")]
@@ -73,7 +73,7 @@ namespace CubeRhythm.EditorTools
             var options = new BuildPlayerOptions
             {
                 scenes = new[] { ScenePath },
-                locationPathName = "docs/page/web",
+                locationPathName = "docs/page/main",
                 target = BuildTarget.WebGL,
                 options = BuildOptions.None,
             };
@@ -439,7 +439,7 @@ namespace CubeRhythm.EditorTools
             controller.Configure(layout, camera, playerInstance, mobPrefab, mobRoot.transform, bossInstance);
 
             // Canvas
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            Font font = CubeRhythm.Presentation.UiFont.Get();
             var canvasGo = new GameObject("Canvas");
             var canvas = canvasGo.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;

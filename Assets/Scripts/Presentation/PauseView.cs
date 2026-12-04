@@ -45,7 +45,7 @@ namespace CubeRhythm.Presentation
                 return;
             }
 
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            Font font = UiFont.Get();
             var root = new GameObject("Countdown", typeof(RectTransform));
             var rt = root.GetComponent<RectTransform>();
             rt.SetParent(transform, false);
@@ -83,7 +83,7 @@ namespace CubeRhythm.Presentation
 
         private Button CreateMenuButton(Transform parent, string label, Vector2 position)
         {
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            Font font = UiFont.Get();
             var go = new GameObject(label, typeof(RectTransform));
             var rt = go.GetComponent<RectTransform>();
             rt.SetParent(parent, false);

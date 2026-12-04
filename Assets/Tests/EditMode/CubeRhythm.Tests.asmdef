@@ -5,6 +5,7 @@
         "CubeRhythm.Contracts",
         "CubeRhythm.Application",
         "CubeRhythm.Persistence",
+        "CubeRhythm.Presentation",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

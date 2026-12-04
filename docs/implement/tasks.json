@@ -961,6 +961,33 @@
       ]
     },
     {
+      "id": "T-P6-10",
+      "title": "UI 中文字型",
+      "phase": "P6",
+      "dependsOn": [
+        "T-P6-09"
+      ],
+      "spec": [
+        "NFR-05"
+      ],
+      "decisions": [
+        "DEC-63"
+      ],
+      "cases": [
+        "AT-A93",
+        "AT-M16"
+      ],
+      "outputs": [
+        "Assets/Scripts/Presentation/UiFont.cs",
+        "Assets/Resources/Fonts/NotoSansTC-Regular.otf",
+        "Assets/Tests/EditMode/UiFontTests.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-12-05 WebGL 版中文空白，改打包 Noto Sans TC 並統一用 `UiFont.Get()`（DEC-63）；`BuildWebGL` 改輸出 `docs/page/main`。Unity 編輯器開著，批次模式不能跑，待重建場景、WebGL 與測試。"
+      ]
+    },
+    {
       "id": "T-P6-06",
       "title": "場景接線",
       "phase": "P6",

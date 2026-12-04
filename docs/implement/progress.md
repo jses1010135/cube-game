@@ -4,11 +4,11 @@
 
 測試結果：找不到 `docs/implement/test-results/EditMode.xml`，所有 AT-A 案例視為待跑。
 
-**完成 12／37**
+**完成 12／38**
 
 ```mermaid
 pie showData title 任務狀態
-  "待跑測試" : 15
+  "待跑測試" : 16
   "待手動驗收" : 10
   "完成" : 12
 ```
@@ -23,7 +23,7 @@ pie showData title 任務狀態
 | P3 敵人、碰撞、BOSS | `░░░░░░░░░░` | 0／4 |
 | P4 對局迴圈 | `░░░░░░░░░░` | 0／3 |
 | P5 世界表現 | `██████░░░░` | 3／5 |
-| P6 介面 | `█░░░░░░░░░` | 1／9 |
+| P6 介面 | `█░░░░░░░░░` | 1／10 |
 | P7 總驗收 | `░░░░░░░░░░` | 0／3 |
 
 ## 相依圖
@@ -82,6 +82,7 @@ flowchart LR
     T_P6_07["T-P6-07<br/>PauseView"]:::待跑測試
     T_P6_08["T-P6-08<br/>KeyboardHintView"]:::待手動驗收
     T_P6_09["T-P6-09<br/>StartMenuView"]:::待跑測試
+    T_P6_10["T-P6-10<br/>UI 中文字型"]:::待跑測試
     T_P6_06["T-P6-06<br/>場景接線"]:::完成
   end
   subgraph P7["P7 總驗收"]
@@ -150,6 +151,7 @@ flowchart LR
   T_P6_04 --> T_P6_08
   T_P4_02 --> T_P6_09
   T_P6_07 --> T_P6_09
+  T_P6_09 --> T_P6_10
   T_P5_02 --> T_P6_06
   T_P5_05 --> T_P6_06
   T_P6_01 --> T_P6_06
@@ -204,6 +206,7 @@ flowchart LR
 | T-P6-07 | PauseView | 待跑測試 | 沒有測試結果檔 |
 | T-P6-08 | KeyboardHintView | 待手動驗收 | AT-M14 |
 | T-P6-09 | StartMenuView | 待跑測試 | 沒有測試結果檔 |
+| T-P6-10 | UI 中文字型 | 待跑測試 | 沒有測試結果檔 |
 | T-P6-06 | 場景接線 | 完成 |  |
 | T-P7-01 | Edit Mode 全數通過 | 待跑測試 | 沒有測試結果檔 |
 | T-P7-02 | 手動版面與操作 | 待手動驗收 | AT-M01、AT-M02、AT-M03、AT-M04、AT-M05、AT-M06、AT-M07、AT-M08、AT-M09、AT-M10、AT-M11、AT-M12 |
