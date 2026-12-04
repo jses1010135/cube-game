@@ -8,5 +8,4 @@
 *.sln
 
 # WebGL build served by GitHub Pages
-!docs/page/web/Build/
 !docs/page/main/Build/
