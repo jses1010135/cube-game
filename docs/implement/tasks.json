@@ -608,6 +608,42 @@
       ]
     },
     {
+      "id": "T-P4-04",
+      "title": "離開對局也存最高分",
+      "phase": "P4",
+      "dependsOn": [
+        "T-P2-05",
+        "T-P4-02",
+        "T-P6-09"
+      ],
+      "spec": [
+        "FR-08",
+        "FR-10",
+        "FR-12",
+        "NFR-04"
+      ],
+      "decisions": [
+        "DEC-32",
+        "DEC-57",
+        "DEC-66"
+      ],
+      "cases": [
+        "AT-A92",
+        "AT-A102",
+        "AT-A103",
+        "AT-A104",
+        "AT-M19"
+      ],
+      "outputs": [
+        "Assets/Scripts/Application/GameSessionController.cs",
+        "Assets/Tests/EditMode/HighScoreSaveTests.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-12-23 使用者回報網頁版不會儲存最高分。線上版實測：死亡後有存，重新整理後仍在；中途離開則依 DEC-57 不存。改為離開時存，對局中每 3 秒存（DEC-66）。先確認 AT-A92、A102～A104 失敗再改程式；雲端沒有 Unity，以替身執行 100 個測試通過（不含需要字型的 AT-A93）。待 Unity Test Runner 重跑、重建各平台與 AT-M19。"
+      ]
+    },
+    {
       "id": "T-P5-01",
       "title": "程式貼圖與授權",
       "phase": "P5",
@@ -1304,7 +1340,10 @@
         "AT-A98",
         "AT-A99",
         "AT-A100",
-        "AT-A101"
+        "AT-A101",
+        "AT-A102",
+        "AT-A103",
+        "AT-A104"
       ],
       "outputs": [],
       "manualResults": [],

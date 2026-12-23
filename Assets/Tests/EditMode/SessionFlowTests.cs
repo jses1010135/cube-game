@@ -371,7 +371,7 @@ namespace CubeRhythm.Tests
         }
 
         [Test]
-        public void AT_A92_ReturnToMenu_StopsWithoutSaving()
+        public void AT_A92_ReturnToMenu_StopsAndKeepsHighScore()
         {
             var sim = SimFactory.NewSim(out _, out MemoryHighScoreRepository repo);
             sim.Score.AddDistance(10);
@@ -382,8 +382,9 @@ namespace CubeRhythm.Tests
             Assert.AreEqual(0f, sim.Step());
             sim.SwitchHeight();
             Assert.AreEqual(Lane.Low, sim.Height.Lane);
-            Assert.AreEqual(0, repo.SaveCalls);
+            Assert.AreEqual(10, repo.Stored);
             sim.StartNew();
+            Assert.AreEqual(10, repo.Stored);
             Assert.AreEqual(GamePhase.Playing, sim.Phase);
             Assert.Greater(sim.Step(), 0f);
         }

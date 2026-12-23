@@ -30,6 +30,7 @@ namespace CubeRhythm.Contracts
         public const float BossCooldownMaxSeconds = 1.5f;
         public const float BossDashMultiplier = 2f;
         public const string HighScoreKey = "cube_rhythm_high_score";
+        public const int HighScoreSaveIntervalSteps = 180; // 3 秒（DEC-66）
     }
 
     /// <summary>

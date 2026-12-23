@@ -9,7 +9,7 @@ namespace CubeRhythm.Contracts
         bool IsPaused { get; }
         event Action<bool> PauseChanged;
         void StartNew();
-        /// <summary>回到開始介面。不寫最高分、不重置已存最高分。</summary>
+        /// <summary>先存最高分（只在破紀錄時寫入），再回到開始介面。</summary>
         void ReturnToMenu();
         /// <summary>只應由 GameSessionController.Update 呼叫。</summary>
         void Tick(float deltaTimeSeconds);
@@ -21,7 +21,7 @@ namespace CubeRhythm.Contracts
         void BeginResumeCountdown();
         float ResumeCountdownRemaining { get; }
         event Action<int> ResumeCountdownChanged;
-        /// <summary>玩家建置結束應用程式；Editor 停止播放。不寫入最高分。</summary>
+        /// <summary>玩家建置結束應用程式；Editor 停止播放。結束前先存最高分。</summary>
         void Quit();
     }
 }

@@ -114,6 +114,7 @@ namespace CubeRhythm.Application
         private readonly PlayfieldLayout _layout;
         private readonly IRandomSource _rng;
         private readonly IHighScoreRepository _repository;
+        private int _stepsSinceSave;
 
         public GameSimulation(PlayfieldLayout layout, IRandomSource rng, IHighScoreRepository repository)
         {
@@ -186,6 +187,7 @@ namespace CubeRhythm.Application
             Collision.ResetContacts();
             QueuedBosses = 0;
             HighScoreSaveCount = 0;
+            _stepsSinceSave = 0;
             Score.Reset();
             Life.Reset();
             ClearResumeCountdown();
@@ -193,9 +195,23 @@ namespace CubeRhythm.Application
             SetPhase(GamePhase.Playing);
         }
 
-        /// <summary>DEC-57。離開這一局回到開始介面，不寫最高分。</summary>
+        /// <summary>DEC-66。離開前把破紀錄的分數留下來。開始介面時沒有進行中的一局，不寫。</summary>
+        public void SaveHighScore()
+        {
+            if (Phase == GamePhase.Menu)
+            {
+                return;
+            }
+
+            _stepsSinceSave = 0;
+            _repository.SaveIfHigher(Score.Total);
+            HighScoreSaveCount++;
+        }
+
+        /// <summary>DEC-57、DEC-66。先存最高分，再離開這一局回到開始介面。</summary>
         public void ReturnToMenu()
         {
+            SaveHighScore();
             ClearResumeCountdown();
             SetPaused(false);
             SetPhase(GamePhase.Menu);
@@ -203,11 +219,12 @@ namespace CubeRhythm.Application
 
         public void Pause()
         {
-            if (Phase == GamePhase.Result || Phase == GamePhase.Menu)
+            if (Phase == GamePhase.Result || Phase == GamePhase.Menu || IsPaused)
             {
                 return;
             }
 
+            SaveHighScore();
             SetPaused(true);
         }
 
@@ -370,13 +387,17 @@ namespace CubeRhythm.Application
             // 7. 燈號剩餘幀數 −1。
             Light.DecayOneStep();
 
-            // 8. 生命為 0 則進入 Result 並嘗試寫最高分。
+            // 8. 生命為 0 則進入 Result 並嘗試寫最高分；還活著則每 3 秒嘗試一次。
             if (Life.Lives <= 0)
             {
                 // 先寫檔再切階段，結束畫面收到 PhaseChanged 時最高分已是新值。
-                _repository.SaveIfHigher(Score.Total);
-                HighScoreSaveCount++;
+                SaveHighScore();
                 SetPhase(GamePhase.Result);
+            }
+            else if (++_stepsSinceSave >= GameBalance.HighScoreSaveIntervalSteps)
+            {
+                // 瀏覽器直接關分頁時來不及存，所以對局中定期存（DEC-66）。
+                SaveHighScore();
             }
 
             return stepPixels;
@@ -570,14 +591,45 @@ namespace CubeRhythm.Application
             _sim.ReturnToMenu();
         }
 
+        private void SaveHighScore()
+        {
+            if (_sim != null)
+            {
+                _sim.SaveHighScore();
+            }
+        }
+
+        // DEC-66。切到別的視窗、分頁或 App，以及關閉程式時都先存。
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            if (!hasFocus)
+            {
+                SaveHighScore();
+            }
+        }
+
+        private void OnApplicationPause(bool isPaused)
+        {
+            if (isPaused)
+            {
+                SaveHighScore();
+            }
+        }
+
+        private void OnApplicationQuit()
+        {
+            SaveHighScore();
+        }
+
         /// <summary>
         /// Editor 組件在載入時指派。Application 組件不能參考 UnityEditor（DEC-49）。
         /// </summary>
         public static Action StopPlayMode;
 
-        /// <summary>FR-10。退出不寫入最高分。玩家建置結束程式；Editor 停止播放。</summary>
+        /// <summary>FR-10、DEC-66。先存最高分。玩家建置結束程式；Editor 停止播放。</summary>
         public void Quit()
         {
+            SaveHighScore();
             if (StopPlayMode != null)
             {
                 StopPlayMode();
