@@ -1173,10 +1173,18 @@
         "Assets/Scripts/Presentation/PadKeyDragHandle.cs",
         "Assets/Tests/EditMode/PadLayoutTests.cs"
       ],
-      "manualResults": [],
+      "manualResults": [
+        {
+          "case": "AT-M18",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報通過"
+        }
+      ],
       "log": [
         "2026-12-23 程式完成。雲端環境沒有 Unity：介面程式對 UnityEngine 2021.3 參考組件編譯通過（uGUI 用替身），另以替身執行 97 個測試通過（不含需要字型的 AT-A93），並模擬拖曳、重疊彈回、頂欄限制、第二根手指、存檔與恢復預設。待 Unity Test Runner 重跑與 AT-M18 手動驗收。",
-        "2026-12-23 14:05 使用者在 Unity Test Runner 執行，AT-A99～A101 通過。待 AT-M18 手動驗收。"
+        "2026-12-23 14:05 使用者在 Unity Test Runner 執行，AT-A99～A101 通過。待 AT-M18 手動驗收。",
+        "2026-12-23 使用者回報 AT-M18 通過，已記入 `manualResults`。"
       ]
     },
     {
