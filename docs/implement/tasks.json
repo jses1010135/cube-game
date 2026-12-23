@@ -762,7 +762,8 @@
       ],
       "manualResults": [],
       "log": [
-        "2026-12-23 程式完成，規則仍是 60 Hz 模擬步。雲端環境沒有 Unity，改以 .NET 8 加 UnityEngine 替身執行（DEC-42）：94 個測試通過，不含需要字型的 AT-A93。另用同一組輸入比對改動前後的規則，30／60／120／144／240 FPS 的計分紀錄完全相同。待 Unity Test Runner 正式執行、高刷新率螢幕手動驗收與重建 WebGL。"
+        "2026-12-23 程式完成，規則仍是 60 Hz 模擬步。雲端環境沒有 Unity，改以 .NET 8 加 UnityEngine 替身執行（DEC-42）：94 個測試通過，不含需要字型的 AT-A93。另用同一組輸入比對改動前後的規則，30／60／120／144／240 FPS 的計分紀錄完全相同。待 Unity Test Runner 正式執行、高刷新率螢幕手動驗收與重建 WebGL。",
+        "2026-12-23 使用者的 Test Runner 結果（83/83 通過）沒有 AT-A94～A98，也就是編輯器跑的是加入補間之前的版本。本任務仍待切到 `claude/great-keller-ids2d8` 重跑。"
       ]
     },
     {
@@ -1022,7 +1023,8 @@
       "manualResults": [],
       "log": [
         "2026-12-05 WebGL 版中文空白，改打包 Noto Sans TC 並統一用 `UiFont.Get()`（DEC-63）；`BuildWebGL` 改輸出 `docs/page/main`。Unity 編輯器開著，批次模式不能跑，待重建場景、WebGL 與測試。",
-        "2026-12-05 使用者在編輯器重建場景與 WebGL，推上 GitHub Pages（`main.data` 含字型，16.5 MB）。AT-A93 未跑、AT-M16 待使用者在瀏覽器確認。"
+        "2026-12-05 使用者在編輯器重建場景與 WebGL，推上 GitHub Pages（`main.data` 含字型，16.5 MB）。AT-A93 未跑、AT-M16 待使用者在瀏覽器確認。",
+        "2026-12-23 AT-A93 在 Unity Test Runner 通過。AT-M16 待使用者在瀏覽器確認。"
       ]
     },
     {
@@ -1145,7 +1147,8 @@
       "manualResults": [],
       "log": [
         "2026-10-06 19:11 Unity 6000.6.0f1 Test Runner Edit Mode 73/73 通過（`TestResults_20261006_191140.xml`）。之後燈號改為 10 幀（DEC-44）、小怪反轉一次與右緣回收（DEC-07/08 v1.2，新增 AT-A48、A50c、A55c），再改燈號 15 幀（DEC-46）、失敗接觸小怪消滅（DEC-47，AT-A51/A52/A54/A55/A55c 改寫）、小怪抑制 0.25 公里（DEC-48），Mono 替身重跑 76/76 通過；請在編輯器再 Run All 一次後勾選。",
-        "2026-10-06 6000.6.0f1 Test Runner：cube game 73 tests 通過（0.022s）"
+        "2026-10-06 6000.6.0f1 Test Runner：cube game 73 tests 通過（0.022s）",
+        "2026-12-23 13:05 使用者在 Unity Test Runner 執行 Edit Mode，83/83 通過（`TestResults_20261223_130504.xml`，存為 `test-results/EditMode.xml`），含 AT-A93。結果來自加入補間（DEC-64）之前的版本，缺 AT-A94～A98，待重跑。"
       ]
     },
     {
