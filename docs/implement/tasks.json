@@ -1175,7 +1175,8 @@
       ],
       "manualResults": [],
       "log": [
-        "2026-12-23 程式完成。雲端環境沒有 Unity：介面程式對 UnityEngine 2021.3 參考組件編譯通過（uGUI 用替身），另以替身執行 97 個測試通過（不含需要字型的 AT-A93），並模擬拖曳、重疊彈回、頂欄限制、第二根手指、存檔與恢復預設。待 Unity Test Runner 重跑與 AT-M18 手動驗收。"
+        "2026-12-23 程式完成。雲端環境沒有 Unity：介面程式對 UnityEngine 2021.3 參考組件編譯通過（uGUI 用替身），另以替身執行 97 個測試通過（不含需要字型的 AT-A93），並模擬拖曳、重疊彈回、頂欄限制、第二根手指、存檔與恢復預設。待 Unity Test Runner 重跑與 AT-M18 手動驗收。",
+        "2026-12-23 14:05 使用者在 Unity Test Runner 執行，AT-A99～A101 通過。待 AT-M18 手動驗收。"
       ]
     },
     {
@@ -1303,7 +1304,8 @@
         "2026-10-06 19:11 Unity 6000.6.0f1 Test Runner Edit Mode 73/73 通過（`TestResults_20261006_191140.xml`）。之後燈號改為 10 幀（DEC-44）、小怪反轉一次與右緣回收（DEC-07/08 v1.2，新增 AT-A48、A50c、A55c），再改燈號 15 幀（DEC-46）、失敗接觸小怪消滅（DEC-47，AT-A51/A52/A54/A55/A55c 改寫）、小怪抑制 0.25 公里（DEC-48），Mono 替身重跑 76/76 通過；請在編輯器再 Run All 一次後勾選。",
         "2026-10-06 6000.6.0f1 Test Runner：cube game 73 tests 通過（0.022s）",
         "2026-12-23 13:05 使用者在 Unity Test Runner 執行 Edit Mode，83/83 通過（`TestResults_20261223_130504.xml`，存為 `test-results/EditMode.xml`），含 AT-A93。結果來自加入補間（DEC-64）之前的版本，缺 AT-A94～A98，待重跑。",
-        "2026-12-23 13:35 使用者在 Unity Test Runner 重跑 Edit Mode，95/95 通過（`TestResults_20261223_133512.xml`，取代 `test-results/EditMode.xml`），含補間版本的 AT-A94～A98。"
+        "2026-12-23 13:35 使用者在 Unity Test Runner 重跑 Edit Mode，95/95 通過（`TestResults_20261223_133512.xml`，取代 `test-results/EditMode.xml`），含補間版本的 AT-A94～A98。",
+        "2026-12-23 14:05 使用者在 Unity Test Runner 執行 Edit Mode，98/98 通過（`TestResults_20261223_140542.xml`，取代 `test-results/EditMode.xml`），含按鍵位置調整的 AT-A99～A101。"
       ]
     },
     {

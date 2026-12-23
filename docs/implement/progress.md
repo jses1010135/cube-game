@@ -2,14 +2,14 @@
 
 > 本檔由 `python3 docs/implement/progress.py` 產生，不要手改。任務定義在 [tasks.json](./tasks.json)。
 
-測試結果：`docs/implement/test-results/EditMode.xml`，95 個測試，失敗 0 個。
+測試結果：`docs/implement/test-results/EditMode.xml`，98 個測試，失敗 0 個。
 
-**完成 38／40**
+**完成 39／40**
 
 ```mermaid
 pie showData title 任務狀態
-  "待跑測試" : 2
-  "完成" : 38
+  "待手動驗收" : 1
+  "完成" : 39
 ```
 
 ## 各階段
@@ -23,7 +23,7 @@ pie showData title 任務狀態
 | P4 對局迴圈 | `██████████` | 3／3 |
 | P5 世界表現 | `██████████` | 6／6 |
 | P6 介面 | `█████████░` | 10／11 |
-| P7 總驗收 | `███████░░░` | 2／3 |
+| P7 總驗收 | `██████████` | 3／3 |
 
 ## 相依圖
 
@@ -83,11 +83,11 @@ flowchart LR
     T_P6_08["T-P6-08<br/>KeyboardHintView"]:::完成
     T_P6_09["T-P6-09<br/>StartMenuView"]:::完成
     T_P6_10["T-P6-10<br/>UI 中文字型"]:::完成
-    T_P6_11["T-P6-11<br/>手機調整按鍵位置"]:::待跑測試
+    T_P6_11["T-P6-11<br/>手機調整按鍵位置"]:::待手動驗收
     T_P6_06["T-P6-06<br/>場景接線"]:::完成
   end
   subgraph P7["P7 總驗收"]
-    T_P7_01["T-P7-01<br/>Edit Mode 全數通過"]:::待跑測試
+    T_P7_01["T-P7-01<br/>Edit Mode 全數通過"]:::完成
     T_P7_02["T-P7-02<br/>手動版面與操作"]:::完成
     T_P7_03["T-P7-03<br/>四平台編譯"]:::完成
   end
@@ -215,8 +215,8 @@ flowchart LR
 | T-P6-08 | KeyboardHintView | 完成 |  |
 | T-P6-09 | StartMenuView | 完成 |  |
 | T-P6-10 | UI 中文字型 | 完成 |  |
-| T-P6-11 | 手機調整按鍵位置 | 待跑測試 | 結果檔沒有：AT-A99、AT-A100、AT-A101 |
+| T-P6-11 | 手機調整按鍵位置 | 待手動驗收 | AT-M18 |
 | T-P6-06 | 場景接線 | 完成 |  |
-| T-P7-01 | Edit Mode 全數通過 | 待跑測試 | 結果檔沒有：AT-A99、AT-A100、AT-A101 |
+| T-P7-01 | Edit Mode 全數通過 | 完成 |  |
 | T-P7-02 | 手動版面與操作 | 完成 |  |
 | T-P7-03 | 四平台編譯 | 完成 |  |
