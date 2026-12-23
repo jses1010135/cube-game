@@ -65,6 +65,7 @@ namespace CubeRhythm.Application
                 Color = rng.Int(0, 2) == 0 ? LightColor.Red : LightColor.Green,
                 Hp = GameBalance.MobHp,
                 X = spawnX,
+                PreviousX = spawnX,
                 Heading = MobHeading.Left
             };
             _alive.Add(state);
@@ -83,8 +84,18 @@ namespace CubeRhythm.Application
                 _nextId = state.Id + 1;
             }
 
+            state.PreviousX = state.X;
             _alive.Add(state);
             return state;
+        }
+
+        /// <summary>模擬步開始時記下每隻小怪目前的 X，供畫面補間（DEC-64）。</summary>
+        public void RecordPreviousPositions()
+        {
+            for (int i = 0; i < _alive.Count; i++)
+            {
+                _alive[i].PreviousX = _alive[i].X;
+            }
         }
 
         public void MoveAll(float stepPixels)

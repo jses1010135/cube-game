@@ -17,6 +17,17 @@ namespace CubeRhythm.Application
         private double _accumulator;
 
         public double Accumulator => _accumulator;
+
+        /// <summary>距離下一個模擬步的進度，0 到 1。只供畫面補間（DEC-64）。</summary>
+        public float Alpha
+        {
+            get
+            {
+                double alpha = _accumulator / StepSeconds;
+                return alpha >= 1d ? 1f : (float)alpha;
+            }
+        }
+
         public Action<string> OnOverrun;
 
         public void Reset()
@@ -60,6 +71,38 @@ namespace CubeRhythm.Application
             }
 
             return steps;
+        }
+    }
+
+    /// <summary>
+    /// X-17。地面捲動的補間（DEC-64）。最後一個模擬步只先捲 alpha 的份量，其餘留到後面的渲染幀，
+    /// 與小怪、BOSS 的補間位置同步。捲動總量不變。
+    /// </summary>
+    public sealed class ScrollInterpolator
+    {
+        private float _lastStepPixels;
+        private float _heldBack;
+
+        public void Reset()
+        {
+            _lastStepPixels = 0f;
+            _heldBack = 0f;
+        }
+
+        /// <summary>記下一個模擬步的位移。</summary>
+        public void AddStep(float stepPixels)
+        {
+            _heldBack += stepPixels;
+            _lastStepPixels = stepPixels;
+        }
+
+        /// <summary>回傳這個渲染幀該捲的像素。</summary>
+        public float Consume(float alpha)
+        {
+            float hold = _lastStepPixels * (1f - alpha);
+            float pixels = _heldBack - hold;
+            _heldBack = hold;
+            return pixels;
         }
     }
 
@@ -265,6 +308,10 @@ namespace CubeRhythm.Application
                 return 0f;
             }
 
+            // 0. 記下移動前的位置，只供畫面補間（DEC-64）。
+            Spawner.RecordPreviousPositions();
+            Boss.RecordPreviousPosition();
+
             // 1. 未凍結則加速，再以新速度位移、累加距離。
             Speed.AccelerateOneStep();
             int speedQuantum = Speed.SpeedQuantum;
@@ -403,6 +450,7 @@ namespace CubeRhythm.Application
         private readonly Dictionary<int, MobEnemy> _mobViews = new Dictionary<int, MobEnemy>();
         private readonly List<int> _staleIds = new List<int>();
         private readonly SimClock _clock = new SimClock();
+        private readonly ScrollInterpolator _scroll = new ScrollInterpolator();
 
         private GameSimulation _sim;
         private HighScoreRepository _repository;
@@ -423,7 +471,7 @@ namespace CubeRhythm.Application
         public event Action<bool> PauseChanged;
         public event Action<int> ResumeCountdownChanged;
         public float ResumeCountdownRemaining => _sim != null ? _sim.ResumeCountdownRemaining : 0f;
-        /// <summary>本渲染幀全部模擬步的世界位移像素和，供地面捲動。</summary>
+        /// <summary>本渲染幀補間後的世界位移像素，供地面捲動（DEC-64）。</summary>
         public event Action<float> WorldScrolled;
 
         public void Configure(PlayfieldLayout playfield, Camera camera, PlayerMotor playerMotor, MobEnemy mobTemplate, Transform mobParent, BossView boss)
@@ -542,6 +590,7 @@ namespace CubeRhythm.Application
         public void StartNew()
         {
             _clock.Reset();
+            _scroll.Reset();
             ApplyCameraEdges();
             _sim.StartNew();
             ClearMobViews();
@@ -566,14 +615,16 @@ namespace CubeRhythm.Application
             }
 
             ApplyCameraEdges();
-            float scrolled = 0f;
             _clock.Consume(deltaTimeSeconds, () =>
             {
-                scrolled += _sim.Step();
+                _scroll.AddStep(_sim.Step());
                 return _sim.Phase != GamePhase.Result;
             });
 
-            SyncViews();
+            // 進入 Result 後不再有下一步，直接畫到最後結算的位置。
+            float alpha = _sim.Phase == GamePhase.Result ? 1f : _clock.Alpha;
+            SyncViews(alpha);
+            float scrolled = _scroll.Consume(alpha);
             if (scrolled > 0f)
             {
                 WorldScrolled?.Invoke(scrolled);
@@ -621,11 +672,11 @@ namespace CubeRhythm.Application
             _sim.CameraRight = worldCamera.transform.position.x + halfWidth;
         }
 
-        private void SyncViews()
+        private void SyncViews(float alpha)
         {
             SyncPlayer();
-            SyncMobs();
-            SyncBoss();
+            SyncMobs(alpha);
+            SyncBoss(alpha);
         }
 
         private void SyncPlayer()
@@ -638,7 +689,7 @@ namespace CubeRhythm.Application
             player.Apply(new Vector2(layout.playerX, layout.LaneY(_sim.Height.Lane)), _sim.Light.Color);
         }
 
-        private void SyncMobs()
+        private void SyncMobs(float alpha)
         {
             IReadOnlyList<MobState> alive = _sim.Spawner.Alive;
             _staleIds.Clear();
@@ -686,11 +737,11 @@ namespace CubeRhythm.Application
                     _mobViews[state.Id] = view;
                 }
 
-                view.Apply(state, layout.LaneY(state.Lane));
+                view.Apply(state, layout.LaneY(state.Lane), alpha);
             }
         }
 
-        private void SyncBoss()
+        private void SyncBoss(float alpha)
         {
             if (bossView == null)
             {
@@ -704,7 +755,7 @@ namespace CubeRhythm.Application
             }
 
             BossRuntime runtime = _sim.Boss.Runtime;
-            bossView.Apply(runtime, layout.LaneY(runtime.Lane));
+            bossView.Apply(runtime, layout.LaneY(runtime.Lane), alpha);
         }
 
         private void ClearMobViews()

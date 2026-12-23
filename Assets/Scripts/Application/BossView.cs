@@ -34,7 +34,7 @@ namespace CubeRhythm.Application
             }
         }
 
-        public void Apply(BossRuntime runtime, float laneY)
+        public void Apply(BossRuntime runtime, float laneY, float alpha)
         {
             if (!gameObject.activeSelf)
             {
@@ -49,7 +49,7 @@ namespace CubeRhythm.Application
                 if (fill != null) fill.sprite = sprite;
             }
 
-            transform.position = new Vector3(runtime.X, laneY, 0f);
+            transform.position = new Vector3(runtime.RenderX(alpha), laneY, 0f);
             bool showColor = runtime.Motion == BossMotion.Telegraph || runtime.Motion == BossMotion.Dash;
             Color color = Palette.Of(runtime.TelegraphColor);
             if (outline != null)

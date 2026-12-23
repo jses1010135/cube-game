@@ -16,9 +16,17 @@ namespace CubeRhythm.Application
         public int MaxHp;
         public float AnchorX;
         public float X;
+        /// <summary>上一個模擬步結束時的 X。只供畫面補間，規則不讀（DEC-64）。</summary>
+        public float PreviousX;
         public BossMotion Motion;
         public int StepsRemaining;
         public int PendingCooldownSteps;
+
+        /// <summary>補間後的畫面 X。alpha 0 是上一步、1 是最新一步。</summary>
+        public float RenderX(float alpha)
+        {
+            return PreviousX + (X - PreviousX) * alpha;
+        }
     }
 
     /// <summary>C-09。預兆、衝刺、回錨點、冷卻、生命（§3.4、§5.5、DEC-06、DEC-11、DEC-12）。</summary>
@@ -58,11 +66,21 @@ namespace CubeRhythm.Application
                 MaxHp = GameBalance.BossFirstHp + (SpawnIndex - 1) * GameBalance.BossHpIncrease,
                 AnchorX = anchorX,
                 X = anchorX,
+                PreviousX = anchorX,
                 Motion = BossMotion.Telegraph,
                 StepsRemaining = TelegraphSteps
             };
             Runtime.Hp = Runtime.MaxHp;
             IsActive = true;
+        }
+
+        /// <summary>模擬步開始時記下目前 X，供畫面補間（DEC-64）。</summary>
+        public void RecordPreviousPosition()
+        {
+            if (Runtime != null)
+            {
+                Runtime.PreviousX = Runtime.X;
+            }
         }
 
         /// <summary>每個模擬步一次。預兆與冷卻倒數；衝刺與回程每步 2 × frozenSpeed。</summary>

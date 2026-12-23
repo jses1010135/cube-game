@@ -5,7 +5,7 @@ using UnityEngine;
 namespace CubeRhythm.Presentation
 {
     /// <summary>
-    /// X-10。地面色帶：每個渲染幀向左移動該幀全部模擬步的像素和（DEC-26）。
+    /// X-10。地面色帶：每個渲染幀向左移動補間後的位移（DEC-26、DEC-64）。
     /// 由相接的瓦片循環，移出左緣的瓦片接到右側。
     /// </summary>
     public sealed class GroundView : MonoBehaviour

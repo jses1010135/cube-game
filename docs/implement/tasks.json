@@ -729,6 +729,43 @@
       ]
     },
     {
+      "id": "T-P5-06",
+      "title": "畫面補間與高刷新率",
+      "phase": "P5",
+      "dependsOn": [
+        "T-P4-02",
+        "T-P5-03",
+        "T-P5-04",
+        "T-P5-05"
+      ],
+      "spec": [
+        "§5.1",
+        "§6.6",
+        "NFR-03"
+      ],
+      "decisions": [
+        "DEC-23",
+        "DEC-26",
+        "DEC-28",
+        "DEC-64"
+      ],
+      "cases": [
+        "AT-A94",
+        "AT-A95",
+        "AT-A96",
+        "AT-A97",
+        "AT-A98",
+        "AT-M17"
+      ],
+      "outputs": [
+        "Assets/Tests/EditMode/RenderInterpolationTests.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-12-23 程式完成，規則仍是 60 Hz 模擬步。雲端環境沒有 Unity，改以 .NET 8 加 UnityEngine 替身執行（DEC-42）：94 個測試通過，不含需要字型的 AT-A93。另用同一組輸入比對改動前後的規則，30／60／120／144／240 FPS 的計分紀錄完全相同。待 Unity Test Runner 正式執行、高刷新率螢幕手動驗收與重建 WebGL。"
+      ]
+    },
+    {
       "id": "T-P6-01",
       "title": "LandscapeBootstrap",
       "phase": "P6",
@@ -1097,7 +1134,12 @@
         "AT-A89",
         "AT-A90",
         "AT-A92",
-        "AT-A91"
+        "AT-A91",
+        "AT-A94",
+        "AT-A95",
+        "AT-A96",
+        "AT-A97",
+        "AT-A98"
       ],
       "outputs": [],
       "manualResults": [],
@@ -1126,7 +1168,8 @@
         "AT-M09",
         "AT-M10",
         "AT-M11",
-        "AT-M12"
+        "AT-M12",
+        "AT-M17"
       ],
       "outputs": [],
       "manualResults": [],
