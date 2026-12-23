@@ -626,9 +626,17 @@
       "outputs": [
         "Assets/Art/LICENSES.md"
       ],
-      "manualResults": [],
+      "manualResults": [
+        {
+          "case": "AT-M12",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        }
+      ],
       "log": [
-        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。 `LICENSES.md` 已寫；四張 PNG 由建置器產生。"
+        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。 `LICENSES.md` 已寫；四張 PNG 由建置器產生。",
+        "2026-12-23 使用者回報手動驗收全部通過，已記入 `manualResults`。"
       ]
     },
     {
@@ -702,9 +710,17 @@
       "outputs": [
         "Assets/Prefabs/Boss.prefab"
       ],
-      "manualResults": [],
+      "manualResults": [
+        {
+          "case": "AT-M02",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        }
+      ],
       "log": [
-        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。"
+        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。",
+        "2026-12-23 使用者回報手動驗收全部通過，已記入 `manualResults`。"
       ]
     },
     {
@@ -760,11 +776,19 @@
       "outputs": [
         "Assets/Tests/EditMode/RenderInterpolationTests.cs"
       ],
-      "manualResults": [],
+      "manualResults": [
+        {
+          "case": "AT-M17",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        }
+      ],
       "log": [
         "2026-12-23 程式完成，規則仍是 60 Hz 模擬步。雲端環境沒有 Unity，改以 .NET 8 加 UnityEngine 替身執行（DEC-42）：94 個測試通過，不含需要字型的 AT-A93。另用同一組輸入比對改動前後的規則，30／60／120／144／240 FPS 的計分紀錄完全相同。待 Unity Test Runner 正式執行、高刷新率螢幕手動驗收與重建 WebGL。",
         "2026-12-23 使用者的 Test Runner 結果（83/83 通過）沒有 AT-A94～A98，也就是編輯器跑的是加入補間之前的版本。本任務仍待切到 `claude/great-keller-ids2d8` 重跑。",
-        "2026-12-23 13:35 使用者更新到 `main`（f350ad9）後重跑 Unity Test Runner，AT-A94～A98 通過。待高刷新率螢幕手動驗收（AT-M17）與重建 WebGL。"
+        "2026-12-23 13:35 使用者更新到 `main`（f350ad9）後重跑 Unity Test Runner，AT-A94～A98 通過。待高刷新率螢幕手動驗收（AT-M17）與重建 WebGL。",
+        "2026-12-23 使用者回報手動驗收全部通過，已記入 `manualResults`。"
       ]
     },
     {
@@ -789,9 +813,17 @@
       "outputs": [
         "Assets/Scripts/Presentation/LandscapeBootstrap.cs"
       ],
-      "manualResults": [],
+      "manualResults": [
+        {
+          "case": "AT-M11",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        }
+      ],
       "log": [
-        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。"
+        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。",
+        "2026-12-23 使用者回報手動驗收全部通過，已記入 `manualResults`。"
       ]
     },
     {
@@ -818,9 +850,23 @@
       "outputs": [
         "Assets/Scripts/Presentation/HUDView.cs"
       ],
-      "manualResults": [],
+      "manualResults": [
+        {
+          "case": "AT-M03",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        },
+        {
+          "case": "AT-M13",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        }
+      ],
       "log": [
-        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。 文字改用 uGUI Text（DEC-24 v1.1）。"
+        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。 文字改用 uGUI Text（DEC-24 v1.1）。",
+        "2026-12-23 使用者回報手動驗收全部通過，已記入 `manualResults`。"
       ]
     },
     {
@@ -846,9 +892,23 @@
       "outputs": [
         "Assets/Scripts/Presentation/KeyboardInputBinder.cs"
       ],
-      "manualResults": [],
+      "manualResults": [
+        {
+          "case": "AT-M01",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        },
+        {
+          "case": "AT-M06",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        }
+      ],
       "log": [
-        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。"
+        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。",
+        "2026-12-23 使用者回報手動驗收全部通過，已記入 `manualResults`。"
       ]
     },
     {
@@ -878,9 +938,23 @@
       "outputs": [
         "Assets/Scripts/Presentation/VirtualPadView.cs"
       ],
-      "manualResults": [],
+      "manualResults": [
+        {
+          "case": "AT-M08",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        },
+        {
+          "case": "AT-M09",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        }
+      ],
       "log": [
-        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。 2026-10-06 晚間依 DEC-45 改用 `PointerDownTrigger`，按下當幀觸發。 2026-10-07 依 DEC-60 紅綠鍵改到右下角左右排列：`VirtualPadView.Awake` 重新錨定右群組與兩鍵（舊場景免重建），安全區加垂直內縮，`ProjectBuilder.BuildVirtualPad` 同步；Application、Presentation、Editor 以 Unity 內附 Roslyn 編譯通過，待編輯器 AT-M08、AT-M09。"
+        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。 2026-10-06 晚間依 DEC-45 改用 `PointerDownTrigger`，按下當幀觸發。 2026-10-07 依 DEC-60 紅綠鍵改到右下角左右排列：`VirtualPadView.Awake` 重新錨定右群組與兩鍵（舊場景免重建），安全區加垂直內縮，`ProjectBuilder.BuildVirtualPad` 同步；Application、Presentation、Editor 以 Unity 內附 Roslyn 編譯通過，待編輯器 AT-M08、AT-M09。",
+        "2026-12-23 使用者回報手動驗收全部通過，已記入 `manualResults`。"
       ]
     },
     {
@@ -906,9 +980,17 @@
       "outputs": [
         "Assets/Scripts/Presentation/ResultView.cs"
       ],
-      "manualResults": [],
+      "manualResults": [
+        {
+          "case": "AT-M04",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        }
+      ],
       "log": [
-        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。"
+        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。",
+        "2026-12-23 使用者回報手動驗收全部通過，已記入 `manualResults`。"
       ]
     },
     {
@@ -935,9 +1017,17 @@
       "outputs": [
         "Assets/Scripts/Presentation/PauseView.cs"
       ],
-      "manualResults": [],
+      "manualResults": [
+        {
+          "case": "AT-M13",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        }
+      ],
       "log": [
-        "2026-10-07 依規格書 1.6 新增；程式與 `ProjectBuilder.BuildPause` 已寫好並編譯通過，AT-A88～A90 在 Mono 替身通過；場景需重建。"
+        "2026-10-07 依規格書 1.6 新增；程式與 `ProjectBuilder.BuildPause` 已寫好並編譯通過，AT-A88～A90 在 Mono 替身通過；場景需重建。",
+        "2026-12-23 使用者回報手動驗收全部通過，已記入 `manualResults`。"
       ]
     },
     {
@@ -963,9 +1053,17 @@
       "outputs": [
         "Assets/Scripts/Presentation/KeyboardHintView.cs"
       ],
-      "manualResults": [],
+      "manualResults": [
+        {
+          "case": "AT-M14",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        }
+      ],
       "log": [
-        "2026-10-07 依規格書 1.6 新增；程式與 `ProjectBuilder.BuildKeyboardHint` 已寫好並編譯通過；場景需重建。 同日依 DEC-60 紅綠提示改到右下角左右排列，與虛擬鍵共用常數；文字由 `ColorKeySettings` 即時更新；`ProjectBuilder.BuildKeyboardHint` 同步，編譯通過，待編輯器 AT-M14。"
+        "2026-10-07 依規格書 1.6 新增；程式與 `ProjectBuilder.BuildKeyboardHint` 已寫好並編譯通過；場景需重建。 同日依 DEC-60 紅綠提示改到右下角左右排列，與虛擬鍵共用常數；文字由 `ColorKeySettings` 即時更新；`ProjectBuilder.BuildKeyboardHint` 同步，編譯通過，待編輯器 AT-M14。",
+        "2026-12-23 使用者回報手動驗收全部通過，已記入 `manualResults`。"
       ]
     },
     {
@@ -994,9 +1092,17 @@
         "Assets/Scripts/Presentation/StartMenuView.cs",
         "Assets/Scripts/Presentation/ColorKeySettings.cs"
       ],
-      "manualResults": [],
+      "manualResults": [
+        {
+          "case": "AT-M15",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        }
+      ],
       "log": [
-        "2026-10-07 依規格書 2.4 新增（DEC-57）。同日修正按 Play 凍結：開場進入 `Menu` 但開始介面沒有建出來（DEC-59）。`PauseView.Awake` 的補建移到早退之前、`StartMenuView` 加場景載入後自動補建、`ProjectBuilder` 直接建 `StartMenu` 物件；Presentation 與 Editor 組件以 Unity 內附 Roslyn 編譯通過，待編輯器 Play 確認。"
+        "2026-10-07 依規格書 2.4 新增（DEC-57）。同日修正按 Play 凍結：開場進入 `Menu` 但開始介面沒有建出來（DEC-59）。`PauseView.Awake` 的補建移到早退之前、`StartMenuView` 加場景載入後自動補建、`ProjectBuilder` 直接建 `StartMenu` 物件；Presentation 與 Editor 組件以 Unity 內附 Roslyn 編譯通過，待編輯器 Play 確認。",
+        "2026-12-23 使用者回報手動驗收全部通過，已記入 `manualResults`。"
       ]
     },
     {
@@ -1021,11 +1127,55 @@
         "Assets/Resources/Fonts/NotoSansTC-Regular.otf",
         "Assets/Tests/EditMode/UiFontTests.cs"
       ],
-      "manualResults": [],
+      "manualResults": [
+        {
+          "case": "AT-M16",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        }
+      ],
       "log": [
         "2026-12-05 WebGL 版中文空白，改打包 Noto Sans TC 並統一用 `UiFont.Get()`（DEC-63）；`BuildWebGL` 改輸出 `docs/page/main`。Unity 編輯器開著，批次模式不能跑，待重建場景、WebGL 與測試。",
         "2026-12-05 使用者在編輯器重建場景與 WebGL，推上 GitHub Pages（`main.data` 含字型，16.5 MB）。AT-A93 未跑、AT-M16 待使用者在瀏覽器確認。",
-        "2026-12-23 AT-A93 在 Unity Test Runner 通過。AT-M16 待使用者在瀏覽器確認。"
+        "2026-12-23 AT-A93 在 Unity Test Runner 通過。AT-M16 待使用者在瀏覽器確認。",
+        "2026-12-23 使用者回報手動驗收全部通過，已記入 `manualResults`。"
+      ]
+    },
+    {
+      "id": "T-P6-11",
+      "title": "手機調整按鍵位置",
+      "phase": "P6",
+      "dependsOn": [
+        "T-P6-04",
+        "T-P6-09"
+      ],
+      "spec": [
+        "FR-09",
+        "FR-12"
+      ],
+      "decisions": [
+        "DEC-36",
+        "DEC-58",
+        "DEC-60",
+        "DEC-65"
+      ],
+      "layout": "第 7b 節",
+      "cases": [
+        "AT-A99",
+        "AT-A100",
+        "AT-A101",
+        "AT-M18"
+      ],
+      "outputs": [
+        "Assets/Scripts/Presentation/PadLayoutSettings.cs",
+        "Assets/Scripts/Presentation/PadLayoutEditorView.cs",
+        "Assets/Scripts/Presentation/PadKeyDragHandle.cs",
+        "Assets/Tests/EditMode/PadLayoutTests.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-12-23 程式完成。雲端環境沒有 Unity：介面程式對 UnityEngine 2021.3 參考組件編譯通過（uGUI 用替身），另以替身執行 97 個測試通過（不含需要字型的 AT-A93），並模擬拖曳、重疊彈回、頂欄限制、第二根手指、存檔與恢復預設。待 Unity Test Runner 重跑與 AT-M18 手動驗收。"
       ]
     },
     {
@@ -1142,7 +1292,10 @@
         "AT-A95",
         "AT-A96",
         "AT-A97",
-        "AT-A98"
+        "AT-A98",
+        "AT-A99",
+        "AT-A100",
+        "AT-A101"
       ],
       "outputs": [],
       "manualResults": [],
@@ -1177,8 +1330,89 @@
         "AT-M17"
       ],
       "outputs": [],
-      "manualResults": [],
-      "log": []
+      "manualResults": [
+        {
+          "case": "AT-M01",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        },
+        {
+          "case": "AT-M02",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        },
+        {
+          "case": "AT-M03",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        },
+        {
+          "case": "AT-M04",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        },
+        {
+          "case": "AT-M05",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        },
+        {
+          "case": "AT-M06",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        },
+        {
+          "case": "AT-M07",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        },
+        {
+          "case": "AT-M08",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        },
+        {
+          "case": "AT-M09",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        },
+        {
+          "case": "AT-M10",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        },
+        {
+          "case": "AT-M11",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        },
+        {
+          "case": "AT-M12",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        },
+        {
+          "case": "AT-M17",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        }
+      ],
+      "log": [
+        "2026-12-23 使用者回報手動驗收全部通過，已記入 `manualResults`。"
+      ]
     },
     {
       "id": "T-P7-03",
@@ -1195,8 +1429,17 @@
         "AT-M10"
       ],
       "outputs": [],
-      "manualResults": [],
-      "log": []
+      "manualResults": [
+        {
+          "case": "AT-M10",
+          "date": "2026-12-23",
+          "result": "pass",
+          "note": "使用者回報手動驗收全部通過"
+        }
+      ],
+      "log": [
+        "2026-12-23 使用者回報手動驗收全部通過，已記入 `manualResults`。"
+      ]
     }
   ]
 }

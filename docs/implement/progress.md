@@ -4,12 +4,12 @@
 
 測試結果：`docs/implement/test-results/EditMode.xml`，95 個測試，失敗 0 個。
 
-**完成 25／39**
+**完成 38／40**
 
 ```mermaid
 pie showData title 任務狀態
-  "待手動驗收" : 14
-  "完成" : 25
+  "待跑測試" : 2
+  "完成" : 38
 ```
 
 ## 各階段
@@ -21,9 +21,9 @@ pie showData title 任務狀態
 | P2 純規則與存檔 | `██████████` | 5／5 |
 | P3 敵人、碰撞、BOSS | `██████████` | 4／4 |
 | P4 對局迴圈 | `██████████` | 3／3 |
-| P5 世界表現 | `█████░░░░░` | 3／6 |
-| P6 介面 | `█░░░░░░░░░` | 1／10 |
-| P7 總驗收 | `███░░░░░░░` | 1／3 |
+| P5 世界表現 | `██████████` | 6／6 |
+| P6 介面 | `█████████░` | 10／11 |
+| P7 總驗收 | `███████░░░` | 2／3 |
 
 ## 相依圖
 
@@ -66,29 +66,30 @@ flowchart LR
     T_P4_03["T-P4-03<br/>公里、欠戰、抑制的整合測試"]:::完成
   end
   subgraph P5["P5 世界表現"]
-    T_P5_01["T-P5-01<br/>程式貼圖與授權"]:::待手動驗收
+    T_P5_01["T-P5-01<br/>程式貼圖與授權"]:::完成
     T_P5_02["T-P5-02<br/>主角預製物與 PlayerMotor"]:::完成
     T_P5_03["T-P5-03<br/>小怪預製物"]:::完成
-    T_P5_04["T-P5-04<br/>BOSS 預製物"]:::待手動驗收
+    T_P5_04["T-P5-04<br/>BOSS 預製物"]:::完成
     T_P5_05["T-P5-05<br/>地面捲動"]:::完成
-    T_P5_06["T-P5-06<br/>畫面補間與高刷新率"]:::待手動驗收
+    T_P5_06["T-P5-06<br/>畫面補間與高刷新率"]:::完成
   end
   subgraph P6["P6 介面"]
-    T_P6_01["T-P6-01<br/>LandscapeBootstrap"]:::待手動驗收
-    T_P6_02["T-P6-02<br/>HUDView"]:::待手動驗收
-    T_P6_03["T-P6-03<br/>KeyboardInputBinder"]:::待手動驗收
-    T_P6_04["T-P6-04<br/>VirtualPadView"]:::待手動驗收
-    T_P6_05["T-P6-05<br/>ResultView"]:::待手動驗收
-    T_P6_07["T-P6-07<br/>PauseView"]:::待手動驗收
-    T_P6_08["T-P6-08<br/>KeyboardHintView"]:::待手動驗收
-    T_P6_09["T-P6-09<br/>StartMenuView"]:::待手動驗收
-    T_P6_10["T-P6-10<br/>UI 中文字型"]:::待手動驗收
+    T_P6_01["T-P6-01<br/>LandscapeBootstrap"]:::完成
+    T_P6_02["T-P6-02<br/>HUDView"]:::完成
+    T_P6_03["T-P6-03<br/>KeyboardInputBinder"]:::完成
+    T_P6_04["T-P6-04<br/>VirtualPadView"]:::完成
+    T_P6_05["T-P6-05<br/>ResultView"]:::完成
+    T_P6_07["T-P6-07<br/>PauseView"]:::完成
+    T_P6_08["T-P6-08<br/>KeyboardHintView"]:::完成
+    T_P6_09["T-P6-09<br/>StartMenuView"]:::完成
+    T_P6_10["T-P6-10<br/>UI 中文字型"]:::完成
+    T_P6_11["T-P6-11<br/>手機調整按鍵位置"]:::待跑測試
     T_P6_06["T-P6-06<br/>場景接線"]:::完成
   end
   subgraph P7["P7 總驗收"]
-    T_P7_01["T-P7-01<br/>Edit Mode 全數通過"]:::完成
-    T_P7_02["T-P7-02<br/>手動版面與操作"]:::待手動驗收
-    T_P7_03["T-P7-03<br/>四平台編譯"]:::待手動驗收
+    T_P7_01["T-P7-01<br/>Edit Mode 全數通過"]:::待跑測試
+    T_P7_02["T-P7-02<br/>手動版面與操作"]:::完成
+    T_P7_03["T-P7-03<br/>四平台編譯"]:::完成
   end
   T_P0_02 --> T_P0_03
   T_P0_02 --> T_P0_04
@@ -156,6 +157,8 @@ flowchart LR
   T_P4_02 --> T_P6_09
   T_P6_07 --> T_P6_09
   T_P6_09 --> T_P6_10
+  T_P6_04 --> T_P6_11
+  T_P6_09 --> T_P6_11
   T_P5_02 --> T_P6_06
   T_P5_05 --> T_P6_06
   T_P6_01 --> T_P6_06
@@ -197,22 +200,23 @@ flowchart LR
 | T-P4-01 | GameSimulation 與 SimClock | 完成 |  |
 | T-P4-02 | Controller、開局、結束、重來 | 完成 |  |
 | T-P4-03 | 公里、欠戰、抑制的整合測試 | 完成 |  |
-| T-P5-01 | 程式貼圖與授權 | 待手動驗收 | AT-M12 |
+| T-P5-01 | 程式貼圖與授權 | 完成 |  |
 | T-P5-02 | 主角預製物與 PlayerMotor | 完成 |  |
 | T-P5-03 | 小怪預製物 | 完成 |  |
-| T-P5-04 | BOSS 預製物 | 待手動驗收 | AT-M02 |
+| T-P5-04 | BOSS 預製物 | 完成 |  |
 | T-P5-05 | 地面捲動 | 完成 |  |
-| T-P5-06 | 畫面補間與高刷新率 | 待手動驗收 | AT-M17 |
-| T-P6-01 | LandscapeBootstrap | 待手動驗收 | AT-M11 |
-| T-P6-02 | HUDView | 待手動驗收 | AT-M03、AT-M13 |
-| T-P6-03 | KeyboardInputBinder | 待手動驗收 | AT-M01、AT-M06 |
-| T-P6-04 | VirtualPadView | 待手動驗收 | AT-M08、AT-M09 |
-| T-P6-05 | ResultView | 待手動驗收 | AT-M04 |
-| T-P6-07 | PauseView | 待手動驗收 | AT-M13 |
-| T-P6-08 | KeyboardHintView | 待手動驗收 | AT-M14 |
-| T-P6-09 | StartMenuView | 待手動驗收 | AT-M15 |
-| T-P6-10 | UI 中文字型 | 待手動驗收 | AT-M16 |
+| T-P5-06 | 畫面補間與高刷新率 | 完成 |  |
+| T-P6-01 | LandscapeBootstrap | 完成 |  |
+| T-P6-02 | HUDView | 完成 |  |
+| T-P6-03 | KeyboardInputBinder | 完成 |  |
+| T-P6-04 | VirtualPadView | 完成 |  |
+| T-P6-05 | ResultView | 完成 |  |
+| T-P6-07 | PauseView | 完成 |  |
+| T-P6-08 | KeyboardHintView | 完成 |  |
+| T-P6-09 | StartMenuView | 完成 |  |
+| T-P6-10 | UI 中文字型 | 完成 |  |
+| T-P6-11 | 手機調整按鍵位置 | 待跑測試 | 結果檔沒有：AT-A99、AT-A100、AT-A101 |
 | T-P6-06 | 場景接線 | 完成 |  |
-| T-P7-01 | Edit Mode 全數通過 | 完成 |  |
-| T-P7-02 | 手動版面與操作 | 待手動驗收 | AT-M01、AT-M02、AT-M03、AT-M04、AT-M05、AT-M06、AT-M07、AT-M08、AT-M09、AT-M10、AT-M11、AT-M12、AT-M17 |
-| T-P7-03 | 四平台編譯 | 待手動驗收 | AT-M10 |
+| T-P7-01 | Edit Mode 全數通過 | 待跑測試 | 結果檔沒有：AT-A99、AT-A100、AT-A101 |
+| T-P7-02 | 手動版面與操作 | 完成 |  |
+| T-P7-03 | 四平台編譯 | 完成 |  |

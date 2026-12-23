@@ -7,7 +7,7 @@ namespace CubeRhythm.Presentation
 {
     /// <summary>
     /// C-24、FR-12。開始介面：開始、設定、退出遊戲。風格與暫停介面相同（DEC-57）。
-    /// 設定頁可切換顏色鍵：方向鍵左右，或 A／D（DEC-58）。
+    /// 設定頁可切換顏色鍵：方向鍵左右，或 A／D（DEC-58）。手機改為調整虛擬鍵位置（DEC-65）。
     /// </summary>
     public sealed class StartMenuView : MonoBehaviour
     {
@@ -15,6 +15,7 @@ namespace CubeRhythm.Presentation
         [SerializeField] private GameObject menuPanel;
         [SerializeField] private GameObject settingsPanel;
         private Text _inputLabel;
+        private PadLayoutEditorView _padEditor;
 
         /// <summary>
         /// DEC-59。場景載入、各物件 Awake 之後、Controller.Start 切到 Menu 之前補上開始介面，
@@ -102,9 +103,10 @@ namespace CubeRhythm.Presentation
         private void OnPhaseChanged(GamePhase phase)
         {
             bool show = phase == GamePhase.Menu;
-            if (!show && settingsPanel != null)
+            if (!show)
             {
-                settingsPanel.SetActive(false);
+                if (settingsPanel != null) settingsPanel.SetActive(false);
+                if (_padEditor != null) _padEditor.gameObject.SetActive(false);
             }
 
             if (menuPanel != null && menuPanel.activeSelf != show)
@@ -127,10 +129,62 @@ namespace CubeRhythm.Presentation
 
             settingsPanel = CreateOverlay(root, "Settings", font, out RectTransform settings);
             CreateCaption(settings, font, "設定");
-            _inputLabel = CreateButton(settings, font, ColorKeySettings.ButtonLabel(), new Vector2(0f, 0f), ToggleColorKeys);
+            if (ColorKeySettings.IsAvailable)
+            {
+                _inputLabel = CreateButton(settings, font, ColorKeySettings.ButtonLabel(), new Vector2(0f, 0f), ToggleColorKeys);
+            }
+            else
+            {
+                CreateButton(settings, font, "調整按鍵位置", new Vector2(0f, 0f), ShowPadEditor);
+                BuildPadEditor(root, font);
+            }
+
             CreateButton(settings, font, "返回", new Vector2(0f, -70f), ShowMenu);
             settingsPanel.SetActive(false);
             menuPanel.SetActive(false);
+        }
+
+        private void BuildPadEditor(RectTransform root, Font font)
+        {
+            GameObject go = CreateOverlay(root, "PadLayout", font, out RectTransform panel);
+            // 調淡遮罩，看得到主角的位置，避免把鍵放在上面。
+            var image = go.GetComponent<Image>();
+            Color backdrop = image.color;
+            backdrop.a = 0.6f;
+            image.color = backdrop;
+
+            _padEditor = go.AddComponent<PadLayoutEditorView>();
+            _padEditor.Build(panel, font);
+
+            PlaceInTopBar(CreateCaption(panel, font, "拖曳按鍵調整位置"), 0.5f, new Vector2(300f, 40f));
+            Text reset = CreateButton(panel, font, "恢復預設", Vector2.zero, _padEditor.ResetToDefault);
+            PlaceInTopBar((RectTransform)reset.transform.parent, 0f, new Vector2(120f, 40f));
+            Text done = CreateButton(panel, font, "完成", Vector2.zero, ClosePadEditor);
+            PlaceInTopBar((RectTransform)done.transform.parent, 1f, new Vector2(120f, 40f));
+            go.SetActive(false);
+        }
+
+        /// <summary>放進 HUD 頂欄的高度，虛擬鍵拖不到這裡。side：0 左、0.5 中、1 右。</summary>
+        private static void PlaceInTopBar(RectTransform rt, float side, Vector2 size)
+        {
+            rt.anchorMin = new Vector2(side, 1f);
+            rt.anchorMax = new Vector2(side, 1f);
+            rt.pivot = new Vector2(side, 0.5f);
+            rt.sizeDelta = size;
+            // 左右留 40：邊距 20 加上安全區內縮上限 20。
+            rt.anchoredPosition = new Vector2((0.5f - side) * 80f, -PadLayoutSettings.HudHeight * 0.5f);
+        }
+
+        private void ShowPadEditor()
+        {
+            settingsPanel.SetActive(false);
+            _padEditor.Show();
+        }
+
+        private void ClosePadEditor()
+        {
+            _padEditor.gameObject.SetActive(false);
+            ShowSettings();
         }
 
         private void ToggleColorKeys()
@@ -173,7 +227,7 @@ namespace CubeRhythm.Presentation
             return go;
         }
 
-        private static void CreateCaption(RectTransform parent, Font font, string label)
+        private static RectTransform CreateCaption(RectTransform parent, Font font, string label)
         {
             var go = new GameObject("Caption", typeof(RectTransform));
             var rt = go.GetComponent<RectTransform>();
@@ -189,6 +243,7 @@ namespace CubeRhythm.Presentation
             text.color = Palette.HudText;
             text.text = label;
             text.raycastTarget = false;
+            return rt;
         }
 
         private static Text CreateButton(RectTransform parent, Font font, string label, Vector2 position, UnityEngine.Events.UnityAction onClick)

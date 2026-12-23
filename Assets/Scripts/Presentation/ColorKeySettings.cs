@@ -14,6 +14,11 @@ namespace CubeRhythm.Presentation
     {
         public const string PrefsKey = "cube_rhythm_color_keys";
 
+        /// <summary>
+        /// DEC-65。手機用虛擬鍵，沒有顏色鍵可選，設定頁改放調整按鍵位置。用 UnityEngine.Device，編輯器的 Device Simulator 也看得到手機版。
+        /// </summary>
+        public static bool IsAvailable => !UnityEngine.Device.Application.isMobilePlatform;
+
         public static event Action Changed;
 
         public static ColorKeyScheme Current

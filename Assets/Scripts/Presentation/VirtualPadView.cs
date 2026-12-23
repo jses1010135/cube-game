@@ -7,7 +7,7 @@ namespace CubeRhythm.Presentation
 {
     /// <summary>
     /// C-14。左換高、右下角紅綠左右排列（紅左、綠右，DEC-60）。Editor、iOS、Android 顯示；桌面玩家建置關閉（DEC-16）。
-    /// 安全區只內縮，不把鍵推進碰撞區（DEC-36）。
+    /// 安全區只內縮，不把鍵推進碰撞區（DEC-36）。玩家可在手機的設定頁移動三個鍵（DEC-65）。
     /// </summary>
     public sealed class VirtualPadView : MonoBehaviour
     {
@@ -108,8 +108,6 @@ namespace CubeRhythm.Presentation
                 session.PhaseChanged += OnPhaseChanged;
                 OnPhaseChanged(session.Phase);
             }
-
-            ApplySafeArea();
         }
 
         private void OnDisable()
@@ -127,6 +125,10 @@ namespace CubeRhythm.Presentation
         {
             bool show = (phase == GamePhase.Playing || phase == GamePhase.Boss) && ShouldShowOnThisBuild();
             SetButtonsVisible(show);
+            if (show)
+            {
+                PlaceKeys();
+            }
         }
 
         private void SetButtonsVisible(bool visible)
@@ -135,30 +137,32 @@ namespace CubeRhythm.Presentation
             if (rightGroup != null && rightGroup.gameObject.activeSelf != visible) rightGroup.gameObject.SetActive(visible);
         }
 
-        private void ApplySafeArea()
+        /// <summary>依預設或玩家自訂的位置放三個鍵，已含安全區內縮。</summary>
+        private void PlaceKeys()
         {
-            if (Screen.width <= 0)
+            var pad = GetComponent<RectTransform>();
+            if (pad == null)
             {
                 return;
             }
 
-            Rect safe = Screen.safeArea;
-            var canvas = GetComponentInParent<Canvas>();
-            float scale = canvas != null && canvas.scaleFactor > 0f ? canvas.scaleFactor : 1f;
-            float leftInset = Mathf.Clamp(safe.xMin / scale, 0f, MaxSafeAreaShift);
-            float rightInset = Mathf.Clamp((Screen.width - safe.xMax) / scale, 0f, MaxSafeAreaShift);
-            float bottomInset = Mathf.Clamp(safe.yMin / scale, 0f, MaxSafeAreaShift);
+            Rect area = PadLayoutSettings.AreaOf(pad);
+            PlaceKey(pad, area, PadKey.SwitchHeight, switchHeightButton);
+            PlaceKey(pad, area, PadKey.Red, redButton);
+            PlaceKey(pad, area, PadKey.Green, greenButton);
+        }
 
-            if (leftGroup != null)
+        private static void PlaceKey(RectTransform pad, Rect area, PadKey key, Button button)
+        {
+            if (button == null)
             {
-                Vector2 p = leftGroup.anchoredPosition;
-                leftGroup.anchoredPosition = new Vector2(leftInset, p.y);
+                return;
             }
 
-            if (rightGroup != null)
-            {
-                rightGroup.anchoredPosition = new Vector2(-rightInset, bottomInset);
-            }
+            var rt = button.GetComponent<RectTransform>();
+            Vector2 center = PadLayoutSettings.CenterOf(key, pad.rect.size, area);
+            Vector2 pivot = center + Vector2.Scale(rt.pivot - new Vector2(0.5f, 0.5f), PadLayoutSettings.SizeOf(key));
+            rt.position = pad.TransformPoint(pad.rect.min + pivot);
         }
 
         private void OnSwitchHeight()
