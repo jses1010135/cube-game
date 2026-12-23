@@ -12,3 +12,7 @@
 
 # macOS
 .DS_Store
+
+# Local files
+/.utmp/
+/docs/ux.zip
