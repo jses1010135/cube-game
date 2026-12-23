@@ -97,7 +97,7 @@ tasks.json 的格式由 [tasks.schema.json](./tasks.schema.json) 定義，VS Cod
 
 ## 在編輯器裡接手
 
-程式已寫進 `/Users/jason_chon/cube game/Assets`。接下來在 Unity 6000.6.0f1 裡做三件事：
+程式已寫進 `/Users/jason_chon/cube game/Assets`。接下來在 Unity 6000.7.1f1 裡做三件事：
 
 1. 用 Unity Hub 打開專案。第一次載入、`Assets/Scenes/Main.unity` 還不存在時，`ProjectBuilder` 會自動產生貼圖、`PlayfieldLayout.asset`、三個預製物、`Main.unity`，並套用 Player Settings（DEC-41）。沒有自動執行時，用選單 `Cube Rhythm/Build Project`；只缺場景時用 `Cube Rhythm/Rebuild Main Scene Only`。
 2. Window → General → Test Runner → Edit Mode → Run All。結果存到 `docs/implement/test-results/EditMode.xml`，再跑 `python3 docs/implement/progress.py`；編輯器版本寫進 tasks.json 裡 T-P7-01 的 `log`。
@@ -112,6 +112,7 @@ tasks.json 的格式由 [tasks.schema.json](./tasks.schema.json) 定義，VS Cod
 | 1.0 | 2026-10-06 | 依系統規格書與介面版面建立工作單。程式尚未開始。 |
 | 1.1 | 2026-10-06 | 規則層、介面層、Editor 建置器、73 個 Edit Mode 案例寫入 Unity 專案。修訂 DEC-07（穿過後反轉）、DEC-24（uGUI Text），新增 DEC-41～43 與 X-10～X-12。狀態見 02。 |
 | 1.2 | 2026-10-06 | 配合系統規格書 1.1：燈號 7 → 10 個模擬步（DEC-44）。`BossView` 獨立成檔（X-06b）。 |
+| 2.12 | 2026-12-24 | 編輯器升級到 Unity 6000.7.1f1（DEC-69）。 |
 | 2.11 | 2026-12-23 | 配合需求規格書 2.7／系統規格書 3.5：小怪走出左緣就移除（DEC-67、T-P3-05）；首頁與頂欄顯示最高分（DEC-68、T-P6-12）。 |
 | 2.10 | 2026-12-23 | 配合需求規格書 2.6／系統規格書 3.4：離開對局也存最高分（DEC-66、T-P4-04）。 |
 | 2.9 | 2026-12-23 | 配合需求規格書 2.5／系統規格書 3.3：手機的設定改為調整虛擬鍵位置（DEC-65、T-P6-11）。 |

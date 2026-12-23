@@ -59,7 +59,8 @@
       ],
       "manualResults": [],
       "log": [
-        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。 設定由 `ProjectBuilder.ApplyProjectSettings()` 套用。"
+        "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。 設定由 `ProjectBuilder.ApplyProjectSettings()` 套用。",
+        "2026-12-24 編輯器升級到 6000.7.1f1（DEC-69），Player Settings 由編輯器自動轉換；iOS 最低版本變為 16.0。"
       ]
     },
     {
@@ -1422,7 +1423,8 @@
         "2026-12-23 13:35 使用者在 Unity Test Runner 重跑 Edit Mode，95/95 通過（`TestResults_20261223_133512.xml`，取代 `test-results/EditMode.xml`），含補間版本的 AT-A94～A98。",
         "2026-12-23 14:05 使用者在 Unity Test Runner 執行 Edit Mode，98/98 通過（`TestResults_20261223_140542.xml`，取代 `test-results/EditMode.xml`），含按鍵位置調整的 AT-A99～A101。",
         "2026-12-23 15:32 使用者在 Unity Test Runner 執行 Edit Mode，101/101 通過（`TestResults_20261223_153229.xml`，取代 `test-results/EditMode.xml`），含離開對局存最高分的 AT-A102～A104。",
-        "2026-12-23 在專案副本以 Unity 6000.6.0f1 批次模式執行 Edit Mode，101/101 通過（取代 `test-results/EditMode.xml`），含改寫的 AT-A48 與新增的 AT-A105。用副本是因為編輯器正開著原專案。"
+        "2026-12-23 在專案副本以 Unity 6000.6.0f1 批次模式執行 Edit Mode，101/101 通過（取代 `test-results/EditMode.xml`），含改寫的 AT-A48 與新增的 AT-A105。用副本是因為編輯器正開著原專案。",
+        "2026-12-24 升級後在專案副本以 Unity 6000.7.1f1 批次模式執行 Edit Mode，101/101 通過（取代 `test-results/EditMode.xml`）。各平台尚未用新版重新建置。"
       ]
     },
     {

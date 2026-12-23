@@ -1,6 +1,6 @@
 # 方塊節奏遊戲
 
-Unity 6000.6.0f1 專案。實作計劃在 `docs/implement`，規格在 `docs/spec`。
+Unity 6000.7.1f1 專案。實作計劃在 `docs/implement`，規格在 `docs/spec`。
 
 ## 進度追蹤
 
