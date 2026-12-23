@@ -9,3 +9,6 @@
 
 # WebGL build served by GitHub Pages
 !docs/page/main/Build/
+
+# macOS
+.DS_Store
