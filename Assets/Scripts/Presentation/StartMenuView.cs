@@ -15,6 +15,7 @@ namespace CubeRhythm.Presentation
         [SerializeField] private GameObject menuPanel;
         [SerializeField] private GameObject settingsPanel;
         private Text _inputLabel;
+        private Text _highScoreLabel;
         private PadLayoutEditorView _padEditor;
 
         /// <summary>
@@ -109,6 +110,11 @@ namespace CubeRhythm.Presentation
                 if (_padEditor != null) _padEditor.gameObject.SetActive(false);
             }
 
+            if (show && _highScoreLabel != null)
+            {
+                _highScoreLabel.text = "最高分 " + session.HighScore;
+            }
+
             if (menuPanel != null && menuPanel.activeSelf != show)
             {
                 menuPanel.SetActive(show);
@@ -119,7 +125,12 @@ namespace CubeRhythm.Presentation
         {
             Font font = UiFont.Get();
             menuPanel = CreateOverlay(root, "Menu", font, out RectTransform menu);
-            CreateCaption(menu, font, "方塊節奏");
+            // DEC-68。標題上移，最高分放在標題與「開始」之間。
+            CreateCaption(menu, font, "方塊節奏").anchoredPosition = new Vector2(0f, 134f);
+            RectTransform highScore = CreateCaption(menu, font, "最高分 0");
+            highScore.anchoredPosition = new Vector2(0f, 90f);
+            _highScoreLabel = highScore.GetComponent<Text>();
+            _highScoreLabel.fontSize = 16;
             CreateButton(menu, font, "開始", new Vector2(0f, 40f), () => session?.StartNew());
             CreateButton(menu, font, "設定", new Vector2(0f, -20f), ShowSettings);
 #if !UNITY_WEBGL

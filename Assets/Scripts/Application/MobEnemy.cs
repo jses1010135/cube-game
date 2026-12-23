@@ -27,11 +27,6 @@ namespace CubeRhythm.Application
             float delta = stepPixels * GameBalance.MobSpeedMultiplier;
             X += Heading == MobHeading.Left ? -delta : delta;
         }
-
-        public void FlipHeading()
-        {
-            Heading = Heading == MobHeading.Left ? MobHeading.Right : MobHeading.Left;
-        }
     }
 
     /// <summary>C-07。小怪視圖：外形、顏色、朝向。不計算規則。</summary>

@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace CubeRhythm.Presentation
 {
-    /// <summary>C-15。分數、可選距離、三格生命。只訂閱事件，不回查敵人。</summary>
+    /// <summary>C-15。分數、可選距離、最高分、三格生命。只訂閱事件，不回查敵人。</summary>
     public sealed class HUDView : MonoBehaviour
     {
         [SerializeField] private GameSessionController session;
@@ -15,6 +15,7 @@ namespace CubeRhythm.Presentation
         [SerializeField] private GameObject root;
         [SerializeField] private Button pauseButton;
         [SerializeField] private bool showDistance = true;
+        private Text _highScoreValue;
 
         public void Configure(GameSessionController controller, Text score, Text distance, Image[] lives, GameObject hudRoot, Button pause = null)
         {
@@ -24,6 +25,16 @@ namespace CubeRhythm.Presentation
             lifeCells = lives;
             root = hudRoot;
             pauseButton = pause;
+        }
+
+        private void Awake()
+        {
+            // DEC-68。複製公尺文字放進同一個置中群組，不必重建場景。
+            if (distanceValue != null)
+            {
+                _highScoreValue = Instantiate(distanceValue, distanceValue.transform.parent);
+                _highScoreValue.name = "HighScoreValue";
+            }
         }
 
         private void OnEnable()
@@ -98,6 +109,12 @@ namespace CubeRhythm.Presentation
             if (scoreValue != null)
             {
                 scoreValue.text = total.ToString();
+            }
+
+            if (_highScoreValue != null)
+            {
+                // 存檔每 3 秒才寫一次，破紀錄時直接跟著目前分數。
+                _highScoreValue.text = "最高分 " + Mathf.Max(session.HighScore, total);
             }
         }
 

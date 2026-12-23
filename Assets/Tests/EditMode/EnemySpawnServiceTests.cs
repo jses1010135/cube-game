@@ -103,48 +103,19 @@ namespace CubeRhythm.Tests
         }
 
         [Test]
-        public void AT_A48_ReverseAtCameraEdges_BothSidesKeepBouncing()
+        public void AT_A48_RemovePastLeftEdge_OnlyFullyOffscreen()
         {
             var s = new EnemySpawnService();
             s.Reset();
             const float cameraLeft = -480f;
-            const float cameraRight = 480f;
             const float half = 22f;
-            MobState atRight = s.SpawnDefined(new MobState
-            {
-                Lane = Lane.Low,
-                Color = LightColor.Red,
-                X = cameraRight - half + 1f,
-                Heading = MobHeading.Right,
-            });
-            MobState atLeft = s.SpawnDefined(new MobState
-            {
-                Lane = Lane.High,
-                Color = LightColor.Green,
-                X = cameraLeft + half - 1f,
-                Heading = MobHeading.Left,
-            });
-            MobState inside = s.SpawnDefined(new MobState
-            {
-                Lane = Lane.Low,
-                Color = LightColor.Red,
-                X = 0f,
-                Heading = MobHeading.Left,
-            });
+            s.SpawnDefined(new MobState { X = cameraLeft - half });
+            MobState touching = s.SpawnDefined(new MobState { X = cameraLeft - half + 1f });
+            MobState entering = s.SpawnDefined(new MobState { X = SpawnX });
 
-            Assert.AreEqual(2, s.ReverseAtCameraEdges(cameraLeft, cameraRight, half));
-            Assert.AreEqual(3, s.Alive.Count);
-            Assert.AreEqual(MobHeading.Left, atRight.Heading);
-            Assert.AreEqual(cameraRight - half, atRight.X);
-            Assert.AreEqual(MobHeading.Right, atLeft.Heading);
-            Assert.AreEqual(cameraLeft + half, atLeft.X);
-            Assert.AreEqual(MobHeading.Left, inside.Heading);
-            Assert.AreEqual(0f, inside.X);
-
-            atRight.X = cameraLeft + half - 1f;
-            Assert.AreEqual(1, s.ReverseAtCameraEdges(cameraLeft, cameraRight, half));
-            Assert.AreEqual(MobHeading.Right, atRight.Heading);
-            Assert.AreEqual(cameraLeft + half, atRight.X);
+            Assert.AreEqual(1, s.RemovePastLeftEdge(cameraLeft, half));
+            CollectionAssert.AreEqual(new[] { touching, entering }, s.Alive);
+            Assert.AreEqual(MobHeading.Left, touching.Heading);
         }
 
         [Test]

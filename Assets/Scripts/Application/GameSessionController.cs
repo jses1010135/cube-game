@@ -352,7 +352,7 @@ namespace CubeRhythm.Application
             // 5. 移動小怪與 BOSS 狀態。
             float stepPixels = Speed.CurrentSpeed;
             Spawner.MoveAll(stepPixels);
-            Spawner.ReverseAtCameraEdges(CameraLeft, CameraRight, _layout.MobHalfWidth); // DEC-52
+            Spawner.RemovePastLeftEdge(CameraLeft, _layout.MobHalfWidth); // DEC-67
             if (Boss.IsActive)
             {
                 Boss.TickMotion(Speed.FrozenSpeed, _layout.playerX, _rng);

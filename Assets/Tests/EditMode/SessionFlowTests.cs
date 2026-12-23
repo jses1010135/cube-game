@@ -237,24 +237,22 @@ namespace CubeRhythm.Tests
         }
 
         [Test]
-        public void DodgedMobBouncesAtCameraRight()
+        public void AT_A105_DodgedMobLeavesLeftEdge()
         {
             var sim = SimFactory.NewSim(out _, out _);
             MobState mob = SimFactory.PlaceMob(sim, Lane.High, LightColor.Red, sim.Layout.playerX + 60f);
-            float playerX = sim.Layout.playerX;
 
-            // 閃躲穿過後仍朝左，直到鏡頭左緣才折返。
-            SimFactory.StepUntil(sim, () => mob.X < playerX - 100f, 400);
-            Assert.AreEqual(MobHeading.Left, mob.Heading);
-
-            // 左緣折返朝右，仍留場且不計分。
+            // 閃躲穿過後一路朝左，整隻離開鏡頭才移除；不折返、不計分、不扣命。
             int steps = SimFactory.StepUntil(
                 sim,
-                () => mob.Heading == MobHeading.Right && mob.X - sim.Layout.MobHalfWidth <= sim.CameraLeft + 0.01f,
-                2000);
-            Assert.Less(steps, 2000);
-            Assert.AreEqual(sim.CameraLeft, mob.X - sim.Layout.MobHalfWidth, 0.01f);
-            Assert.IsTrue(System.Linq.Enumerable.Contains(sim.Spawner.Alive, mob));
+                () =>
+                {
+                    Assert.AreEqual(MobHeading.Left, mob.Heading);
+                    return !System.Linq.Enumerable.Contains(sim.Spawner.Alive, mob);
+                },
+                400);
+            Assert.Less(steps, 400);
+            Assert.LessOrEqual(mob.X + sim.Layout.MobHalfWidth, sim.CameraLeft);
             Assert.AreEqual(0, sim.Score.KillScore);
             Assert.AreEqual(3, sim.Life.Lives);
         }

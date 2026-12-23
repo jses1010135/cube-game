@@ -3,7 +3,7 @@ using CubeRhythm.Contracts;
 
 namespace CubeRhythm.Application
 {
-    /// <summary>C-06。間距、上限 2、清場、0.25 公里抑制（§5.5、INV-02、DEC-08、DEC-09）。</summary>
+    /// <summary>C-06。間距、清場、離場、0.25 公里抑制（§5.5、INV-02、DEC-08、DEC-09）。</summary>
     public sealed class EnemySpawnService
     {
         private readonly List<MobState> _alive = new List<MobState>();
@@ -107,30 +107,12 @@ namespace CubeRhythm.Application
         }
 
         /// <summary>
-        /// DEC-52。朝向那一側的邊緣碰到鏡頭就折返並對齊。不回收、不計分。
-        /// 朝左、人還在右緣外的小怪不會因此折返。回傳折返數量。
+        /// DEC-67。整隻走出鏡頭左緣就移除，不計分。回傳移除數量。
+        /// 看上一步的位置，補間畫面才不會在邊緣提早消失（DEC-64）。
         /// </summary>
-        public int ReverseAtCameraEdges(float cameraLeft, float cameraRight, float mobHalfWidth)
+        public int RemovePastLeftEdge(float cameraLeft, float mobHalfWidth)
         {
-            int reversed = 0;
-            for (int i = 0; i < _alive.Count; i++)
-            {
-                MobState mob = _alive[i];
-                if (mob.Heading == MobHeading.Right && mob.X + mobHalfWidth >= cameraRight)
-                {
-                    mob.X = cameraRight - mobHalfWidth;
-                    mob.FlipHeading();
-                    reversed++;
-                }
-                else if (mob.Heading == MobHeading.Left && mob.X - mobHalfWidth <= cameraLeft)
-                {
-                    mob.X = cameraLeft + mobHalfWidth;
-                    mob.FlipHeading();
-                    reversed++;
-                }
-            }
-
-            return reversed;
+            return _alive.RemoveAll(mob => mob.PreviousX + mobHalfWidth <= cameraLeft);
         }
 
         public bool Remove(int id)
