@@ -7,7 +7,7 @@
     <key>CFBundleExecutable</key>
     <string>cube game</string>
     <key>CFBundleGetInfoString</key>
-    <string>Unity Player version 6000.6.0f1 (f7f8ed4d1e24). (c) 2005-2026 Unity Technologies. All rights reserved.</string>
+    <string>Unity Player version 6000.7.1f1 (d6f3d73be958). (c) 2005-2026 Unity Technologies. All rights reserved.</string>
     <key>CFBundleIconFile</key>
     <string>PlayerIcon.icns</string>
     <key>CFBundleIdentifier</key>
@@ -40,6 +40,6 @@
     <key>NSPrincipalClass</key>
     <string>PlayerApplication</string>
     <key>UnityBuildNumber</key>
-    <string>f7f8ed4d1e24</string>
+    <string>d6f3d73be958</string>
   </dict>
 </plist>
