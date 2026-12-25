@@ -1424,7 +1424,8 @@
         "2026-12-23 14:05 使用者在 Unity Test Runner 執行 Edit Mode，98/98 通過（`TestResults_20261223_140542.xml`，取代 `test-results/EditMode.xml`），含按鍵位置調整的 AT-A99～A101。",
         "2026-12-23 15:32 使用者在 Unity Test Runner 執行 Edit Mode，101/101 通過（`TestResults_20261223_153229.xml`，取代 `test-results/EditMode.xml`），含離開對局存最高分的 AT-A102～A104。",
         "2026-12-23 在專案副本以 Unity 6000.6.0f1 批次模式執行 Edit Mode，101/101 通過（取代 `test-results/EditMode.xml`），含改寫的 AT-A48 與新增的 AT-A105。用副本是因為編輯器正開著原專案。",
-        "2026-12-24 升級後在專案副本以 Unity 6000.7.1f1 批次模式執行 Edit Mode，101/101 通過（取代 `test-results/EditMode.xml`）。各平台尚未用新版重新建置。"
+        "2026-12-24 升級後在專案副本以 Unity 6000.7.1f1 批次模式執行 Edit Mode，101/101 通過（取代 `test-results/EditMode.xml`）。各平台尚未用新版重新建置。",
+        "2026-12-26 提交升級後由編輯器轉換的場景、Prefab 與設定前，在專案副本以 Unity 6000.7.1f1 批次模式重跑 Edit Mode，101/101 通過（取代 `test-results/EditMode.xml`）；場景與 Prefab 沒有遺失的腳本或參照。"
       ]
     },
     {

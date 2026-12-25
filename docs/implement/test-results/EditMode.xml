@@ -1,475 +1,475 @@
 <?xml version="1.0" encoding="utf-8"?>
-<test-run id="2" testcasecount="101" result="Passed" total="101" passed="101" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.0732894">
-  <test-suite type="TestSuite" id="1000" name="cube game" fullname="cube game" runstate="Runnable" testcasecount="101" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.073289" total="101" passed="101" failed="0" inconclusive="0" skipped="0" asserts="0">
+<test-run id="2" testcasecount="101" result="Passed" total="101" passed="101" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.0776631">
+  <test-suite type="TestSuite" id="1000" name="cube game" fullname="cube game" runstate="Runnable" testcasecount="101" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.077663" total="101" passed="101" failed="0" inconclusive="0" skipped="0" asserts="0">
     <properties>
       <property name="platform" value="EditMode" />
     </properties>
-    <test-suite type="Assembly" id="1118" name="CubeRhythm.Tests.dll" fullname="/private/tmp/claude-501/s/457629644791/scratchpad/p7/Library/ScriptAssemblies/CubeRhythm.Tests.dll" runstate="Runnable" testcasecount="101" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.070795" total="101" passed="101" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1118" name="CubeRhythm.Tests.dll" fullname="/private/tmp/claude-501/s/457629644791/scratchpad/ta/Library/ScriptAssemblies/CubeRhythm.Tests.dll" runstate="Runnable" testcasecount="101" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.074951" total="101" passed="101" failed="0" inconclusive="0" skipped="0" asserts="0">
       <properties>
-        <property name="_PID" value="56224" />
+        <property name="_PID" value="10842" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
         <property name="platform" value="EditMode" />
         <property name="EditorOnly" value="True" />
       </properties>
-      <test-suite type="TestSuite" id="1119" name="CubeRhythm" fullname="CubeRhythm" runstate="Runnable" testcasecount="101" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.070582" total="101" passed="101" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <test-suite type="TestSuite" id="1119" name="CubeRhythm" fullname="CubeRhythm" runstate="Runnable" testcasecount="101" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.074760" total="101" passed="101" failed="0" inconclusive="0" skipped="0" asserts="0">
         <properties />
-        <test-suite type="TestSuite" id="1120" name="Tests" fullname="CubeRhythm.Tests" runstate="Runnable" testcasecount="101" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.070430" total="101" passed="101" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <test-suite type="TestSuite" id="1120" name="Tests" fullname="CubeRhythm.Tests" runstate="Runnable" testcasecount="101" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.074601" total="101" passed="101" failed="0" inconclusive="0" skipped="0" asserts="0">
           <properties />
-          <test-suite type="TestFixture" id="1001" name="BossEncounterControllerTests" fullname="CubeRhythm.Tests.BossEncounterControllerTests" classname="CubeRhythm.Tests.BossEncounterControllerTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.010539" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestFixture" id="1001" name="BossEncounterControllerTests" fullname="CubeRhythm.Tests.BossEncounterControllerTests" classname="CubeRhythm.Tests.BossEncounterControllerTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.013788" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-case id="1002" name="AT_A60_HpGrowsWithSpawnIndex" fullname="CubeRhythm.Tests.BossEncounterControllerTests.AT_A60_HpGrowsWithSpawnIndex" methodname="AT_A60_HpGrowsWithSpawnIndex" classname="CubeRhythm.Tests.BossEncounterControllerTests" runstate="Runnable" seed="924321162" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.004942" asserts="0">
+            <test-case id="1002" name="AT_A60_HpGrowsWithSpawnIndex" fullname="CubeRhythm.Tests.BossEncounterControllerTests.AT_A60_HpGrowsWithSpawnIndex" methodname="AT_A60_HpGrowsWithSpawnIndex" classname="CubeRhythm.Tests.BossEncounterControllerTests" runstate="Runnable" seed="115363153" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.005090" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1003" name="AT_A61_TelegraphLasts24StepsWithoutMoving" fullname="CubeRhythm.Tests.BossEncounterControllerTests.AT_A61_TelegraphLasts24StepsWithoutMoving" methodname="AT_A61_TelegraphLasts24StepsWithoutMoving" classname="CubeRhythm.Tests.BossEncounterControllerTests" runstate="Runnable" seed="234983840" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000203" asserts="0">
+            <test-case id="1003" name="AT_A61_TelegraphLasts24StepsWithoutMoving" fullname="CubeRhythm.Tests.BossEncounterControllerTests.AT_A61_TelegraphLasts24StepsWithoutMoving" methodname="AT_A61_TelegraphLasts24StepsWithoutMoving" classname="CubeRhythm.Tests.BossEncounterControllerTests" runstate="Runnable" seed="1313209169" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000215" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1004" name="AT_A62_DashMovesTwiceFrozenSpeedTowardPlayer" fullname="CubeRhythm.Tests.BossEncounterControllerTests.AT_A62_DashMovesTwiceFrozenSpeedTowardPlayer" methodname="AT_A62_DashMovesTwiceFrozenSpeedTowardPlayer" classname="CubeRhythm.Tests.BossEncounterControllerTests" runstate="Runnable" seed="1143387703" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000044" asserts="0">
+            <test-case id="1004" name="AT_A62_DashMovesTwiceFrozenSpeedTowardPlayer" fullname="CubeRhythm.Tests.BossEncounterControllerTests.AT_A62_DashMovesTwiceFrozenSpeedTowardPlayer" methodname="AT_A62_DashMovesTwiceFrozenSpeedTowardPlayer" classname="CubeRhythm.Tests.BossEncounterControllerTests" runstate="Runnable" seed="950751821" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000043" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1005" name="AT_A63_ReturnSpeedAndCooldownRange" fullname="CubeRhythm.Tests.BossEncounterControllerTests.AT_A63_ReturnSpeedAndCooldownRange" methodname="AT_A63_ReturnSpeedAndCooldownRange" classname="CubeRhythm.Tests.BossEncounterControllerTests" runstate="Runnable" seed="1509964200" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000296" asserts="0">
+            <test-case id="1005" name="AT_A63_ReturnSpeedAndCooldownRange" fullname="CubeRhythm.Tests.BossEncounterControllerTests.AT_A63_ReturnSpeedAndCooldownRange" methodname="AT_A63_ReturnSpeedAndCooldownRange" classname="CubeRhythm.Tests.BossEncounterControllerTests" runstate="Runnable" seed="1107929496" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000313" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1007" name="AT_A63b_ReachingAnchor_EntersCooldown" fullname="CubeRhythm.Tests.BossEncounterControllerTests.AT_A63b_ReachingAnchor_EntersCooldown" methodname="AT_A63b_ReachingAnchor_EntersCooldown" classname="CubeRhythm.Tests.BossEncounterControllerTests" runstate="Runnable" seed="1808604758" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000068" asserts="0">
+            <test-case id="1007" name="AT_A63b_ReachingAnchor_EntersCooldown" fullname="CubeRhythm.Tests.BossEncounterControllerTests.AT_A63b_ReachingAnchor_EntersCooldown" methodname="AT_A63b_ReachingAnchor_EntersCooldown" classname="CubeRhythm.Tests.BossEncounterControllerTests" runstate="Runnable" seed="2124056719" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.002703" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1006" name="AT_A63c_BeginReturn_RerollsLaneKeepsAnchorX" fullname="CubeRhythm.Tests.BossEncounterControllerTests.AT_A63c_BeginReturn_RerollsLaneKeepsAnchorX" methodname="AT_A63c_BeginReturn_RerollsLaneKeepsAnchorX" classname="CubeRhythm.Tests.BossEncounterControllerTests" runstate="Runnable" seed="1960929022" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000141" asserts="0">
+            <test-case id="1006" name="AT_A63c_BeginReturn_RerollsLaneKeepsAnchorX" fullname="CubeRhythm.Tests.BossEncounterControllerTests.AT_A63c_BeginReturn_RerollsLaneKeepsAnchorX" methodname="AT_A63c_BeginReturn_RerollsLaneKeepsAnchorX" classname="CubeRhythm.Tests.BossEncounterControllerTests" runstate="Runnable" seed="1913149672" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000229" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1008" name="AT_A64_CooldownEnds_NewTelegraphWithFreshColor" fullname="CubeRhythm.Tests.BossEncounterControllerTests.AT_A64_CooldownEnds_NewTelegraphWithFreshColor" methodname="AT_A64_CooldownEnds_NewTelegraphWithFreshColor" classname="CubeRhythm.Tests.BossEncounterControllerTests" runstate="Runnable" seed="387445799" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000101" asserts="0">
+            <test-case id="1008" name="AT_A64_CooldownEnds_NewTelegraphWithFreshColor" fullname="CubeRhythm.Tests.BossEncounterControllerTests.AT_A64_CooldownEnds_NewTelegraphWithFreshColor" methodname="AT_A64_CooldownEnds_NewTelegraphWithFreshColor" classname="CubeRhythm.Tests.BossEncounterControllerTests" runstate="Runnable" seed="1945855359" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000131" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1009" name="CooldownSteps_RoundsSecondsTimes60" fullname="CubeRhythm.Tests.BossEncounterControllerTests.CooldownSteps_RoundsSecondsTimes60" methodname="CooldownSteps_RoundsSecondsTimes60" classname="CubeRhythm.Tests.BossEncounterControllerTests" runstate="Runnable" seed="595216177" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000053" asserts="0">
+            <test-case id="1009" name="CooldownSteps_RoundsSecondsTimes60" fullname="CubeRhythm.Tests.BossEncounterControllerTests.CooldownSteps_RoundsSecondsTimes60" methodname="CooldownSteps_RoundsSecondsTimes60" classname="CubeRhythm.Tests.BossEncounterControllerTests" runstate="Runnable" seed="820957967" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000051" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
           </test-suite>
-          <test-suite type="TestFixture" id="1010" name="CollisionResolveServiceTests" fullname="CubeRhythm.Tests.CollisionResolveServiceTests" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.003411" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestFixture" id="1010" name="CollisionResolveServiceTests" fullname="CubeRhythm.Tests.CollisionResolveServiceTests" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.003809" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-case id="1011" name="AT_A50_DifferentLane_Dodge_DoesNotReverse" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A50_DifferentLane_Dodge_DoesNotReverse" methodname="AT_A50_DifferentLane_Dodge_DoesNotReverse" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="768005902" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.001454" asserts="0">
+            <test-case id="1011" name="AT_A50_DifferentLane_Dodge_DoesNotReverse" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A50_DifferentLane_Dodge_DoesNotReverse" methodname="AT_A50_DifferentLane_Dodge_DoesNotReverse" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="2005097235" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.001569" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1012" name="AT_A50c_DodgeWhileHeadingRight_StaysRight" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A50c_DodgeWhileHeadingRight_StaysRight" methodname="AT_A50c_DodgeWhileHeadingRight_StaysRight" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="1162182552" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000068" asserts="0">
+            <test-case id="1012" name="AT_A50c_DodgeWhileHeadingRight_StaysRight" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A50c_DodgeWhileHeadingRight_StaysRight" methodname="AT_A50c_DodgeWhileHeadingRight_StaysRight" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="907039208" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000075" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1014" name="AT_A51_SameLaneNoLight_PlayerHitAndMobConsumed" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A51_SameLaneNoLight_PlayerHitAndMobConsumed" methodname="AT_A51_SameLaneNoLight_PlayerHitAndMobConsumed" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="1567060632" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000087" asserts="0">
+            <test-case id="1014" name="AT_A51_SameLaneNoLight_PlayerHitAndMobConsumed" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A51_SameLaneNoLight_PlayerHitAndMobConsumed" methodname="AT_A51_SameLaneNoLight_PlayerHitAndMobConsumed" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="55419620" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000091" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1015" name="AT_A52_SameLaneWrongColor_PlayerHitAndMobConsumed" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A52_SameLaneWrongColor_PlayerHitAndMobConsumed" methodname="AT_A52_SameLaneWrongColor_PlayerHitAndMobConsumed" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="1231595087" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000060" asserts="0">
+            <test-case id="1015" name="AT_A52_SameLaneWrongColor_PlayerHitAndMobConsumed" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A52_SameLaneWrongColor_PlayerHitAndMobConsumed" methodname="AT_A52_SameLaneWrongColor_PlayerHitAndMobConsumed" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="1762278070" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000063" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1016" name="AT_A53_SameLaneMatchingColor_Kill" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A53_SameLaneMatchingColor_Kill" methodname="AT_A53_SameLaneMatchingColor_Kill" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="997672167" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000097" asserts="0">
+            <test-case id="1016" name="AT_A53_SameLaneMatchingColor_Kill" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A53_SameLaneMatchingColor_Kill" methodname="AT_A53_SameLaneMatchingColor_Kill" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="373067814" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000109" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1017" name="AT_A54_SameOverlap_NotResolvedTwice" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A54_SameOverlap_NotResolvedTwice" methodname="AT_A54_SameOverlap_NotResolvedTwice" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="1746336661" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000100" asserts="0">
+            <test-case id="1017" name="AT_A54_SameOverlap_NotResolvedTwice" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A54_SameOverlap_NotResolvedTwice" methodname="AT_A54_SameOverlap_NotResolvedTwice" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="963999574" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000108" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1018" name="AT_A55_SeparateThenOverlap_ResolvesAgain" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A55_SeparateThenOverlap_ResolvesAgain" methodname="AT_A55_SeparateThenOverlap_ResolvesAgain" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="1966535414" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000063" asserts="0">
+            <test-case id="1018" name="AT_A55_SeparateThenOverlap_ResolvesAgain" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A55_SeparateThenOverlap_ResolvesAgain" methodname="AT_A55_SeparateThenOverlap_ResolvesAgain" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="741389277" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000084" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1019" name="AT_A55b_EdgeTouch_CountsAsContact" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A55b_EdgeTouch_CountsAsContact" methodname="AT_A55b_EdgeTouch_CountsAsContact" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="330950963" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000050" asserts="0">
+            <test-case id="1019" name="AT_A55b_EdgeTouch_CountsAsContact" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A55b_EdgeTouch_CountsAsContact" methodname="AT_A55b_EdgeTouch_CountsAsContact" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="865407798" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000055" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1013" name="AT_A55c_DodgeTwice_NoHitsThenLeavesRight" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A55c_DodgeTwice_NoHitsThenLeavesRight" methodname="AT_A55c_DodgeTwice_NoHitsThenLeavesRight" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="1188553811" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000078" asserts="0">
+            <test-case id="1013" name="AT_A55c_DodgeTwice_NoHitsThenLeavesRight" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A55c_DodgeTwice_NoHitsThenLeavesRight" methodname="AT_A55c_DodgeTwice_NoHitsThenLeavesRight" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="2015748678" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000089" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1020" name="AT_A56_BossBlocked_LosesOneAndReturns" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A56_BossBlocked_LosesOneAndReturns" methodname="AT_A56_BossBlocked_LosesOneAndReturns" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="981902845" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000108" asserts="0">
+            <test-case id="1020" name="AT_A56_BossBlocked_LosesOneAndReturns" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A56_BossBlocked_LosesOneAndReturns" methodname="AT_A56_BossBlocked_LosesOneAndReturns" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="1513918264" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000123" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1021" name="AT_A57_BossWrongLight_PlayerHitAndReturns" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A57_BossWrongLight_PlayerHitAndReturns" methodname="AT_A57_BossWrongLight_PlayerHitAndReturns" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="1592411048" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000051" asserts="0">
+            <test-case id="1021" name="AT_A57_BossWrongLight_PlayerHitAndReturns" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A57_BossWrongLight_PlayerHitAndReturns" methodname="AT_A57_BossWrongLight_PlayerHitAndReturns" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="2141138188" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000063" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1022" name="AT_A58_BossDifferentLane_NobodyHurt" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A58_BossDifferentLane_NobodyHurt" methodname="AT_A58_BossDifferentLane_NobodyHurt" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="1075400135" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000054" asserts="0">
+            <test-case id="1022" name="AT_A58_BossDifferentLane_NobodyHurt" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A58_BossDifferentLane_NobodyHurt" methodname="AT_A58_BossDifferentLane_NobodyHurt" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="1327220969" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000056" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1023" name="AT_A59_BossLastHp_Defeated" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A59_BossLastHp_Defeated" methodname="AT_A59_BossLastHp_Defeated" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="1639981504" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000041" asserts="0">
+            <test-case id="1023" name="AT_A59_BossLastHp_Defeated" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A59_BossLastHp_Defeated" methodname="AT_A59_BossLastHp_Defeated" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="1416414261" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000044" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1024" name="AT_A59b_BossStillOverlapping_NotResolvedTwice" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A59b_BossStillOverlapping_NotResolvedTwice" methodname="AT_A59b_BossStillOverlapping_NotResolvedTwice" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="54755203" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000047" asserts="0">
+            <test-case id="1024" name="AT_A59b_BossStillOverlapping_NotResolvedTwice" fullname="CubeRhythm.Tests.CollisionResolveServiceTests.AT_A59b_BossStillOverlapping_NotResolvedTwice" methodname="AT_A59b_BossStillOverlapping_NotResolvedTwice" classname="CubeRhythm.Tests.CollisionResolveServiceTests" runstate="Runnable" seed="1574946051" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000048" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
           </test-suite>
-          <test-suite type="TestFixture" id="1025" name="DistanceScoreServiceTests" fullname="CubeRhythm.Tests.DistanceScoreServiceTests" classname="CubeRhythm.Tests.DistanceScoreServiceTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000896" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestFixture" id="1025" name="DistanceScoreServiceTests" fullname="CubeRhythm.Tests.DistanceScoreServiceTests" classname="CubeRhythm.Tests.DistanceScoreServiceTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.001074" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-case id="1026" name="AT_A30_Exactly200Px_OnePoint" fullname="CubeRhythm.Tests.DistanceScoreServiceTests.AT_A30_Exactly200Px_OnePoint" methodname="AT_A30_Exactly200Px_OnePoint" classname="CubeRhythm.Tests.DistanceScoreServiceTests" runstate="Runnable" seed="862682653" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000234" asserts="0">
+            <test-case id="1026" name="AT_A30_Exactly200Px_OnePoint" fullname="CubeRhythm.Tests.DistanceScoreServiceTests.AT_A30_Exactly200Px_OnePoint" methodname="AT_A30_Exactly200Px_OnePoint" classname="CubeRhythm.Tests.DistanceScoreServiceTests" runstate="Runnable" seed="706560944" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000262" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1027" name="AT_A31_JustBelow_NoPoint" fullname="CubeRhythm.Tests.DistanceScoreServiceTests.AT_A31_JustBelow_NoPoint" methodname="AT_A31_JustBelow_NoPoint" classname="CubeRhythm.Tests.DistanceScoreServiceTests" runstate="Runnable" seed="300715766" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000036" asserts="0">
+            <test-case id="1027" name="AT_A31_JustBelow_NoPoint" fullname="CubeRhythm.Tests.DistanceScoreServiceTests.AT_A31_JustBelow_NoPoint" methodname="AT_A31_JustBelow_NoPoint" classname="CubeRhythm.Tests.DistanceScoreServiceTests" runstate="Runnable" seed="1955928863" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000040" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1028" name="AT_A32_RemainderCarries" fullname="CubeRhythm.Tests.DistanceScoreServiceTests.AT_A32_RemainderCarries" methodname="AT_A32_RemainderCarries" classname="CubeRhythm.Tests.DistanceScoreServiceTests" runstate="Runnable" seed="751518680" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000033" asserts="0">
+            <test-case id="1028" name="AT_A32_RemainderCarries" fullname="CubeRhythm.Tests.DistanceScoreServiceTests.AT_A32_RemainderCarries" methodname="AT_A32_RemainderCarries" classname="CubeRhythm.Tests.DistanceScoreServiceTests" runstate="Runnable" seed="636240415" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000036" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1029" name="AT_A33_Paused_DistanceGrowsButNoScore" fullname="CubeRhythm.Tests.DistanceScoreServiceTests.AT_A33_Paused_DistanceGrowsButNoScore" methodname="AT_A33_Paused_DistanceGrowsButNoScore" classname="CubeRhythm.Tests.DistanceScoreServiceTests" runstate="Runnable" seed="36075353" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000041" asserts="0">
+            <test-case id="1029" name="AT_A33_Paused_DistanceGrowsButNoScore" fullname="CubeRhythm.Tests.DistanceScoreServiceTests.AT_A33_Paused_DistanceGrowsButNoScore" methodname="AT_A33_Paused_DistanceGrowsButNoScore" classname="CubeRhythm.Tests.DistanceScoreServiceTests" runstate="Runnable" seed="1341681568" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000044" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1030" name="AT_A34_Resume_KeepsRemainder" fullname="CubeRhythm.Tests.DistanceScoreServiceTests.AT_A34_Resume_KeepsRemainder" methodname="AT_A34_Resume_KeepsRemainder" classname="CubeRhythm.Tests.DistanceScoreServiceTests" runstate="Runnable" seed="2092796857" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000041" asserts="0">
+            <test-case id="1030" name="AT_A34_Resume_KeepsRemainder" fullname="CubeRhythm.Tests.DistanceScoreServiceTests.AT_A34_Resume_KeepsRemainder" methodname="AT_A34_Resume_KeepsRemainder" classname="CubeRhythm.Tests.DistanceScoreServiceTests" runstate="Runnable" seed="72313954" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000043" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1031" name="AT_A35_OneKilometerWithoutPause_Is100Points" fullname="CubeRhythm.Tests.DistanceScoreServiceTests.AT_A35_OneKilometerWithoutPause_Is100Points" methodname="AT_A35_OneKilometerWithoutPause_Is100Points" classname="CubeRhythm.Tests.DistanceScoreServiceTests" runstate="Runnable" seed="1482901902" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000075" asserts="0">
+            <test-case id="1031" name="AT_A35_OneKilometerWithoutPause_Is100Points" fullname="CubeRhythm.Tests.DistanceScoreServiceTests.AT_A35_OneKilometerWithoutPause_Is100Points" methodname="AT_A35_OneKilometerWithoutPause_Is100Points" classname="CubeRhythm.Tests.DistanceScoreServiceTests" runstate="Runnable" seed="424421574" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000074" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
           </test-suite>
-          <test-suite type="TestFixture" id="1032" name="EnemySpawnServiceTests" fullname="CubeRhythm.Tests.EnemySpawnServiceTests" classname="CubeRhythm.Tests.EnemySpawnServiceTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.001401" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestFixture" id="1032" name="EnemySpawnServiceTests" fullname="CubeRhythm.Tests.EnemySpawnServiceTests" classname="CubeRhythm.Tests.EnemySpawnServiceTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.001514" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-case id="1033" name="AT_A40_NoAliveCap_ThirdSpawnSucceeds" fullname="CubeRhythm.Tests.EnemySpawnServiceTests.AT_A40_NoAliveCap_ThirdSpawnSucceeds" methodname="AT_A40_NoAliveCap_ThirdSpawnSucceeds" classname="CubeRhythm.Tests.EnemySpawnServiceTests" runstate="Runnable" seed="639587446" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000169" asserts="0">
+            <test-case id="1033" name="AT_A40_NoAliveCap_ThirdSpawnSucceeds" fullname="CubeRhythm.Tests.EnemySpawnServiceTests.AT_A40_NoAliveCap_ThirdSpawnSucceeds" methodname="AT_A40_NoAliveCap_ThirdSpawnSucceeds" classname="CubeRhythm.Tests.EnemySpawnServiceTests" runstate="Runnable" seed="1608795222" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000157" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1034" name="AT_A41_TooClose_Rejected" fullname="CubeRhythm.Tests.EnemySpawnServiceTests.AT_A41_TooClose_Rejected" methodname="AT_A41_TooClose_Rejected" classname="CubeRhythm.Tests.EnemySpawnServiceTests" runstate="Runnable" seed="983960225" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000045" asserts="0">
+            <test-case id="1034" name="AT_A41_TooClose_Rejected" fullname="CubeRhythm.Tests.EnemySpawnServiceTests.AT_A41_TooClose_Rejected" methodname="AT_A41_TooClose_Rejected" classname="CubeRhythm.Tests.EnemySpawnServiceTests" runstate="Runnable" seed="1163164589" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000043" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1035" name="AT_A42_GapExactly280_Accepted" fullname="CubeRhythm.Tests.EnemySpawnServiceTests.AT_A42_GapExactly280_Accepted" methodname="AT_A42_GapExactly280_Accepted" classname="CubeRhythm.Tests.EnemySpawnServiceTests" runstate="Runnable" seed="1393637120" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000037" asserts="0">
+            <test-case id="1035" name="AT_A42_GapExactly280_Accepted" fullname="CubeRhythm.Tests.EnemySpawnServiceTests.AT_A42_GapExactly280_Accepted" methodname="AT_A42_GapExactly280_Accepted" classname="CubeRhythm.Tests.EnemySpawnServiceTests" runstate="Runnable" seed="20830126" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000038" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1036" name="AT_A42b_ExtraGapFromRandom_IsAdded" fullname="CubeRhythm.Tests.EnemySpawnServiceTests.AT_A42b_ExtraGapFromRandom_IsAdded" methodname="AT_A42b_ExtraGapFromRandom_IsAdded" classname="CubeRhythm.Tests.EnemySpawnServiceTests" runstate="Runnable" seed="173964214" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000033" asserts="0">
+            <test-case id="1036" name="AT_A42b_ExtraGapFromRandom_IsAdded" fullname="CubeRhythm.Tests.EnemySpawnServiceTests.AT_A42b_ExtraGapFromRandom_IsAdded" methodname="AT_A42b_ExtraGapFromRandom_IsAdded" classname="CubeRhythm.Tests.EnemySpawnServiceTests" runstate="Runnable" seed="436993809" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000036" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1037" name="AT_A43_BossActive_NoSpawn" fullname="CubeRhythm.Tests.EnemySpawnServiceTests.AT_A43_BossActive_NoSpawn" methodname="AT_A43_BossActive_NoSpawn" classname="CubeRhythm.Tests.EnemySpawnServiceTests" runstate="Runnable" seed="1219007971" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000032" asserts="0">
+            <test-case id="1037" name="AT_A43_BossActive_NoSpawn" fullname="CubeRhythm.Tests.EnemySpawnServiceTests.AT_A43_BossActive_NoSpawn" methodname="AT_A43_BossActive_NoSpawn" classname="CubeRhythm.Tests.EnemySpawnServiceTests" runstate="Runnable" seed="416523286" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000033" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1038" name="AT_A44_ResumeDistance_Gates" fullname="CubeRhythm.Tests.EnemySpawnServiceTests.AT_A44_ResumeDistance_Gates" methodname="AT_A44_ResumeDistance_Gates" classname="CubeRhythm.Tests.EnemySpawnServiceTests" runstate="Runnable" seed="1029091076" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000035" asserts="0">
+            <test-case id="1038" name="AT_A44_ResumeDistance_Gates" fullname="CubeRhythm.Tests.EnemySpawnServiceTests.AT_A44_ResumeDistance_Gates" methodname="AT_A44_ResumeDistance_Gates" classname="CubeRhythm.Tests.EnemySpawnServiceTests" runstate="Runnable" seed="1103852521" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000038" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1039" name="AT_A45_ClearWithoutScore_LeavesKillScoreAlone" fullname="CubeRhythm.Tests.EnemySpawnServiceTests.AT_A45_ClearWithoutScore_LeavesKillScoreAlone" methodname="AT_A45_ClearWithoutScore_LeavesKillScoreAlone" classname="CubeRhythm.Tests.EnemySpawnServiceTests" runstate="Runnable" seed="842127945" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000092" asserts="0">
+            <test-case id="1039" name="AT_A45_ClearWithoutScore_LeavesKillScoreAlone" fullname="CubeRhythm.Tests.EnemySpawnServiceTests.AT_A45_ClearWithoutScore_LeavesKillScoreAlone" methodname="AT_A45_ClearWithoutScore_LeavesKillScoreAlone" classname="CubeRhythm.Tests.EnemySpawnServiceTests" runstate="Runnable" seed="116614650" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000094" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1040" name="AT_A46_MoveLeft_DecreasesX" fullname="CubeRhythm.Tests.EnemySpawnServiceTests.AT_A46_MoveLeft_DecreasesX" methodname="AT_A46_MoveLeft_DecreasesX" classname="CubeRhythm.Tests.EnemySpawnServiceTests" runstate="Runnable" seed="464700935" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000028" asserts="0">
+            <test-case id="1040" name="AT_A46_MoveLeft_DecreasesX" fullname="CubeRhythm.Tests.EnemySpawnServiceTests.AT_A46_MoveLeft_DecreasesX" methodname="AT_A46_MoveLeft_DecreasesX" classname="CubeRhythm.Tests.EnemySpawnServiceTests" runstate="Runnable" seed="317468637" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000031" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1041" name="AT_A47_MoveRight_IncreasesX" fullname="CubeRhythm.Tests.EnemySpawnServiceTests.AT_A47_MoveRight_IncreasesX" methodname="AT_A47_MoveRight_IncreasesX" classname="CubeRhythm.Tests.EnemySpawnServiceTests" runstate="Runnable" seed="2042065665" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000026" asserts="0">
+            <test-case id="1041" name="AT_A47_MoveRight_IncreasesX" fullname="CubeRhythm.Tests.EnemySpawnServiceTests.AT_A47_MoveRight_IncreasesX" methodname="AT_A47_MoveRight_IncreasesX" classname="CubeRhythm.Tests.EnemySpawnServiceTests" runstate="Runnable" seed="2093287374" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000027" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1042" name="AT_A48_RemovePastLeftEdge_OnlyFullyOffscreen" fullname="CubeRhythm.Tests.EnemySpawnServiceTests.AT_A48_RemovePastLeftEdge_OnlyFullyOffscreen" methodname="AT_A48_RemovePastLeftEdge_OnlyFullyOffscreen" classname="CubeRhythm.Tests.EnemySpawnServiceTests" runstate="Runnable" seed="1863010297" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000230" asserts="0">
+            <test-case id="1042" name="AT_A48_RemovePastLeftEdge_OnlyFullyOffscreen" fullname="CubeRhythm.Tests.EnemySpawnServiceTests.AT_A48_RemovePastLeftEdge_OnlyFullyOffscreen" methodname="AT_A48_RemovePastLeftEdge_OnlyFullyOffscreen" classname="CubeRhythm.Tests.EnemySpawnServiceTests" runstate="Runnable" seed="676098884" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000261" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1043" name="SpawnUsesRandomLaneShapeColor" fullname="CubeRhythm.Tests.EnemySpawnServiceTests.SpawnUsesRandomLaneShapeColor" methodname="SpawnUsesRandomLaneShapeColor" classname="CubeRhythm.Tests.EnemySpawnServiceTests" runstate="Runnable" seed="1560240035" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000079" asserts="0">
+            <test-case id="1043" name="SpawnUsesRandomLaneShapeColor" fullname="CubeRhythm.Tests.EnemySpawnServiceTests.SpawnUsesRandomLaneShapeColor" methodname="SpawnUsesRandomLaneShapeColor" classname="CubeRhythm.Tests.EnemySpawnServiceTests" runstate="Runnable" seed="1860021175" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000085" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
           </test-suite>
-          <test-suite type="TestFixture" id="1044" name="HighScoreRepositoryTests" fullname="CubeRhythm.Tests.HighScoreRepositoryTests" classname="CubeRhythm.Tests.HighScoreRepositoryTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.001788" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestFixture" id="1044" name="HighScoreRepositoryTests" fullname="CubeRhythm.Tests.HighScoreRepositoryTests" classname="CubeRhythm.Tests.HighScoreRepositoryTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.002076" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-case id="1045" name="AT_A86_OnlyHigherIsWritten" fullname="CubeRhythm.Tests.HighScoreRepositoryTests.AT_A86_OnlyHigherIsWritten" methodname="AT_A86_OnlyHigherIsWritten" classname="CubeRhythm.Tests.HighScoreRepositoryTests" runstate="Runnable" seed="1894193019" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000986" asserts="0">
+            <test-case id="1045" name="AT_A86_OnlyHigherIsWritten" fullname="CubeRhythm.Tests.HighScoreRepositoryTests.AT_A86_OnlyHigherIsWritten" methodname="AT_A86_OnlyHigherIsWritten" classname="CubeRhythm.Tests.HighScoreRepositoryTests" runstate="Runnable" seed="1635781860" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.001057" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1046" name="AT_A87_HigherOverwrites" fullname="CubeRhythm.Tests.HighScoreRepositoryTests.AT_A87_HigherOverwrites" methodname="AT_A87_HigherOverwrites" classname="CubeRhythm.Tests.HighScoreRepositoryTests" runstate="Runnable" seed="1222459900" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000566" asserts="0">
+            <test-case id="1046" name="AT_A87_HigherOverwrites" fullname="CubeRhythm.Tests.HighScoreRepositoryTests.AT_A87_HigherOverwrites" methodname="AT_A87_HigherOverwrites" classname="CubeRhythm.Tests.HighScoreRepositoryTests" runstate="Runnable" seed="1460538016" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000634" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
           </test-suite>
-          <test-suite type="TestFixture" id="1047" name="HighScoreSaveTests" fullname="CubeRhythm.Tests.HighScoreSaveTests" classname="CubeRhythm.Tests.HighScoreSaveTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.001972" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestFixture" id="1047" name="HighScoreSaveTests" fullname="CubeRhythm.Tests.HighScoreSaveTests" classname="CubeRhythm.Tests.HighScoreSaveTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.002064" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-case id="1048" name="AT_A102_Playing_SavesRecordEveryThreeSeconds" fullname="CubeRhythm.Tests.HighScoreSaveTests.AT_A102_Playing_SavesRecordEveryThreeSeconds" methodname="AT_A102_Playing_SavesRecordEveryThreeSeconds" classname="CubeRhythm.Tests.HighScoreSaveTests" runstate="Runnable" seed="1836269511" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.001463" asserts="0">
+            <test-case id="1048" name="AT_A102_Playing_SavesRecordEveryThreeSeconds" fullname="CubeRhythm.Tests.HighScoreSaveTests.AT_A102_Playing_SavesRecordEveryThreeSeconds" methodname="AT_A102_Playing_SavesRecordEveryThreeSeconds" classname="CubeRhythm.Tests.HighScoreSaveTests" runstate="Runnable" seed="930038183" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.001615" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1049" name="AT_A103_Pause_SavesOnceAndNeverLowersRecord" fullname="CubeRhythm.Tests.HighScoreSaveTests.AT_A103_Pause_SavesOnceAndNeverLowersRecord" methodname="AT_A103_Pause_SavesOnceAndNeverLowersRecord" classname="CubeRhythm.Tests.HighScoreSaveTests" runstate="Runnable" seed="466118970" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000093" asserts="0">
+            <test-case id="1049" name="AT_A103_Pause_SavesOnceAndNeverLowersRecord" fullname="CubeRhythm.Tests.HighScoreSaveTests.AT_A103_Pause_SavesOnceAndNeverLowersRecord" methodname="AT_A103_Pause_SavesOnceAndNeverLowersRecord" classname="CubeRhythm.Tests.HighScoreSaveTests" runstate="Runnable" seed="701260583" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000096" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1050" name="AT_A104_SaveHighScore_WorksWhilePlayingButNotInMenu" fullname="CubeRhythm.Tests.HighScoreSaveTests.AT_A104_SaveHighScore_WorksWhilePlayingButNotInMenu" methodname="AT_A104_SaveHighScore_WorksWhilePlayingButNotInMenu" classname="CubeRhythm.Tests.HighScoreSaveTests" runstate="Runnable" seed="2018001480" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000058" asserts="0">
+            <test-case id="1050" name="AT_A104_SaveHighScore_WorksWhilePlayingButNotInMenu" fullname="CubeRhythm.Tests.HighScoreSaveTests.AT_A104_SaveHighScore_WorksWhilePlayingButNotInMenu" methodname="AT_A104_SaveHighScore_WorksWhilePlayingButNotInMenu" classname="CubeRhythm.Tests.HighScoreSaveTests" runstate="Runnable" seed="1835476030" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000063" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
           </test-suite>
-          <test-suite type="TestFixture" id="1051" name="LifeAndScoreTests" fullname="CubeRhythm.Tests.LifeAndScoreTests" classname="CubeRhythm.Tests.LifeAndScoreTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000795" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestFixture" id="1051" name="LifeAndScoreTests" fullname="CubeRhythm.Tests.LifeAndScoreTests" classname="CubeRhythm.Tests.LifeAndScoreTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000866" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-case id="1052" name="AT_A20_ThreeHits_DiesOnce" fullname="CubeRhythm.Tests.LifeAndScoreTests.AT_A20_ThreeHits_DiesOnce" methodname="AT_A20_ThreeHits_DiesOnce" classname="CubeRhythm.Tests.LifeAndScoreTests" runstate="Runnable" seed="1006190333" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000268" asserts="0">
+            <test-case id="1052" name="AT_A20_ThreeHits_DiesOnce" fullname="CubeRhythm.Tests.LifeAndScoreTests.AT_A20_ThreeHits_DiesOnce" methodname="AT_A20_ThreeHits_DiesOnce" classname="CubeRhythm.Tests.LifeAndScoreTests" runstate="Runnable" seed="763601368" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000295" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1053" name="AT_A21_LoseOneAtZero_NoSecondDeath" fullname="CubeRhythm.Tests.LifeAndScoreTests.AT_A21_LoseOneAtZero_NoSecondDeath" methodname="AT_A21_LoseOneAtZero_NoSecondDeath" classname="CubeRhythm.Tests.LifeAndScoreTests" runstate="Runnable" seed="1917096267" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000049" asserts="0">
+            <test-case id="1053" name="AT_A21_LoseOneAtZero_NoSecondDeath" fullname="CubeRhythm.Tests.LifeAndScoreTests.AT_A21_LoseOneAtZero_NoSecondDeath" methodname="AT_A21_LoseOneAtZero_NoSecondDeath" classname="CubeRhythm.Tests.LifeAndScoreTests" runstate="Runnable" seed="1341682417" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000054" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1054" name="AT_A22_TotalIsDistancePlusKill" fullname="CubeRhythm.Tests.LifeAndScoreTests.AT_A22_TotalIsDistancePlusKill" methodname="AT_A22_TotalIsDistancePlusKill" classname="CubeRhythm.Tests.LifeAndScoreTests" runstate="Runnable" seed="277589055" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000044" asserts="0">
+            <test-case id="1054" name="AT_A22_TotalIsDistancePlusKill" fullname="CubeRhythm.Tests.LifeAndScoreTests.AT_A22_TotalIsDistancePlusKill" methodname="AT_A22_TotalIsDistancePlusKill" classname="CubeRhythm.Tests.LifeAndScoreTests" runstate="Runnable" seed="317597571" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000045" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1055" name="AT_A23_NonPositivePoints_Ignored" fullname="CubeRhythm.Tests.LifeAndScoreTests.AT_A23_NonPositivePoints_Ignored" methodname="AT_A23_NonPositivePoints_Ignored" classname="CubeRhythm.Tests.LifeAndScoreTests" runstate="Runnable" seed="1486202925" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000060" asserts="0">
+            <test-case id="1055" name="AT_A23_NonPositivePoints_Ignored" fullname="CubeRhythm.Tests.LifeAndScoreTests.AT_A23_NonPositivePoints_Ignored" methodname="AT_A23_NonPositivePoints_Ignored" classname="CubeRhythm.Tests.LifeAndScoreTests" runstate="Runnable" seed="1705241744" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000062" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
           </test-suite>
-          <test-suite type="TestFixture" id="1056" name="LightAndHeightTests" fullname="CubeRhythm.Tests.LightAndHeightTests" classname="CubeRhythm.Tests.LightAndHeightTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000840" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestFixture" id="1056" name="LightAndHeightTests" fullname="CubeRhythm.Tests.LightAndHeightTests" classname="CubeRhythm.Tests.LightAndHeightTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000920" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-case id="1057" name="AT_A10_ActivateWhenNone_Succeeds" fullname="CubeRhythm.Tests.LightAndHeightTests.AT_A10_ActivateWhenNone_Succeeds" methodname="AT_A10_ActivateWhenNone_Succeeds" classname="CubeRhythm.Tests.LightAndHeightTests" runstate="Runnable" seed="1010594135" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000060" asserts="0">
+            <test-case id="1057" name="AT_A10_ActivateWhenNone_Succeeds" fullname="CubeRhythm.Tests.LightAndHeightTests.AT_A10_ActivateWhenNone_Succeeds" methodname="AT_A10_ActivateWhenNone_Succeeds" classname="CubeRhythm.Tests.LightAndHeightTests" runstate="Runnable" seed="519667698" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000060" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1058" name="AT_A11_DecaysToNoneAfterExactlyLightSimFrames" fullname="CubeRhythm.Tests.LightAndHeightTests.AT_A11_DecaysToNoneAfterExactlyLightSimFrames" methodname="AT_A11_DecaysToNoneAfterExactlyLightSimFrames" classname="CubeRhythm.Tests.LightAndHeightTests" runstate="Runnable" seed="567701928" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000058" asserts="0">
+            <test-case id="1058" name="AT_A11_DecaysToNoneAfterExactlyLightSimFrames" fullname="CubeRhythm.Tests.LightAndHeightTests.AT_A11_DecaysToNoneAfterExactlyLightSimFrames" methodname="AT_A11_DecaysToNoneAfterExactlyLightSimFrames" classname="CubeRhythm.Tests.LightAndHeightTests" runstate="Runnable" seed="70245701" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000063" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1059" name="AT_A12_ActivateWhileLit_RejectedWithoutChange" fullname="CubeRhythm.Tests.LightAndHeightTests.AT_A12_ActivateWhileLit_RejectedWithoutChange" methodname="AT_A12_ActivateWhileLit_RejectedWithoutChange" classname="CubeRhythm.Tests.LightAndHeightTests" runstate="Runnable" seed="1215799267" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000039" asserts="0">
+            <test-case id="1059" name="AT_A12_ActivateWhileLit_RejectedWithoutChange" fullname="CubeRhythm.Tests.LightAndHeightTests.AT_A12_ActivateWhileLit_RejectedWithoutChange" methodname="AT_A12_ActivateWhileLit_RejectedWithoutChange" classname="CubeRhythm.Tests.LightAndHeightTests" runstate="Runnable" seed="119922006" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000041" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1060" name="AT_A13_ActivateNone_Rejected" fullname="CubeRhythm.Tests.LightAndHeightTests.AT_A13_ActivateNone_Rejected" methodname="AT_A13_ActivateNone_Rejected" classname="CubeRhythm.Tests.LightAndHeightTests" runstate="Runnable" seed="199987529" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000037" asserts="0">
+            <test-case id="1060" name="AT_A13_ActivateNone_Rejected" fullname="CubeRhythm.Tests.LightAndHeightTests.AT_A13_ActivateNone_Rejected" methodname="AT_A13_ActivateNone_Rejected" classname="CubeRhythm.Tests.LightAndHeightTests" runstate="Runnable" seed="663914586" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000037" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1061" name="AT_A14_AfterDecay_CanActivateAgain" fullname="CubeRhythm.Tests.LightAndHeightTests.AT_A14_AfterDecay_CanActivateAgain" methodname="AT_A14_AfterDecay_CanActivateAgain" classname="CubeRhythm.Tests.LightAndHeightTests" runstate="Runnable" seed="32941838" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000041" asserts="0">
+            <test-case id="1061" name="AT_A14_AfterDecay_CanActivateAgain" fullname="CubeRhythm.Tests.LightAndHeightTests.AT_A14_AfterDecay_CanActivateAgain" methodname="AT_A14_AfterDecay_CanActivateAgain" classname="CubeRhythm.Tests.LightAndHeightTests" runstate="Runnable" seed="1376102773" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000042" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1062" name="AT_A15_Reset_ClearsLight" fullname="CubeRhythm.Tests.LightAndHeightTests.AT_A15_Reset_ClearsLight" methodname="AT_A15_Reset_ClearsLight" classname="CubeRhythm.Tests.LightAndHeightTests" runstate="Runnable" seed="613187535" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000034" asserts="0">
+            <test-case id="1062" name="AT_A15_Reset_ClearsLight" fullname="CubeRhythm.Tests.LightAndHeightTests.AT_A15_Reset_ClearsLight" methodname="AT_A15_Reset_ClearsLight" classname="CubeRhythm.Tests.LightAndHeightTests" runstate="Runnable" seed="1376027655" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000035" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1063" name="AT_A16_SwitchHeight_Toggles" fullname="CubeRhythm.Tests.LightAndHeightTests.AT_A16_SwitchHeight_Toggles" methodname="AT_A16_SwitchHeight_Toggles" classname="CubeRhythm.Tests.LightAndHeightTests" runstate="Runnable" seed="661696392" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000055" asserts="0">
+            <test-case id="1063" name="AT_A16_SwitchHeight_Toggles" fullname="CubeRhythm.Tests.LightAndHeightTests.AT_A16_SwitchHeight_Toggles" methodname="AT_A16_SwitchHeight_Toggles" classname="CubeRhythm.Tests.LightAndHeightTests" runstate="Runnable" seed="803153733" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000056" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1064" name="AT_A17_HeightAndLight_AreIndependent" fullname="CubeRhythm.Tests.LightAndHeightTests.AT_A17_HeightAndLight_AreIndependent" methodname="AT_A17_HeightAndLight_AreIndependent" classname="CubeRhythm.Tests.LightAndHeightTests" runstate="Runnable" seed="72264833" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000079" asserts="0">
+            <test-case id="1064" name="AT_A17_HeightAndLight_AreIndependent" fullname="CubeRhythm.Tests.LightAndHeightTests.AT_A17_HeightAndLight_AreIndependent" methodname="AT_A17_HeightAndLight_AreIndependent" classname="CubeRhythm.Tests.LightAndHeightTests" runstate="Runnable" seed="1630362214" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000082" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
           </test-suite>
-          <test-suite type="TestFixture" id="1065" name="PadLayoutTests" fullname="CubeRhythm.Tests.PadLayoutTests" classname="CubeRhythm.Tests.PadLayoutTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.003669" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestFixture" id="1065" name="PadLayoutTests" fullname="CubeRhythm.Tests.PadLayoutTests" classname="CubeRhythm.Tests.PadLayoutTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.003888" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-case id="1067" name="AT_A100_KeysStayInAreaAndDetectOverlap" fullname="CubeRhythm.Tests.PadLayoutTests.AT_A100_KeysStayInAreaAndDetectOverlap" methodname="AT_A100_KeysStayInAreaAndDetectOverlap" classname="CubeRhythm.Tests.PadLayoutTests" runstate="Runnable" seed="1304906622" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.001562" asserts="0">
+            <test-case id="1067" name="AT_A100_KeysStayInAreaAndDetectOverlap" fullname="CubeRhythm.Tests.PadLayoutTests.AT_A100_KeysStayInAreaAndDetectOverlap" methodname="AT_A100_KeysStayInAreaAndDetectOverlap" classname="CubeRhythm.Tests.PadLayoutTests" runstate="Runnable" seed="294901424" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.001767" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1068" name="AT_A101_SavedPositionsPersistScaleAndReset" fullname="CubeRhythm.Tests.PadLayoutTests.AT_A101_SavedPositionsPersistScaleAndReset" methodname="AT_A101_SavedPositionsPersistScaleAndReset" classname="CubeRhythm.Tests.PadLayoutTests" runstate="Runnable" seed="1364073274" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.001183" asserts="0">
+            <test-case id="1068" name="AT_A101_SavedPositionsPersistScaleAndReset" fullname="CubeRhythm.Tests.PadLayoutTests.AT_A101_SavedPositionsPersistScaleAndReset" methodname="AT_A101_SavedPositionsPersistScaleAndReset" classname="CubeRhythm.Tests.PadLayoutTests" runstate="Runnable" seed="2036824662" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.001222" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1066" name="AT_A99_DefaultPositionsMatchLayout" fullname="CubeRhythm.Tests.PadLayoutTests.AT_A99_DefaultPositionsMatchLayout" methodname="AT_A99_DefaultPositionsMatchLayout" classname="CubeRhythm.Tests.PadLayoutTests" runstate="Runnable" seed="1279547847" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000472" asserts="0">
+            <test-case id="1066" name="AT_A99_DefaultPositionsMatchLayout" fullname="CubeRhythm.Tests.PadLayoutTests.AT_A99_DefaultPositionsMatchLayout" methodname="AT_A99_DefaultPositionsMatchLayout" classname="CubeRhythm.Tests.PadLayoutTests" runstate="Runnable" seed="743857892" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000481" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
           </test-suite>
-          <test-suite type="TestFixture" id="1069" name="RenderInterpolationTests" fullname="CubeRhythm.Tests.RenderInterpolationTests" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.026245" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestFixture" id="1069" name="RenderInterpolationTests" fullname="CubeRhythm.Tests.RenderInterpolationTests" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.026406" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-case id="1070" name="AT_A94_AlphaIsProgressToNextStep" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A94_AlphaIsProgressToNextStep" methodname="AT_A94_AlphaIsProgressToNextStep" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" seed="2038047889" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000164" asserts="0">
+            <test-case id="1070" name="AT_A94_AlphaIsProgressToNextStep" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A94_AlphaIsProgressToNextStep" methodname="AT_A94_AlphaIsProgressToNextStep" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" seed="976544103" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000199" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1071" name="AT_A95_MobRendersBetweenLastTwoSteps" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A95_MobRendersBetweenLastTwoSteps" methodname="AT_A95_MobRendersBetweenLastTwoSteps" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" seed="1129555485" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000244" asserts="0">
+            <test-case id="1071" name="AT_A95_MobRendersBetweenLastTwoSteps" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A95_MobRendersBetweenLastTwoSteps" methodname="AT_A95_MobRendersBetweenLastTwoSteps" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" seed="1414068862" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000285" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1072" name="AT_A96_BossRendersBetweenStepsAndNewBossStartsAtAnchor" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A96_BossRendersBetweenStepsAndNewBossStartsAtAnchor" methodname="AT_A96_BossRendersBetweenStepsAndNewBossStartsAtAnchor" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" seed="1156442495" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000988" asserts="0">
+            <test-case id="1072" name="AT_A96_BossRendersBetweenStepsAndNewBossStartsAtAnchor" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A96_BossRendersBetweenStepsAndNewBossStartsAtAnchor" methodname="AT_A96_BossRendersBetweenStepsAndNewBossStartsAtAnchor" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" seed="213213240" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000983" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-suite type="ParameterizedMethod" id="1078" name="AT_A97_GroundScrollIsSmoothAndKeepsTotal" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A97_GroundScrollIsSmoothAndKeepsTotal" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.005990" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <test-suite type="ParameterizedMethod" id="1078" name="AT_A97_GroundScrollIsSmoothAndKeepsTotal" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A97_GroundScrollIsSmoothAndKeepsTotal" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.006263" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
               <properties />
-              <test-case id="1073" name="AT_A97_GroundScrollIsSmoothAndKeepsTotal(30.0f)" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A97_GroundScrollIsSmoothAndKeepsTotal(30.0f)" methodname="AT_A97_GroundScrollIsSmoothAndKeepsTotal" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" seed="97420475" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.003315" asserts="0">
+              <test-case id="1073" name="AT_A97_GroundScrollIsSmoothAndKeepsTotal(30.0f)" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A97_GroundScrollIsSmoothAndKeepsTotal(30.0f)" methodname="AT_A97_GroundScrollIsSmoothAndKeepsTotal" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" seed="1990091107" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000806" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1074" name="AT_A97_GroundScrollIsSmoothAndKeepsTotal(60.0f)" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A97_GroundScrollIsSmoothAndKeepsTotal(60.0f)" methodname="AT_A97_GroundScrollIsSmoothAndKeepsTotal" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" seed="432540410" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000630" asserts="0">
+              <test-case id="1074" name="AT_A97_GroundScrollIsSmoothAndKeepsTotal(60.0f)" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A97_GroundScrollIsSmoothAndKeepsTotal(60.0f)" methodname="AT_A97_GroundScrollIsSmoothAndKeepsTotal" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" seed="1496760412" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000635" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1075" name="AT_A97_GroundScrollIsSmoothAndKeepsTotal(120.0f)" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A97_GroundScrollIsSmoothAndKeepsTotal(120.0f)" methodname="AT_A97_GroundScrollIsSmoothAndKeepsTotal" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" seed="1916520654" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000589" asserts="0">
+              <test-case id="1075" name="AT_A97_GroundScrollIsSmoothAndKeepsTotal(120.0f)" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A97_GroundScrollIsSmoothAndKeepsTotal(120.0f)" methodname="AT_A97_GroundScrollIsSmoothAndKeepsTotal" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" seed="1389313764" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000579" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1076" name="AT_A97_GroundScrollIsSmoothAndKeepsTotal(144.0f)" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A97_GroundScrollIsSmoothAndKeepsTotal(144.0f)" methodname="AT_A97_GroundScrollIsSmoothAndKeepsTotal" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" seed="1526622495" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000563" asserts="0">
+              <test-case id="1076" name="AT_A97_GroundScrollIsSmoothAndKeepsTotal(144.0f)" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A97_GroundScrollIsSmoothAndKeepsTotal(144.0f)" methodname="AT_A97_GroundScrollIsSmoothAndKeepsTotal" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" seed="1103157797" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.003127" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1077" name="AT_A97_GroundScrollIsSmoothAndKeepsTotal(240.0f)" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A97_GroundScrollIsSmoothAndKeepsTotal(240.0f)" methodname="AT_A97_GroundScrollIsSmoothAndKeepsTotal" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" seed="1233886464" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000562" asserts="0">
+              <test-case id="1077" name="AT_A97_GroundScrollIsSmoothAndKeepsTotal(240.0f)" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A97_GroundScrollIsSmoothAndKeepsTotal(240.0f)" methodname="AT_A97_GroundScrollIsSmoothAndKeepsTotal" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" seed="163260836" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000657" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
             </test-suite>
-            <test-suite type="ParameterizedMethod" id="1083" name="AT_A98_FrameRateDoesNotChangeScoring" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A98_FrameRateDoesNotChangeScoring" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.018417" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <test-suite type="ParameterizedMethod" id="1083" name="AT_A98_FrameRateDoesNotChangeScoring" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A98_FrameRateDoesNotChangeScoring" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.016138" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
               <properties />
-              <test-case id="1079" name="AT_A98_FrameRateDoesNotChangeScoring(30.0f)" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A98_FrameRateDoesNotChangeScoring(30.0f)" methodname="AT_A98_FrameRateDoesNotChangeScoring" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" seed="1865871340" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.005159" asserts="0">
+              <test-case id="1079" name="AT_A98_FrameRateDoesNotChangeScoring(30.0f)" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A98_FrameRateDoesNotChangeScoring(30.0f)" methodname="AT_A98_FrameRateDoesNotChangeScoring" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" seed="1943643042" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.002878" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1080" name="AT_A98_FrameRateDoesNotChangeScoring(120.0f)" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A98_FrameRateDoesNotChangeScoring(120.0f)" methodname="AT_A98_FrameRateDoesNotChangeScoring" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" seed="1357805642" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.002535" asserts="0">
+              <test-case id="1080" name="AT_A98_FrameRateDoesNotChangeScoring(120.0f)" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A98_FrameRateDoesNotChangeScoring(120.0f)" methodname="AT_A98_FrameRateDoesNotChangeScoring" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" seed="654089541" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.005131" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1081" name="AT_A98_FrameRateDoesNotChangeScoring(144.0f)" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A98_FrameRateDoesNotChangeScoring(144.0f)" methodname="AT_A98_FrameRateDoesNotChangeScoring" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" seed="566420842" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.005224" asserts="0">
+              <test-case id="1081" name="AT_A98_FrameRateDoesNotChangeScoring(144.0f)" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A98_FrameRateDoesNotChangeScoring(144.0f)" methodname="AT_A98_FrameRateDoesNotChangeScoring" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" seed="392814673" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.004823" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1082" name="AT_A98_FrameRateDoesNotChangeScoring(240.0f)" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A98_FrameRateDoesNotChangeScoring(240.0f)" methodname="AT_A98_FrameRateDoesNotChangeScoring" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" seed="834558572" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.005176" asserts="0">
+              <test-case id="1082" name="AT_A98_FrameRateDoesNotChangeScoring(240.0f)" fullname="CubeRhythm.Tests.RenderInterpolationTests.AT_A98_FrameRateDoesNotChangeScoring(240.0f)" methodname="AT_A98_FrameRateDoesNotChangeScoring" classname="CubeRhythm.Tests.RenderInterpolationTests" runstate="Runnable" seed="594859192" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.002922" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
@@ -477,192 +477,192 @@
               </test-case>
             </test-suite>
           </test-suite>
-          <test-suite type="TestFixture" id="1084" name="SessionFlowTests" fullname="CubeRhythm.Tests.SessionFlowTests" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.011158" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestFixture" id="1084" name="SessionFlowTests" fullname="CubeRhythm.Tests.SessionFlowTests" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.009318" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-case id="1096" name="AT_A105_DodgedMobLeavesLeftEdge" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A105_DodgedMobLeavesLeftEdge" methodname="AT_A105_DodgedMobLeavesLeftEdge" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="408438380" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000327" asserts="0">
+            <test-case id="1096" name="AT_A105_DodgedMobLeavesLeftEdge" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A105_DodgedMobLeavesLeftEdge" methodname="AT_A105_DodgedMobLeavesLeftEdge" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="1556024428" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000355" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1085" name="AT_A73_CrossingKilometer_StartsBossFreezesAndClears" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A73_CrossingKilometer_StartsBossFreezesAndClears" methodname="AT_A73_CrossingKilometer_StartsBossFreezesAndClears" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="355391348" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000868" asserts="0">
+            <test-case id="1085" name="AT_A73_CrossingKilometer_StartsBossFreezesAndClears" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A73_CrossingKilometer_StartsBossFreezesAndClears" methodname="AT_A73_CrossingKilometer_StartsBossFreezesAndClears" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="481362062" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000943" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1086" name="AT_A73b_MobsExistBeforeBoss" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A73b_MobsExistBeforeBoss" methodname="AT_A73b_MobsExistBeforeBoss" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="771779575" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000833" asserts="0">
+            <test-case id="1086" name="AT_A73b_MobsExistBeforeBoss" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A73b_MobsExistBeforeBoss" methodname="AT_A73b_MobsExistBeforeBoss" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="48935278" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000884" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1087" name="AT_A74_to_A77_QueuedBossThenSuppression" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A74_to_A77_QueuedBossThenSuppression" methodname="AT_A74_to_A77_QueuedBossThenSuppression" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="1494823539" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.001991" asserts="0">
+            <test-case id="1087" name="AT_A74_to_A77_QueuedBossThenSuppression" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A74_to_A77_QueuedBossThenSuppression" methodname="AT_A74_to_A77_QueuedBossThenSuppression" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="1183833399" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.002044" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1088" name="AT_A78_DeathEntersResultSavesOnceAndStopsClock" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A78_DeathEntersResultSavesOnceAndStopsClock" methodname="AT_A78_DeathEntersResultSavesOnceAndStopsClock" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="313709611" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000128" asserts="0">
+            <test-case id="1088" name="AT_A78_DeathEntersResultSavesOnceAndStopsClock" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A78_DeathEntersResultSavesOnceAndStopsClock" methodname="AT_A78_DeathEntersResultSavesOnceAndStopsClock" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="44573646" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000142" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1089" name="AT_A79_StartNew_ResetsSessionButKeepsHighScore" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A79_StartNew_ResetsSessionButKeepsHighScore" methodname="AT_A79_StartNew_ResetsSessionButKeepsHighScore" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="846483927" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000216" asserts="0">
+            <test-case id="1089" name="AT_A79_StartNew_ResetsSessionButKeepsHighScore" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A79_StartNew_ResetsSessionButKeepsHighScore" methodname="AT_A79_StartNew_ResetsSessionButKeepsHighScore" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="1852421735" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000210" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1090" name="AT_A81_PureKilometer_Is100DistancePoints" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A81_PureKilometer_Is100DistancePoints" methodname="AT_A81_PureKilometer_Is100DistancePoints" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="777170788" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000834" asserts="0">
+            <test-case id="1090" name="AT_A81_PureKilometer_Is100DistancePoints" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A81_PureKilometer_Is100DistancePoints" methodname="AT_A81_PureKilometer_Is100DistancePoints" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="289536633" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000817" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1091" name="AT_A82_DuringBoss_DistanceGrowsScoreDoesNot" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A82_DuringBoss_DistanceGrowsScoreDoesNot" methodname="AT_A82_DuringBoss_DistanceGrowsScoreDoesNot" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="284478111" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.003125" asserts="0">
+            <test-case id="1091" name="AT_A82_DuringBoss_DistanceGrowsScoreDoesNot" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A82_DuringBoss_DistanceGrowsScoreDoesNot" methodname="AT_A82_DuringBoss_DistanceGrowsScoreDoesNot" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="357736558" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000868" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1092" name="AT_A83_TwoHitsInOneStep_DiesOnce" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A83_TwoHitsInOneStep_DiesOnce" methodname="AT_A83_TwoHitsInOneStep_DiesOnce" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="340103920" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000100" asserts="0">
+            <test-case id="1092" name="AT_A83_TwoHitsInOneStep_DiesOnce" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A83_TwoHitsInOneStep_DiesOnce" methodname="AT_A83_TwoHitsInOneStep_DiesOnce" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="439441059" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000093" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1093" name="AT_A84_StepNeverSkipsARectangle" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A84_StepNeverSkipsARectangle" methodname="AT_A84_StepNeverSkipsARectangle" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="615601216" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000058" asserts="0">
+            <test-case id="1093" name="AT_A84_StepNeverSkipsARectangle" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A84_StepNeverSkipsARectangle" methodname="AT_A84_StepNeverSkipsARectangle" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="1941280457" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000064" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1094" name="AT_A85_ResultIgnoresInput" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A85_ResultIgnoresInput" methodname="AT_A85_ResultIgnoresInput" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="569931426" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000071" asserts="0">
+            <test-case id="1094" name="AT_A85_ResultIgnoresInput" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A85_ResultIgnoresInput" methodname="AT_A85_ResultIgnoresInput" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="1448374527" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000071" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1097" name="AT_A88_PausedStepDoesNothing" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A88_PausedStepDoesNothing" methodname="AT_A88_PausedStepDoesNothing" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="535756710" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000198" asserts="0">
+            <test-case id="1097" name="AT_A88_PausedStepDoesNothing" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A88_PausedStepDoesNothing" methodname="AT_A88_PausedStepDoesNothing" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="48846425" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000203" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1098" name="AT_A89_PausedIgnoresInput_ResumeRestores" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A89_PausedIgnoresInput_ResumeRestores" methodname="AT_A89_PausedIgnoresInput_ResumeRestores" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="2020830263" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000607" asserts="0">
+            <test-case id="1098" name="AT_A89_PausedIgnoresInput_ResumeRestores" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A89_PausedIgnoresInput_ResumeRestores" methodname="AT_A89_PausedIgnoresInput_ResumeRestores" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="287572511" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000647" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1099" name="AT_A90_PauseIgnoredInResult_StartNewClearsPause" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A90_PauseIgnoredInResult_StartNewClearsPause" methodname="AT_A90_PauseIgnoredInResult_StartNewClearsPause" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="1679048641" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000301" asserts="0">
+            <test-case id="1099" name="AT_A90_PauseIgnoredInResult_StartNewClearsPause" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A90_PauseIgnoredInResult_StartNewClearsPause" methodname="AT_A90_PauseIgnoredInResult_StartNewClearsPause" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="1444799450" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000308" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1100" name="AT_A91_ResumeCountdown_Shows3Then2Then1" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A91_ResumeCountdown_Shows3Then2Then1" methodname="AT_A91_ResumeCountdown_Shows3Then2Then1" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="955732469" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000246" asserts="0">
+            <test-case id="1100" name="AT_A91_ResumeCountdown_Shows3Then2Then1" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A91_ResumeCountdown_Shows3Then2Then1" methodname="AT_A91_ResumeCountdown_Shows3Then2Then1" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="774563709" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000263" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1101" name="AT_A92_ReturnToMenu_StopsAndKeepsHighScore" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A92_ReturnToMenu_StopsAndKeepsHighScore" methodname="AT_A92_ReturnToMenu_StopsAndKeepsHighScore" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="657301255" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000086" asserts="0">
+            <test-case id="1101" name="AT_A92_ReturnToMenu_StopsAndKeepsHighScore" fullname="CubeRhythm.Tests.SessionFlowTests.AT_A92_ReturnToMenu_StopsAndKeepsHighScore" methodname="AT_A92_ReturnToMenu_StopsAndKeepsHighScore" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="2107451575" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000094" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1095" name="KillScoreAddedForBlockedMob" fullname="CubeRhythm.Tests.SessionFlowTests.KillScoreAddedForBlockedMob" methodname="KillScoreAddedForBlockedMob" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="1904472864" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000118" asserts="0">
+            <test-case id="1095" name="KillScoreAddedForBlockedMob" fullname="CubeRhythm.Tests.SessionFlowTests.KillScoreAddedForBlockedMob" methodname="KillScoreAddedForBlockedMob" classname="CubeRhythm.Tests.SessionFlowTests" runstate="Runnable" seed="1810024989" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000121" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
           </test-suite>
-          <test-suite type="TestFixture" id="1102" name="SimClockTests" fullname="CubeRhythm.Tests.SimClockTests" classname="CubeRhythm.Tests.SimClockTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.001139" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestFixture" id="1102" name="SimClockTests" fullname="CubeRhythm.Tests.SimClockTests" classname="CubeRhythm.Tests.SimClockTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.001248" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-case id="1103" name="AT_A70_InitialSpeedIs6PixelsPerStep" fullname="CubeRhythm.Tests.SimClockTests.AT_A70_InitialSpeedIs6PixelsPerStep" methodname="AT_A70_InitialSpeedIs6PixelsPerStep" classname="CubeRhythm.Tests.SimClockTests" runstate="Runnable" seed="1059152538" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000069" asserts="0">
+            <test-case id="1103" name="AT_A70_InitialSpeedIs6PixelsPerStep" fullname="CubeRhythm.Tests.SimClockTests.AT_A70_InitialSpeedIs6PixelsPerStep" methodname="AT_A70_InitialSpeedIs6PixelsPerStep" classname="CubeRhythm.Tests.SimClockTests" runstate="Runnable" seed="1146583785" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000089" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1104" name="AT_A71_TwoHalfSteps_MakeOneStep" fullname="CubeRhythm.Tests.SimClockTests.AT_A71_TwoHalfSteps_MakeOneStep" methodname="AT_A71_TwoHalfSteps_MakeOneStep" classname="CubeRhythm.Tests.SimClockTests" runstate="Runnable" seed="1614478330" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000085" asserts="0">
+            <test-case id="1104" name="AT_A71_TwoHalfSteps_MakeOneStep" fullname="CubeRhythm.Tests.SimClockTests.AT_A71_TwoHalfSteps_MakeOneStep" methodname="AT_A71_TwoHalfSteps_MakeOneStep" classname="CubeRhythm.Tests.SimClockTests" runstate="Runnable" seed="493170501" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000096" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1105" name="AT_A72_StepCountsForVariousFrames" fullname="CubeRhythm.Tests.SimClockTests.AT_A72_StepCountsForVariousFrames" methodname="AT_A72_StepCountsForVariousFrames" classname="CubeRhythm.Tests.SimClockTests" runstate="Runnable" seed="1305791973" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000177" asserts="0">
+            <test-case id="1105" name="AT_A72_StepCountsForVariousFrames" fullname="CubeRhythm.Tests.SimClockTests.AT_A72_StepCountsForVariousFrames" methodname="AT_A72_StepCountsForVariousFrames" classname="CubeRhythm.Tests.SimClockTests" runstate="Runnable" seed="517125697" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000209" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1106" name="AT_A72b_StopsWhenStepReturnsFalse" fullname="CubeRhythm.Tests.SimClockTests.AT_A72b_StopsWhenStepReturnsFalse" methodname="AT_A72b_StopsWhenStepReturnsFalse" classname="CubeRhythm.Tests.SimClockTests" runstate="Runnable" seed="1008505305" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000053" asserts="0">
+            <test-case id="1106" name="AT_A72b_StopsWhenStepReturnsFalse" fullname="CubeRhythm.Tests.SimClockTests.AT_A72b_StopsWhenStepReturnsFalse" methodname="AT_A72b_StopsWhenStepReturnsFalse" classname="CubeRhythm.Tests.SimClockTests" runstate="Runnable" seed="1712304705" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000054" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1107" name="AT_A80_LightDecaysOncePerStep" fullname="CubeRhythm.Tests.SimClockTests.AT_A80_LightDecaysOncePerStep" methodname="AT_A80_LightDecaysOncePerStep" classname="CubeRhythm.Tests.SimClockTests" runstate="Runnable" seed="1499779982" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000067" asserts="0">
+            <test-case id="1107" name="AT_A80_LightDecaysOncePerStep" fullname="CubeRhythm.Tests.SimClockTests.AT_A80_LightDecaysOncePerStep" methodname="AT_A80_LightDecaysOncePerStep" classname="CubeRhythm.Tests.SimClockTests" runstate="Runnable" seed="1276520999" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000080" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
           </test-suite>
-          <test-suite type="TestFixture" id="1108" name="UiFontTests" fullname="CubeRhythm.Tests.UiFontTests" classname="CubeRhythm.Tests.UiFontTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.004677" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestFixture" id="1108" name="UiFontTests" fullname="CubeRhythm.Tests.UiFontTests" classname="CubeRhythm.Tests.UiFontTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.005701" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-case id="1109" name="AT_A93_UiFont_HasChineseGlyphs" fullname="CubeRhythm.Tests.UiFontTests.AT_A93_UiFont_HasChineseGlyphs" methodname="AT_A93_UiFont_HasChineseGlyphs" classname="CubeRhythm.Tests.UiFontTests" runstate="Runnable" seed="573078555" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.004449" asserts="0">
+            <test-case id="1109" name="AT_A93_UiFont_HasChineseGlyphs" fullname="CubeRhythm.Tests.UiFontTests.AT_A93_UiFont_HasChineseGlyphs" methodname="AT_A93_UiFont_HasChineseGlyphs" classname="CubeRhythm.Tests.UiFontTests" runstate="Runnable" seed="51724588" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.005352" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
           </test-suite>
-          <test-suite type="TestFixture" id="1110" name="WorldSpeedServiceTests" fullname="CubeRhythm.Tests.WorldSpeedServiceTests" classname="CubeRhythm.Tests.WorldSpeedServiceTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000955" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestFixture" id="1110" name="WorldSpeedServiceTests" fullname="CubeRhythm.Tests.WorldSpeedServiceTests" classname="CubeRhythm.Tests.WorldSpeedServiceTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000905" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-case id="1111" name="AT_A01_Reset_SpeedIs6" fullname="CubeRhythm.Tests.WorldSpeedServiceTests.AT_A01_Reset_SpeedIs6" methodname="AT_A01_Reset_SpeedIs6" classname="CubeRhythm.Tests.WorldSpeedServiceTests" runstate="Runnable" seed="1888149714" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000076" asserts="0">
+            <test-case id="1111" name="AT_A01_Reset_SpeedIs6" fullname="CubeRhythm.Tests.WorldSpeedServiceTests.AT_A01_Reset_SpeedIs6" methodname="AT_A01_Reset_SpeedIs6" classname="CubeRhythm.Tests.WorldSpeedServiceTests" runstate="Runnable" seed="1440915053" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000082" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1112" name="AT_A02_AccelerateOneStep_Adds1Quantum" fullname="CubeRhythm.Tests.WorldSpeedServiceTests.AT_A02_AccelerateOneStep_Adds1Quantum" methodname="AT_A02_AccelerateOneStep_Adds1Quantum" classname="CubeRhythm.Tests.WorldSpeedServiceTests" runstate="Runnable" seed="281249269" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000033" asserts="0">
+            <test-case id="1112" name="AT_A02_AccelerateOneStep_Adds1Quantum" fullname="CubeRhythm.Tests.WorldSpeedServiceTests.AT_A02_AccelerateOneStep_Adds1Quantum" methodname="AT_A02_AccelerateOneStep_Adds1Quantum" classname="CubeRhythm.Tests.WorldSpeedServiceTests" runstate="Runnable" seed="109814261" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000034" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1113" name="AT_A03_7000Steps_ReachesExactly13" fullname="CubeRhythm.Tests.WorldSpeedServiceTests.AT_A03_7000Steps_ReachesExactly13" methodname="AT_A03_7000Steps_ReachesExactly13" classname="CubeRhythm.Tests.WorldSpeedServiceTests" runstate="Runnable" seed="1235856064" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000057" asserts="0">
+            <test-case id="1113" name="AT_A03_7000Steps_ReachesExactly13" fullname="CubeRhythm.Tests.WorldSpeedServiceTests.AT_A03_7000Steps_ReachesExactly13" methodname="AT_A03_7000Steps_ReachesExactly13" classname="CubeRhythm.Tests.WorldSpeedServiceTests" runstate="Runnable" seed="64257348" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000056" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1114" name="AT_A04_6999Steps_StillBelow13" fullname="CubeRhythm.Tests.WorldSpeedServiceTests.AT_A04_6999Steps_StillBelow13" methodname="AT_A04_6999Steps_StillBelow13" classname="CubeRhythm.Tests.WorldSpeedServiceTests" runstate="Runnable" seed="1891707042" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000052" asserts="0">
+            <test-case id="1114" name="AT_A04_6999Steps_StillBelow13" fullname="CubeRhythm.Tests.WorldSpeedServiceTests.AT_A04_6999Steps_StillBelow13" methodname="AT_A04_6999Steps_StillBelow13" classname="CubeRhythm.Tests.WorldSpeedServiceTests" runstate="Runnable" seed="2047512920" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000050" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1115" name="AT_A05_AtMax_StaysAtMax" fullname="CubeRhythm.Tests.WorldSpeedServiceTests.AT_A05_AtMax_StaysAtMax" methodname="AT_A05_AtMax_StaysAtMax" classname="CubeRhythm.Tests.WorldSpeedServiceTests" runstate="Runnable" seed="1911310167" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000043" asserts="0">
+            <test-case id="1115" name="AT_A05_AtMax_StaysAtMax" fullname="CubeRhythm.Tests.WorldSpeedServiceTests.AT_A05_AtMax_StaysAtMax" methodname="AT_A05_AtMax_StaysAtMax" classname="CubeRhythm.Tests.WorldSpeedServiceTests" runstate="Runnable" seed="198115872" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000044" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1116" name="AT_A06_Freeze_HoldsValue" fullname="CubeRhythm.Tests.WorldSpeedServiceTests.AT_A06_Freeze_HoldsValue" methodname="AT_A06_Freeze_HoldsValue" classname="CubeRhythm.Tests.WorldSpeedServiceTests" runstate="Runnable" seed="886613273" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000054" asserts="0">
+            <test-case id="1116" name="AT_A06_Freeze_HoldsValue" fullname="CubeRhythm.Tests.WorldSpeedServiceTests.AT_A06_Freeze_HoldsValue" methodname="AT_A06_Freeze_HoldsValue" classname="CubeRhythm.Tests.WorldSpeedServiceTests" runstate="Runnable" seed="1841868108" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000049" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1117" name="AT_A07_Unfreeze_ContinuesFromFrozenValue" fullname="CubeRhythm.Tests.WorldSpeedServiceTests.AT_A07_Unfreeze_ContinuesFromFrozenValue" methodname="AT_A07_Unfreeze_ContinuesFromFrozenValue" classname="CubeRhythm.Tests.WorldSpeedServiceTests" runstate="Runnable" seed="1777681404" result="Passed" start-time="2026-12-23 16:13:47Z" end-time="2026-12-23 16:13:47Z" duration="0.000034" asserts="0">
+            <test-case id="1117" name="AT_A07_Unfreeze_ContinuesFromFrozenValue" fullname="CubeRhythm.Tests.WorldSpeedServiceTests.AT_A07_Unfreeze_ContinuesFromFrozenValue" methodname="AT_A07_Unfreeze_ContinuesFromFrozenValue" classname="CubeRhythm.Tests.WorldSpeedServiceTests" runstate="Runnable" seed="181473458" result="Passed" start-time="2026-12-25 16:31:14Z" end-time="2026-12-25 16:31:14Z" duration="0.000036" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
