@@ -5,7 +5,7 @@
 | 文件類型 | 系統實作計劃（工作單） |
 | 版本 | 1.0 |
 | 日期 | 2026-10-06 |
-| 依據 | [系統規格書](../spec/方塊節奏遊戲-系統規格書.md)、[需求規格書](../spec/方塊節奏遊戲-需求規格書.md)、[網頁 demo](../page/web/index.html) |
+| 依據 | [系統規格書](../spec/方塊節奏遊戲-系統規格書.md)、[需求規格書](../spec/方塊節奏遊戲-需求規格書.md)、[網頁 demo](../page/main/index.html) |
 | 狀態記載處 | [progress.md](./progress.md)，由 `progress.py` 依 tasks.json 與測試結果產生 |
 
 本目錄是實作工作單。規格已寫死的數字以系統規格書第 5 章為準。規格沒有寫死、但實作必須二選一的地方，以 [00-決策紀錄.md](./00-決策紀錄.md) 為準。決策只補空白，不改平衡數字。
@@ -19,9 +19,9 @@
 
 系統規格書第 9 章的 `cube game/Assets/...` 對應上面的 Unity 專案根，不複製進文件倉。`Library/`、`Logs/`、`UserSettings/` 留在本機，沿用專案內現有 `.gitignore`。
 
-## 現況（計劃撰寫時）
+## 現況（2026-12-29）
 
-Unity **6000.6.0f1** 專案已建立，`Assets/` 尚無場景與腳本。已安裝 `com.unity.ugui` 2.6.0、`com.unity.test-framework` 1.8.0。`activeInputHandler` 為 0，使用舊版 Input Manager。Standalone 目前品質是 Ultra，`vSyncCount` 為 1。方向是 Auto Rotation，直向旋轉仍開啟。建置場景清單是空的。
+編輯器是 Unity **6000.7.1f1**（DEC-69），套件為 URP 17.7.0、uGUI 2.7.0、Test Framework 1.9.0。場景 `Assets/Scenes/Main.unity`、腳本與三個預製物都已完成，遊戲可以遊玩。`activeInputHandler` 為 0，使用舊版 Input Manager。六個品質等級的 `vSyncCount` 都是 1，只允許左右橫向。網頁、macOS、Windows 已用這個版本重建。任務完成度看 [progress.md](./progress.md)。
 
 沿用這個專案與編輯器版本，不另開專案，不加 Input System 套件。
 
@@ -112,6 +112,7 @@ tasks.json 的格式由 [tasks.schema.json](./tasks.schema.json) 定義，VS Cod
 | 1.0 | 2026-10-06 | 依系統規格書與介面版面建立工作單。程式尚未開始。 |
 | 1.1 | 2026-10-06 | 規則層、介面層、Editor 建置器、73 個 Edit Mode 案例寫入 Unity 專案。修訂 DEC-07（穿過後反轉）、DEC-24（uGUI Text），新增 DEC-41～43 與 X-10～X-12。狀態見 02。 |
 | 1.2 | 2026-10-06 | 配合系統規格書 1.1：燈號 7 → 10 個模擬步（DEC-44）。`BossView` 獨立成檔（X-06b）。 |
+| 2.13 | 2026-12-29 | 配合需求規格書 2.8／系統規格書 3.6：文件與遊戲同步，舊寫法改成目前的遊戲行為；規則與程式不變。 |
 | 2.12 | 2026-12-24 | 編輯器升級到 Unity 6000.7.1f1（DEC-69）。 |
 | 2.11 | 2026-12-23 | 配合需求規格書 2.7／系統規格書 3.5：小怪走出左緣就移除（DEC-67、T-P3-05）；首頁與頂欄顯示最高分（DEC-68、T-P6-12）。 |
 | 2.10 | 2026-12-23 | 配合需求規格書 2.6／系統規格書 3.4：離開對局也存最高分（DEC-66、T-P4-04）。 |

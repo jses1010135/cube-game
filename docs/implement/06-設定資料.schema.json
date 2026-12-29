@@ -44,7 +44,7 @@
         "SpeedAccelPerStep": { "type": "number", "minimum": 0, "default": 0.001, "description": "程式以 SimQuantum 整數累加（DEC-27）" },
         "PlayerLives": { "type": "integer", "minimum": 1, "default": 3 },
         "MobHp": { "type": "integer", "minimum": 1, "default": 1 },
-        "MobMaxAlive": { "type": "integer", "minimum": 1, "default": 2 },
+        "MobMaxAlive": { "type": "integer", "minimum": 1, "default": 2, "description": "沒有作用：常數還在，但沒有程式使用；小怪沒有同時人數上限（INV-02、DEC-55）" },
         "MobMinGapPx": { "type": "number", "minimum": 0, "default": 280 },
         "MobExtraGapPx": { "type": "number", "minimum": 0, "default": 320 },
         "MobSpeedMultiplier": { "type": "number", "exclusiveMinimum": 0, "default": 1 },
@@ -56,7 +56,8 @@
         "BossCooldownMinSeconds": { "type": "number", "minimum": 0, "default": 0.8 },
         "BossCooldownMaxSeconds": { "type": "number", "minimum": 0, "default": 1.5, "description": "必須 >= BossCooldownMinSeconds" },
         "BossDashMultiplier": { "type": "number", "exclusiveMinimum": 0, "default": 2 },
-        "HighScoreKey": { "type": "string", "minLength": 1, "default": "cube_rhythm_high_score", "description": "DEC-32" }
+        "HighScoreKey": { "type": "string", "minLength": 1, "default": "cube_rhythm_high_score", "description": "DEC-32" },
+        "HighScoreSaveIntervalSteps": { "type": "integer", "minimum": 1, "default": 180, "description": "對局中每 180 個模擬步（3 秒）存一次最高分（DEC-66）" }
       },
       "required": [
         "SimStepSeconds", "PixelsPerMeter", "PixelsPerDistancePoint", "PixelsPerKilometer",
@@ -64,7 +65,8 @@
         "SpeedInitial", "SpeedMax", "SpeedAccelPerStep", "PlayerLives",
         "MobHp", "MobMaxAlive", "MobMinGapPx", "MobExtraGapPx", "MobSpeedMultiplier", "MobKillScore",
         "BossFirstHp", "BossHpIncrease", "BossKillScore", "BossTelegraphSeconds",
-        "BossCooldownMinSeconds", "BossCooldownMaxSeconds", "BossDashMultiplier", "HighScoreKey"
+        "BossCooldownMinSeconds", "BossCooldownMaxSeconds", "BossDashMultiplier", "HighScoreKey",
+        "HighScoreSaveIntervalSteps"
       ],
       "additionalProperties": false
     },
