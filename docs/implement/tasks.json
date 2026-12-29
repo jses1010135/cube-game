@@ -531,9 +531,17 @@
         "Assets/Tests/EditMode/EnemySpawnServiceTests.cs",
         "Assets/Tests/EditMode/SessionFlowTests.cs"
       ],
-      "manualResults": [],
+      "manualResults": [
+        {
+          "case": "AT-M20",
+          "date": "2026-12-29",
+          "result": "pass",
+          "note": "使用者回報通過"
+        }
+      ],
       "log": [
-        "2026-12-23 使用者回報折返的小怪與生成限制衝突，要求移除折返。確認是間距檢查被折返的小怪擋住。改為走出左緣就移除（DEC-67）。在專案副本以 Unity 6000.6.0f1 批次模式執行 Edit Mode，101/101 通過，含 AT-A48、AT-A105。待重建各平台與 AT-M20 手動驗收。"
+        "2026-12-23 使用者回報折返的小怪與生成限制衝突，要求移除折返。確認是間距檢查被折返的小怪擋住。改為走出左緣就移除（DEC-67）。在專案副本以 Unity 6000.6.0f1 批次模式執行 Edit Mode，101/101 通過，含 AT-A48、AT-A105。待重建各平台與 AT-M20 手動驗收。",
+        "2026-12-29 使用者回報 AT-M20 通過，已記入 `manualResults`。"
       ]
     },
     {
@@ -676,10 +684,18 @@
         "Assets/Scripts/Application/GameSessionController.cs",
         "Assets/Tests/EditMode/HighScoreSaveTests.cs"
       ],
-      "manualResults": [],
+      "manualResults": [
+        {
+          "case": "AT-M19",
+          "date": "2026-12-29",
+          "result": "pass",
+          "note": "使用者回報通過"
+        }
+      ],
       "log": [
         "2026-12-23 使用者回報網頁版不會儲存最高分。線上版實測：死亡後有存，重新整理後仍在；中途離開則依 DEC-57 不存。改為離開時存，對局中每 3 秒存（DEC-66）。先確認 AT-A92、A102～A104 失敗再改程式；雲端沒有 Unity，以替身執行 100 個測試通過（不含需要字型的 AT-A93）。待 Unity Test Runner 重跑、重建各平台與 AT-M19。",
-        "2026-12-23 15:32 使用者在 Unity Test Runner 執行，AT-A92、AT-A102～A104 通過。待重建各平台與 AT-M19 手動驗收。"
+        "2026-12-23 15:32 使用者在 Unity Test Runner 執行，AT-A92、AT-A102～A104 通過。待重建各平台與 AT-M19 手動驗收。",
+        "2026-12-29 使用者回報 AT-M19 通過，已記入 `manualResults`。"
       ]
     },
     {
@@ -1290,9 +1306,17 @@
         "Assets/Scripts/Presentation/HUDView.cs",
         "Assets/Scripts/Presentation/StartMenuView.cs"
       ],
-      "manualResults": [],
+      "manualResults": [
+        {
+          "case": "AT-M21",
+          "date": "2026-12-29",
+          "result": "pass",
+          "note": "使用者回報通過"
+        }
+      ],
       "log": [
-        "2026-12-23 使用者要求在首頁與對局上方顯示最高分，程式完成（DEC-68）。待重建各平台與 AT-M21 手動驗收。"
+        "2026-12-23 使用者要求在首頁與對局上方顯示最高分，程式完成（DEC-68）。待重建各平台與 AT-M21 手動驗收。",
+        "2026-12-29 使用者回報 AT-M21 通過，已記入 `manualResults`。"
       ]
     },
     {
