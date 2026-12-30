@@ -20,6 +20,19 @@ namespace CubeRhythm.Contracts
         Score
     }
 
+    /// <summary>FR-14。規則層發出的音效時機。名稱就是 Resources/Audio 的檔名。</summary>
+    public enum SoundCue
+    {
+        Slash,
+        MobKillRed,
+        MobKillGreen,
+        BossDash,
+        BossHit,
+        BossDefeat,
+        PlayerHurt,
+        PlayerDeath
+    }
+
     /// <summary>主角燈號與敵人顏色共用的顏色列舉。敵人不會是 <c>None</c>。</summary>
     public enum LightColor
     {

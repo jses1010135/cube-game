@@ -15,6 +15,7 @@ namespace CubeRhythm.Presentation
         [SerializeField] private GameObject menuPanel;
         [SerializeField] private GameObject settingsPanel;
         private Text _inputLabel;
+        private Text _soundLabel;
         private Text _highScoreLabel;
         private PadLayoutEditorView _padEditor;
         private TutorialView _tutorial;
@@ -143,15 +144,16 @@ namespace CubeRhythm.Presentation
             CreateCaption(settings, font, "設定");
             if (ColorKeySettings.IsAvailable)
             {
-                _inputLabel = CreateButton(settings, font, ColorKeySettings.ButtonLabel(), new Vector2(0f, 0f), ToggleColorKeys);
+                _inputLabel = CreateButton(settings, font, ColorKeySettings.ButtonLabel(), new Vector2(0f, 40f), ToggleColorKeys);
             }
             else
             {
-                CreateButton(settings, font, "調整按鍵位置", new Vector2(0f, 0f), ShowPadEditor);
+                CreateButton(settings, font, "調整按鍵位置", new Vector2(0f, 40f), ShowPadEditor);
                 BuildPadEditor(root, font);
             }
 
-            CreateButton(settings, font, "返回", new Vector2(0f, -70f), ShowMenu);
+            _soundLabel = CreateButton(settings, font, SoundView.ButtonLabel(), new Vector2(0f, -20f), ToggleSound);
+            CreateButton(settings, font, "返回", new Vector2(0f, -80f), ShowMenu);
             BuildTutorial(root, font);
             settingsPanel.SetActive(false);
             menuPanel.SetActive(false);
@@ -249,6 +251,12 @@ namespace CubeRhythm.Presentation
             {
                 _inputLabel.text = ColorKeySettings.ButtonLabel();
             }
+        }
+
+        private void ToggleSound()
+        {
+            SoundView.IsOn = !SoundView.IsOn;
+            _soundLabel.text = SoundView.ButtonLabel();
         }
 
         private void ShowSettings()

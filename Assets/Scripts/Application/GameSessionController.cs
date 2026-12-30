@@ -181,6 +181,10 @@ namespace CubeRhythm.Application
         /// <summary>畫面停住，等玩家做 TutorialStep 要的動作。</summary>
         public bool TutorialWaiting { get; private set; }
         public event Action TutorialChanged;
+        /// <summary>FR-14、DEC-73。只通知，規則不依賴它。</summary>
+        public event Action<SoundCue> SoundCued;
+        // 只有燈色與小怪同色才擊殺，所以燈色就是小怪的顏色。
+        private SoundCue MobKillCue => Light.Color == LightColor.Red ? SoundCue.MobKillRed : SoundCue.MobKillGreen;
 
         public void StartNew()
         {
@@ -341,7 +345,13 @@ namespace CubeRhythm.Application
                 return false;
             }
 
-            return Light.TryActivateLight(color);
+            if (!Light.TryActivateLight(color))
+            {
+                return false;
+            }
+
+            SoundCued?.Invoke(SoundCue.Slash);
+            return true;
         }
 
         /// <summary>教學只收目前要求的那個鍵，收到就進下一步並繼續移動。</summary>
@@ -399,7 +409,12 @@ namespace CubeRhythm.Application
             Spawner.MoveAll(stepPixels);
             ContactOutcome outcome = Collision.Resolve(
                 _layout.playerX, _layout.PlayerHalfWidth, Height.Lane, Light.Color, Spawner, Boss, _layout, _rng);
-            Score.AddKill(outcome.MobsKilled * GameBalance.MobKillScore);
+            if (outcome.MobsKilled > 0)
+            {
+                Score.AddKill(outcome.MobsKilled * GameBalance.MobKillScore);
+                SoundCued?.Invoke(MobKillCue);
+            }
+
             Light.DecayOneStep();
 
             // 換高步驟開始時紅色小怪可能還在場，要等到綠色那隻接近才停。
@@ -462,7 +477,12 @@ namespace CubeRhythm.Application
             Spawner.RemovePastLeftEdge(CameraLeft, _layout.MobHalfWidth); // DEC-67
             if (Boss.IsActive)
             {
+                BossMotion before = Boss.Runtime.Motion;
                 Boss.TickMotion(Speed.FrozenSpeed, _layout.playerX, _rng);
+                if (before != BossMotion.Dash && Boss.Runtime.Motion == BossMotion.Dash)
+                {
+                    SoundCued?.Invoke(SoundCue.BossDash);
+                }
             }
 
             // 6. 結算這一刻的新接觸。
@@ -481,14 +501,25 @@ namespace CubeRhythm.Application
                 Life.LoseOne();
             }
 
+            if (outcome.PlayerHits > 0)
+            {
+                SoundCued?.Invoke(Life.Lives > 0 ? SoundCue.PlayerHurt : SoundCue.PlayerDeath);
+            }
+
             if (outcome.MobsKilled > 0)
             {
                 Score.AddKill(outcome.MobsKilled * GameBalance.MobKillScore);
+                SoundCued?.Invoke(MobKillCue);
             }
 
             if (outcome.BossDefeated)
             {
+                SoundCued?.Invoke(SoundCue.BossDefeat);
                 OnBossDefeated();
+            }
+            else if (outcome.BossDamaged)
+            {
+                SoundCued?.Invoke(SoundCue.BossHit);
             }
 
             // 7. 燈號剩餘幀數 −1。
@@ -599,6 +630,7 @@ namespace CubeRhythm.Application
         public event Action<bool> PauseChanged;
         public event Action<int> ResumeCountdownChanged;
         public event Action TutorialChanged;
+        public event Action<SoundCue> SoundCued;
         public float ResumeCountdownRemaining => _sim != null ? _sim.ResumeCountdownRemaining : 0f;
         /// <summary>本渲染幀補間後的世界位移像素，供地面捲動（DEC-64）。</summary>
         public event Action<float> WorldScrolled;
@@ -643,6 +675,7 @@ namespace CubeRhythm.Application
             _sim.Life.LivesChanged += lives => LivesChanged?.Invoke(lives);
             _sim.Life.Died += () => Died?.Invoke();
             _sim.PhaseChanged += phase => PhaseChanged?.Invoke(phase);
+            _sim.SoundCued += cue => SoundCued?.Invoke(cue);
             _sim.TutorialChanged += () => TutorialChanged?.Invoke();
             _sim.PauseChanged += paused => PauseChanged?.Invoke(paused);
             _sim.ResumeCountdownChanged += seconds => ResumeCountdownChanged?.Invoke(seconds);

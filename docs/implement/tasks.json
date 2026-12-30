@@ -1474,6 +1474,57 @@
       ]
     },
     {
+      "id": "T-P6-15",
+      "title": "揮砍與擊殺音效",
+      "phase": "P6",
+      "dependsOn": [
+        "T-P4-04",
+        "T-P6-11",
+        "T-P6-13"
+      ],
+      "spec": [
+        "§6.8",
+        "FR-14",
+        "NFR-05"
+      ],
+      "decisions": [
+        "DEC-73"
+      ],
+      "layout": "第 7b 節",
+      "cases": [
+        "AT-A113",
+        "AT-A114",
+        "AT-A115",
+        "AT-A116",
+        "AT-A117",
+        "AT-A118",
+        "AT-M26"
+      ],
+      "outputs": [
+        "Assets/Scripts/Presentation/SoundView.cs",
+        "Assets/Tests/EditMode/SoundCueTests.cs",
+        "Assets/Resources/Audio/Slash.wav",
+        "Assets/Resources/Audio/MobKillRed.wav",
+        "Assets/Resources/Audio/MobKillGreen.wav",
+        "Assets/Resources/Audio/BossDash.wav",
+        "Assets/Resources/Audio/BossHit.wav",
+        "Assets/Resources/Audio/BossDefeat.wav",
+        "Assets/Resources/Audio/PlayerHurt.wav",
+        "Assets/Resources/Audio/PlayerDeath.wav"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-12-30 使用者選用 CC0 素材並同意下載三個音效包，程式與音檔完成（DEC-73）。在專案副本以 Unity 6000.7.1f1 批次模式執行 Edit Mode，115/115 通過（取代 `test-results/EditMode.xml`），含新增的 AT-A113～A116。待 AT-M26 試聽。",
+        "2026-12-30 在專案副本重建網頁版並放進 `docs/page/main`。用桌面瀏覽器記錄實際播放：教學與對局的出刀、擊殺都有聲音；打一隻 BOSS 共 5 次衝刺、4 次砍中、1 次擊敗，時機都對；關掉音效後沒有播放，重新整理後仍是關的。音色與音量沒有人聽過，手機未測，待 AT-M26。",
+        "2026-12-30 使用者試聽後回報擊殺小怪的金屬摩擦聲很怪，並要求被撞到也有音效。重做 `MobKill`，新增 `PlayerHurt` 與 AT-A117，AT-A114 改為同時檢查受傷。Edit Mode 116/116 通過（專案副本，取代 `test-results/EditMode.xml`）。",
+        "2026-12-30 使用者要求不要用程式產生，改從開源庫找，並選了武士痛呼聲。`MobKill`、`PlayerHurt` 換成 CC0 錄音（qubodup、Aharabada、artisticdude），觸發時機不變。",
+        "2026-12-30 換成 CC0 錄音後 Edit Mode 116/116 通過（專案副本）。重建網頁版並放進 `docs/page/main`；桌面瀏覽器確認擊殺兩次、被撞三次各播一次對應音效。音色與手機仍待 AT-M26。",
+        "2026-12-30 使用者要求紅、綠小怪擊殺音效不同，並加上死亡音效。新增 `MobKillGreen`、`PlayerDeath`（`MobKill` 改名 `MobKillRed`）與 AT-A118，都用已下載的 CC0 錄音。Edit Mode 117/117 通過（專案副本）。重建網頁版並放進 `docs/page/main`，桌面瀏覽器確認紅、綠擊殺與兩次痛呼、一次死亡都對。待 AT-M26。",
+        "2026-12-30 使用者想用《Street Fighter》Ryu 的 K.O. 音效，查證後屬於 Capcom，不能用。經同意下載 CC0 人聲包（Badre-Eddine），`PlayerDeath` 換成放慢並帶回音的喊聲，長 2.3 秒；AT-A116 的長度上限改為 2.5 秒。",
+        "2026-12-30 換上新的死亡聲後 Edit Mode 117/117 通過（專案副本）。重建網頁版並放進 `docs/page/main`，桌面瀏覽器確認死亡聲只在第三次被撞時播放，並在結束畫面播完。待 AT-M26。"
+      ]
+    },
+    {
       "id": "T-P6-06",
       "title": "場景接線",
       "phase": "P6",
