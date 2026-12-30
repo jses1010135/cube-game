@@ -41,6 +41,15 @@ namespace CubeRhythm.EditorTools
             public Sprite Circle;
             public Sprite Triangle;
             public Sprite GroundTile;
+            public Sprite Ronin;
+            public Sprite Blade;
+            public Sprite Slash;
+            public Sprite Lantern;
+            public Sprite Umbrella;
+            public Sprite Wall;
+            public Sprite Wheel;
+            public Sprite Tengu;
+            public Sprite Skeleton;
         }
 
         [MenuItem("Cube Rhythm/Build Project (sprites, prefabs, scene, settings)")]
@@ -176,19 +185,29 @@ namespace CubeRhythm.EditorTools
             var sprites = new Sprites
             {
                 Square = WriteShape("square", (u, v) => true),
-                Circle = WriteShape("circle", (u, v) =>
-                {
-                    float dx = u - 0.5f;
-                    float dy = v - 0.5f;
-                    return dx * dx + dy * dy <= 0.25f;
-                }),
-                Triangle = WriteShape("triangle", (u, v) => Mathf.Abs(v - 0.5f) <= 0.5f * u),
-                GroundTile = WriteGroundTile()
+                Circle = WriteShape("circle", InDisc),
+                Triangle = WriteShape("triangle", InTriangle),
+                GroundTile = WriteGroundTile(),
+                Ronin = WriteArt("ronin", RoninPixel),
+                Blade = WriteShape("blade", (u, v) => InPolygon(u, v, 0.69f, 0.42f, 0.74f, 0.38f, 1f, 0.86f, 0.98f, 0.93f)),
+                Slash = WriteShape("slash", (u, v) => InCircle(u, v, 0.35f, 0.5f, 0.48f) && !InCircle(u, v, 0.17f, 0.5f, 0.52f)),
+                Lantern = WriteArt("lantern", LanternPixel),
+                Umbrella = WriteArt("umbrella", UmbrellaPixel),
+                Wall = WriteArt("wall", WallPixel),
+                Wheel = WriteArt("wheel", WheelPixel),
+                Tengu = WriteArt("tengu", TenguPixel),
+                Skeleton = WriteArt("skeleton", SkeletonPixel)
             };
             return sprites;
         }
 
         private static Sprite WriteShape(string name, System.Func<float, float, bool> inside)
+        {
+            return WriteArt(name, (u, v) => inside(u, v) ? Color.white : Color.clear);
+        }
+
+        /// <summary>每個像素取 4×4 個樣本平均。顏色只平均不透明的樣本，邊緣才不會發黑。</summary>
+        private static Sprite WriteArt(string name, System.Func<float, float, Color> pixel)
         {
             var tex = new Texture2D(TextureSize, TextureSize, TextureFormat.RGBA32, false);
             const int sub = 4;
@@ -196,26 +215,204 @@ namespace CubeRhythm.EditorTools
             {
                 for (int x = 0; x < TextureSize; x++)
                 {
+                    Color sum = Color.clear;
                     int hit = 0;
                     for (int sy = 0; sy < sub; sy++)
                     {
                         for (int sx = 0; sx < sub; sx++)
                         {
-                            float u = (x + (sx + 0.5f) / sub) / TextureSize;
-                            float v = (y + (sy + 0.5f) / sub) / TextureSize;
-                            if (inside(u, v))
+                            Color c = pixel((x + (sx + 0.5f) / sub) / TextureSize, (y + (sy + 0.5f) / sub) / TextureSize);
+                            if (c.a > 0f)
                             {
+                                sum += c;
                                 hit++;
                             }
                         }
                     }
 
-                    float a = hit / (float)(sub * sub);
-                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, a));
+                    Color average = hit > 0 ? sum / hit : Color.white;
+                    average.a = hit / (float)(sub * sub);
+                    tex.SetPixel(x, y, average);
                 }
             }
 
             return SaveSprite(name, tex);
+        }
+
+        /// <summary>DEC-70。浪人，面向右。身上不用紅綠，這兩色只留給刀光。</summary>
+        private static Color RoninPixel(float u, float v)
+        {
+            Color robe = new Color32(84, 112, 176, 255);
+            Color sleeve = new Color32(60, 82, 134, 255);
+            Color straw = new Color32(216, 180, 90, 255);
+            Color strawDark = new Color32(150, 116, 48, 255);
+            Color cloth = new Color32(242, 238, 227, 255);
+            Color skin = new Color32(233, 205, 168, 255);
+            Color ink = new Color32(24, 24, 28, 255);
+
+            if (InPolygon(u, v, 0.64f, 0.45f, 0.70f, 0.49f, 0.80f, 0.37f, 0.74f, 0.33f)) return straw;
+            if (InPolygon(u, v, 0.50f, 0.60f, 0.62f, 0.58f, 0.76f, 0.44f, 0.68f, 0.35f, 0.50f, 0.46f)) return sleeve;
+            if (InPolygon(u, v, 0.14f, 0.70f, 0.84f, 0.70f, 0.80f, 0.74f, 0.18f, 0.74f)) return strawDark;
+            if (InPolygon(u, v, 0.16f, 0.72f, 0.49f, 0.97f, 0.82f, 0.72f)) return straw;
+            if (u > 0.52f && u < 0.61f && v > 0.64f && v < 0.68f) return ink;
+            if (InCircle(u, v, 0.49f, 0.66f, 0.13f)) return skin;
+            if (InPolygon(u, v, 0.42f, 0.58f, 0.60f, 0.58f, 0.52f, 0.42f)) return cloth;
+            if (u > 0.27f && u < 0.68f && v > 0.33f && v < 0.40f) return straw;
+            if (InPolygon(u, v, 0.33f, 0.60f, 0.62f, 0.60f, 0.76f, 0.11f, 0.20f, 0.11f)) return robe;
+            if (v > 0.03f && v < 0.12f && ((u > 0.28f && u < 0.44f) || (u > 0.54f && u < 0.70f))) return cloth;
+            return Color.clear;
+        }
+
+        // DEC-70。以下是敵人，都面向左。灰階圖，由 MobEnemy／BossView 乘上紅或綠；外輪廓就是原本的圓、三角、方。
+        // 視圖疊兩層同一張圖（小怪 44 與 38，BOSS 104 與 96），OnRim 讓外圈留白，兩層的花紋才不會錯開。
+        private const float MobInner = 0.86f;
+        private const float BossInner = 0.92f;
+        private static readonly Color Ink = new Color(0.1f, 0.1f, 0.12f, 1f);
+        private static readonly Color Shade = new Color(0.62f, 0.62f, 0.62f, 1f);
+
+        private static bool InDisc(float u, float v)
+        {
+            return InCircle(u, v, 0.5f, 0.5f, 0.5f);
+        }
+
+        private static bool InTriangle(float u, float v)
+        {
+            return Mathf.Abs(v - 0.5f) <= 0.5f * u;
+        }
+
+        private static bool OnRim(System.Func<float, float, bool> shape, float inner, float u, float v)
+        {
+            float x = (u - 0.5f) / inner + 0.5f;
+            float y = (v - 0.5f) / inner + 0.5f;
+            return x < 0f || x > 1f || y < 0f || y > 1f || !shape(x, y);
+        }
+
+        private static Color LanternPixel(float u, float v)
+        {
+            if (!InDisc(u, v)) return Color.clear;
+            if (OnRim(InDisc, MobInner, u, v)) return Color.white;
+            if (v > 0.84f || v < 0.16f) return Ink;
+            if (InCircle(u, v, 0.30f, 0.65f, 0.045f)) return Color.white;
+            if (InCircle(u, v, 0.34f, 0.62f, 0.13f)) return Ink;
+            if (InPolygon(u, v, 0.28f, 0.36f, 0.42f, 0.36f, 0.40f, 0.20f, 0.31f, 0.20f)) return Color.white;
+            if (v < 0.44f && InCircle(u, v, 0.36f, 0.44f, 0.20f)) return Ink;
+            return Mathf.Repeat(v, 0.17f) < 0.03f ? Shade : Color.white;
+        }
+
+        /// <summary>唐傘妖。傘尖朝左，傘骨從尖端張開。</summary>
+        private static Color UmbrellaPixel(float u, float v)
+        {
+            if (!InTriangle(u, v)) return Color.clear;
+            if (OnRim(InTriangle, MobInner, u, v)) return Color.white;
+            if (InCircle(u, v, 0.56f, 0.59f, 0.045f)) return Color.white;
+            if (InCircle(u, v, 0.60f, 0.56f, 0.13f)) return Ink;
+            if (InPolygon(u, v, 0.60f, 0.36f, 0.72f, 0.36f, 0.71f, 0.22f, 0.65f, 0.22f)) return Color.white;
+            if (v < 0.40f && InCircle(u, v, 0.66f, 0.40f, 0.15f)) return Ink;
+            if (u > 0.85f) return Ink;
+            float slope = Mathf.Abs(v - 0.5f) / u;
+            return Mathf.Abs(slope - 0.15f) < 0.018f || Mathf.Abs(slope - 0.32f) < 0.018f ? Shade : Color.white;
+        }
+
+        /// <summary>塗壁。磚牆長出兩隻眼和一張嘴。</summary>
+        private static Color WallPixel(float u, float v)
+        {
+            if (OnRim((x, y) => true, MobInner, u, v)) return Color.white;
+            if (InCircle(u, v, 0.27f, 0.65f, 0.035f) || InCircle(u, v, 0.55f, 0.65f, 0.035f)) return Color.white;
+            if (InCircle(u, v, 0.30f, 0.62f, 0.10f) || InCircle(u, v, 0.58f, 0.62f, 0.10f)) return Ink;
+            if (u > 0.26f && u < 0.62f && v > 0.27f && v < 0.38f) return Ink;
+            if (Mathf.Repeat(v - 0.07f, 0.215f) < 0.03f) return Shade;
+            float shift = Mathf.Repeat(Mathf.Floor((v - 0.07f) / 0.215f), 2f) * 0.21f;
+            return Mathf.Repeat(u + shift, 0.42f) < 0.03f ? Shade : Color.white;
+        }
+
+        /// <summary>輪入道。車輪中央一張怒臉。</summary>
+        private static Color WheelPixel(float u, float v)
+        {
+            if (!InDisc(u, v)) return Color.clear;
+            if (OnRim(InDisc, BossInner, u, v)) return Color.white;
+            float dx = u - 0.5f;
+            float dy = v - 0.5f;
+            float radius = Mathf.Sqrt(dx * dx + dy * dy);
+            if (radius > 0.42f) return Ink;
+            if (radius > 0.36f) return Color.white;
+            if (radius > 0.27f)
+            {
+                float spoke = Mathf.Repeat(Mathf.Atan2(dy, dx) / (2f * Mathf.PI) * 8f, 1f);
+                return spoke > 0.32f && spoke < 0.68f ? Color.white : Ink;
+            }
+
+            if (radius > 0.25f) return Shade;
+            if (InPolygon(u, v, 0.31f, 0.64f, 0.33f, 0.67f, 0.45f, 0.59f, 0.44f, 0.55f)) return Ink;
+            if (InPolygon(u, v, 0.67f, 0.64f, 0.65f, 0.67f, 0.51f, 0.59f, 0.52f, 0.55f)) return Ink;
+            if (InCircle(u, v, 0.38f, 0.53f, 0.035f) || InCircle(u, v, 0.58f, 0.53f, 0.035f)) return Ink;
+            if (u > 0.37f && u < 0.59f && v > 0.34f && v < 0.43f)
+            {
+                return Mathf.Repeat(u - 0.37f, 0.055f) < 0.012f ? Ink : Mathf.Abs(v - 0.385f) < 0.008f ? Ink : Color.white;
+            }
+
+            return u > 0.35f && u < 0.61f && v > 0.32f && v < 0.45f ? Ink : Color.white;
+        }
+
+        /// <summary>大天狗。三角的尖端就是長鼻子，右側是羽翼。</summary>
+        private static Color TenguPixel(float u, float v)
+        {
+            if (!InTriangle(u, v)) return Color.clear;
+            if (OnRim(InTriangle, BossInner, u, v)) return Color.white;
+            if (InPolygon(u, v, 0.46f, 0.67f, 0.48f, 0.71f, 0.70f, 0.63f, 0.69f, 0.58f)) return Ink;
+            if (InCircle(u, v, 0.55f, 0.58f, 0.022f)) return Color.white;
+            if (InCircle(u, v, 0.57f, 0.57f, 0.05f)) return Ink;
+            if (InPolygon(u, v, 0.44f, 0.41f, 0.68f, 0.44f, 0.68f, 0.40f, 0.46f, 0.36f)) return Ink;
+            if (InPolygon(u, v, 0.55f, 0.36f, 0.70f, 0.37f, 0.66f, 0.21f)) return Ink;
+            if (u < 0.45f) return Mathf.Abs(v - 0.44f) < 0.012f && u > 0.18f ? Shade : Color.white;
+            if (u > 0.74f)
+            {
+                float feather = Mathf.Repeat(v + (u - 0.74f) * 0.5f, 0.125f);
+                return u < 0.765f || feather < 0.03f ? Ink : feather < 0.06f ? Shade : Color.white;
+            }
+
+            return Color.white;
+        }
+
+        /// <summary>骸骨武者。兜、骷髏臉、橫條胴甲。</summary>
+        private static Color SkeletonPixel(float u, float v)
+        {
+            if (OnRim((x, y) => true, BossInner, u, v)) return Color.white;
+            if (InPolygon(u, v, 0.45f, 0.70f, 0.55f, 0.70f, 0.72f, 0.93f, 0.50f, 0.79f, 0.28f, 0.93f)) return Color.white;
+            if (v > 0.68f) return InCircle(u, v, 0.5f, 0.62f, 0.36f) ? Shade : Ink;
+            if (v > 0.63f) return Ink;
+            if (v > 0.30f)
+            {
+                if (u < 0.20f || u > 0.80f) return Mathf.Repeat(v, 0.09f) < 0.025f ? Ink : Shade;
+                if (u < 0.24f || u > 0.76f) return Ink;
+                if (InCircle(u, v, 0.37f, 0.53f, 0.075f) || InCircle(u, v, 0.61f, 0.53f, 0.075f)) return Ink;
+                if (InPolygon(u, v, 0.455f, 0.42f, 0.525f, 0.42f, 0.49f, 0.49f)) return Ink;
+                if (v < 0.39f && u > 0.32f && u < 0.68f) return Mathf.Repeat(u - 0.32f, 0.06f) < 0.018f ? Ink : Color.white;
+                return Color.white;
+            }
+
+            if (v > 0.27f) return Ink;
+            return Mathf.Repeat(v, 0.09f) < 0.03f ? Ink : Mathf.Repeat(u, 0.12f) < 0.025f ? Shade : Color.white;
+        }
+
+        private static bool InCircle(float u, float v, float cx, float cy, float radius)
+        {
+            return (u - cx) * (u - cx) + (v - cy) * (v - cy) <= radius * radius;
+        }
+
+        /// <summary>points 依序是 x0, y0, x1, y1…</summary>
+        private static bool InPolygon(float u, float v, params float[] points)
+        {
+            bool inside = false;
+            for (int i = 0, j = points.Length - 2; i < points.Length; j = i, i += 2)
+            {
+                if (points[i + 1] > v != points[j + 1] > v
+                    && u < (points[j] - points[i]) * (v - points[i + 1]) / (points[j + 1] - points[i + 1]) + points[i])
+                {
+                    inside = !inside;
+                }
+            }
+
+            return inside;
         }
 
         private static Sprite WriteGroundTile()
@@ -311,11 +508,12 @@ namespace CubeRhythm.EditorTools
         {
             var root = new GameObject("Player");
             var motor = root.AddComponent<PlayerMotor>();
-            AddSpriteChild(root.transform, "Body", s.Square, Palette.PlayerStroke, 52f, Vector2.zero, 30);
-            AddSpriteChild(root.transform, "BodyFill", s.Square, Palette.PlayerFill, 48f, Vector2.zero, 31);
-            AddSpriteChild(root.transform, "LampFrame", s.Square, Palette.LampFrame, 12f, new Vector2(0f, 10f), 32);
-            SpriteRenderer lampFill = AddSpriteChild(root.transform, "LampFill", s.Square, Palette.PlayerFill, 8f, new Vector2(0f, 10f), 33);
-            motor.Configure(lampFill);
+            // 圖比 52 的判定略大，判定仍由 PlayfieldLayout.playerSize 決定。
+            AddSpriteChild(root.transform, "Body", s.Ronin, Color.white, 68f, new Vector2(0f, 6f), 30);
+            SpriteRenderer blade = AddSpriteChild(root.transform, "Blade", s.Blade, Palette.PlayerFill, 68f, new Vector2(0f, 6f), 31);
+            SpriteRenderer slash = AddSpriteChild(root.transform, "Slash", s.Slash, Palette.PlayerFill, 96f, new Vector2(16f, 0f), 32);
+            slash.enabled = false;
+            motor.Configure(blade, slash);
             return SavePrefab<PlayerMotor>(root, PrefabDir + "/Player.prefab");
         }
 
@@ -323,9 +521,9 @@ namespace CubeRhythm.EditorTools
         {
             var root = new GameObject("MobEnemy");
             var mob = root.AddComponent<MobEnemy>();
-            SpriteRenderer outline = AddSpriteChild(root.transform, "Outline", s.Circle, Palette.Red, 44f, Vector2.zero, 10);
-            SpriteRenderer fill = AddSpriteChild(root.transform, "Fill", s.Circle, Palette.EnemyFill, 38f, Vector2.zero, 11);
-            mob.Configure(outline, fill, s.Triangle, s.Circle, s.Square);
+            SpriteRenderer outline = AddSpriteChild(root.transform, "Outline", s.Lantern, Palette.Red, 44f, Vector2.zero, 10);
+            SpriteRenderer fill = AddSpriteChild(root.transform, "Fill", s.Lantern, Palette.EnemyFill, 38f, Vector2.zero, 11);
+            mob.Configure(outline, fill, s.Umbrella, s.Lantern, s.Wall);
             return SavePrefab<MobEnemy>(root, PrefabDir + "/MobEnemy.prefab");
         }
 
@@ -333,10 +531,9 @@ namespace CubeRhythm.EditorTools
         {
             var root = new GameObject("Boss");
             var view = root.AddComponent<BossView>();
-            SpriteRenderer outline = AddSpriteChild(root.transform, "Outline", s.Square, Palette.Red, 104f, Vector2.zero, 20);
-            SpriteRenderer fill = AddSpriteChild(root.transform, "Fill", s.Square, Palette.EnemyFill, 96f, Vector2.zero, 21);
-            SpriteRenderer lamp = AddSpriteChild(root.transform, "Lamp", s.Square, Palette.Red, 20f, new Vector2(0f, 18f), 22);
-            view.Configure(outline, fill, lamp, s.Triangle, s.Circle, s.Square);
+            SpriteRenderer outline = AddSpriteChild(root.transform, "Outline", s.Skeleton, Palette.Red, 104f, Vector2.zero, 20);
+            SpriteRenderer fill = AddSpriteChild(root.transform, "Fill", s.Skeleton, Palette.EnemyFill, 96f, Vector2.zero, 21);
+            view.Configure(outline, fill, s.Tengu, s.Wheel, s.Skeleton);
             return SavePrefab<BossView>(root, PrefabDir + "/Boss.prefab");
         }
 

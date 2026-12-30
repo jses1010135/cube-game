@@ -3,14 +3,16 @@ using UnityEngine;
 
 namespace CubeRhythm.Application
 {
-    /// <summary>C-05。主角錨點與高度的場景位置，以及方塊上的燈號格。不計算規則。</summary>
+    /// <summary>C-05。主角錨點與高度的場景位置，以及刀光（燈號）。不計算規則。</summary>
     public sealed class PlayerMotor : MonoBehaviour
     {
-        [SerializeField] private SpriteRenderer lampFill;
+        [SerializeField] private SpriteRenderer blade;
+        [SerializeField] private SpriteRenderer slash;
 
-        public void Configure(SpriteRenderer lampFillRenderer)
+        public void Configure(SpriteRenderer bladeRenderer, SpriteRenderer slashRenderer)
         {
-            lampFill = lampFillRenderer;
+            blade = bladeRenderer;
+            slash = slashRenderer;
         }
 
         public void Apply(Vector2 worldPosition, LightColor light)
@@ -18,27 +20,15 @@ namespace CubeRhythm.Application
             transform.position = new Vector3(worldPosition.x, worldPosition.y, 0f);
             bool lit = light != LightColor.None;
             Color color = lit ? Palette.Of(light) : Palette.PlayerFill;
-            SetChildColor("Body", lit ? color : Palette.PlayerStroke);
-            SetChildColor("BodyFill", color);
-            SetChildColor("LampFrame", lit ? color : Palette.LampFrame);
-            if (lampFill != null)
+            if (blade != null)
             {
-                lampFill.color = color;
-            }
-        }
-
-        private void SetChildColor(string childName, Color color)
-        {
-            Transform child = transform.Find(childName);
-            if (child == null)
-            {
-                return;
+                blade.color = color;
             }
 
-            SpriteRenderer renderer = child.GetComponent<SpriteRenderer>();
-            if (renderer != null)
+            if (slash != null)
             {
-                renderer.color = color;
+                slash.enabled = lit;
+                slash.color = color;
             }
         }
     }

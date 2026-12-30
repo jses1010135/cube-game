@@ -3,23 +3,21 @@ using UnityEngine;
 
 namespace CubeRhythm.Application
 {
-    /// <summary>BOSS 視圖。預兆與衝刺時顯示燈號色；回程與冷卻改中性並隱藏內燈。</summary>
+    /// <summary>BOSS 視圖。預兆與衝刺時顯示燈號色；回程與冷卻改中性。</summary>
     public sealed class BossView : MonoBehaviour
     {
         [SerializeField] private SpriteRenderer outline;
         [SerializeField] private SpriteRenderer fill;
-        [SerializeField] private SpriteRenderer lamp;
         [SerializeField] private Sprite triangleSprite;
         [SerializeField] private Sprite circleSprite;
         [SerializeField] private Sprite rectSprite;
 
         private int _boundId = -1;
 
-        public void Configure(SpriteRenderer outlineRenderer, SpriteRenderer fillRenderer, SpriteRenderer lampRenderer, Sprite triangle, Sprite circle, Sprite rect)
+        public void Configure(SpriteRenderer outlineRenderer, SpriteRenderer fillRenderer, Sprite triangle, Sprite circle, Sprite rect)
         {
             outline = outlineRenderer;
             fill = fillRenderer;
-            lamp = lampRenderer;
             triangleSprite = triangle;
             circleSprite = circle;
             rectSprite = rect;
@@ -62,12 +60,6 @@ namespace CubeRhythm.Application
             {
                 fill.color = showColor ? color : Palette.EnemyFill;
                 fill.flipX = false;
-            }
-
-            if (lamp != null)
-            {
-                lamp.enabled = showColor;
-                lamp.color = color;
             }
         }
 

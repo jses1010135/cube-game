@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 76b60acc7f7084a40aacdb034e8ea5e5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: cfedf70b237564679b3fb9dab65bb48c, type: 3}
   m_Color: {r: 0.8862745, g: 0.23137255, b: 0.23137255, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -140,9 +140,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: CubeRhythm.Application::CubeRhythm.Application.MobEnemy
   outline: {fileID: 1199557809108012397}
   fill: {fileID: 5460984861318532480}
-  triangleSprite: {fileID: 21300000, guid: d21b0f6a690fd4c21af5297860457830, type: 3}
-  circleSprite: {fileID: 21300000, guid: 76b60acc7f7084a40aacdb034e8ea5e5, type: 3}
-  rectSprite: {fileID: 21300000, guid: 29fe1ab9a4448434d89c9b31ca00ff7d, type: 3}
+  triangleSprite: {fileID: 21300000, guid: c301b49c803e54c66bfe34d291d36729, type: 3}
+  circleSprite: {fileID: 21300000, guid: cfedf70b237564679b3fb9dab65bb48c, type: 3}
+  rectSprite: {fileID: 21300000, guid: 777c7b0c77fb443f5bba4b4c8525051c, type: 3}
 --- !u!1 &9135417798480926112
 GameObject:
   m_ObjectHideFlags: 0
@@ -224,7 +224,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 11
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 76b60acc7f7084a40aacdb034e8ea5e5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: cfedf70b237564679b3fb9dab65bb48c, type: 3}
   m_Color: {r: 0.8156863, g: 0.8156863, b: 0.8156863, a: 1}
   m_FlipX: 0
   m_FlipY: 0

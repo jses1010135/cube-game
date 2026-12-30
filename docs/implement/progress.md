@@ -2,12 +2,13 @@
 
 > 本檔由 `python3 docs/implement/progress.py` 產生，不要手改。任務定義在 [tasks.json](./tasks.json)。
 
-測試結果：`docs/implement/test-results/EditMode.xml`，101 個測試，失敗 0 個。
+測試結果：`docs/implement/test-results/EditMode.xml`，106 個測試，失敗 0 個。
 
-**完成 43／43**
+**完成 43／45**
 
 ```mermaid
 pie showData title 任務狀態
+  "待手動驗收" : 2
   "完成" : 43
 ```
 
@@ -20,7 +21,7 @@ pie showData title 任務狀態
 | P2 純規則與存檔 | `██████████` | 5／5 |
 | P3 敵人、碰撞、BOSS | `██████████` | 5／5 |
 | P4 對局迴圈 | `██████████` | 4／4 |
-| P5 世界表現 | `██████████` | 6／6 |
+| P5 世界表現 | `████████░░` | 6／8 |
 | P6 介面 | `██████████` | 12／12 |
 | P7 總驗收 | `██████████` | 3／3 |
 
@@ -73,6 +74,8 @@ flowchart LR
     T_P5_04["T-P5-04<br/>BOSS 預製物"]:::完成
     T_P5_05["T-P5-05<br/>地面捲動"]:::完成
     T_P5_06["T-P5-06<br/>畫面補間與高刷新率"]:::完成
+    T_P5_07["T-P5-07<br/>武士主題第一步：浪人與提燈妖"]:::待手動驗收
+    T_P5_08["T-P5-08<br/>武士主題第二步：其餘小怪與 BOSS"]:::待手動驗收
   end
   subgraph P6["P6 介面"]
     T_P6_01["T-P6-01<br/>LandscapeBootstrap"]:::完成
@@ -149,6 +152,10 @@ flowchart LR
   T_P5_03 --> T_P5_06
   T_P5_04 --> T_P5_06
   T_P5_05 --> T_P5_06
+  T_P5_02 --> T_P5_07
+  T_P5_03 --> T_P5_07
+  T_P5_04 --> T_P5_08
+  T_P5_07 --> T_P5_08
   T_P0_01 --> T_P6_01
   T_P0_04 --> T_P6_01
   T_P4_02 --> T_P6_02
@@ -219,6 +226,8 @@ flowchart LR
 | T-P5-04 | BOSS 預製物 | 完成 |  |
 | T-P5-05 | 地面捲動 | 完成 |  |
 | T-P5-06 | 畫面補間與高刷新率 | 完成 |  |
+| T-P5-07 | 武士主題第一步：浪人與提燈妖 | 待手動驗收 | AT-M22 |
+| T-P5-08 | 武士主題第二步：其餘小怪與 BOSS | 待手動驗收 | AT-M23 |
 | T-P6-01 | LandscapeBootstrap | 完成 |  |
 | T-P6-02 | HUDView | 完成 |  |
 | T-P6-03 | KeyboardInputBinder | 完成 |  |

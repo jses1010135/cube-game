@@ -38,8 +38,6 @@ namespace CubeRhythm.Application
         public static readonly Color Red = new Color32(226, 59, 59, 255);
         public static readonly Color Green = new Color32(46, 155, 74, 255);
         public static readonly Color PlayerFill = new Color32(230, 230, 230, 255);
-        public static readonly Color PlayerStroke = new Color32(17, 17, 17, 255);
-        public static readonly Color LampFrame = new Color32(136, 136, 136, 255);
         public static readonly Color NeutralStroke = new Color32(136, 136, 136, 255);
         public static readonly Color EnemyFill = new Color32(208, 208, 208, 255);
         public static readonly Color HudBackground = new Color32(30, 30, 30, 255);
