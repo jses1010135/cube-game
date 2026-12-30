@@ -2,7 +2,7 @@
 
 > 本檔由 `python3 docs/implement/progress.py` 產生，不要手改。任務定義在 [tasks.json](./tasks.json)。
 
-測試結果：`docs/implement/test-results/EditMode.xml`，106 個測試，失敗 0 個。
+測試結果：`docs/implement/test-results/EditMode.xml`，107 個測試，失敗 0 個。
 
 **完成 43／45**
 

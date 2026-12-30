@@ -20,7 +20,7 @@ namespace CubeRhythm.Presentation
 
         private void Awake()
         {
-#if UNITY_IOS || UNITY_ANDROID
+#if !UNITY_EDITOR && (UNITY_IOS || UNITY_ANDROID)
             enabled = false;
 #endif
         }

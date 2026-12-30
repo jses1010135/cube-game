@@ -1044,12 +1044,14 @@
         "DEC-15"
       ],
       "cases": [
+        "AT-A108",
         "AT-M01",
         "AT-M06"
       ],
       "casesNote": "AT-M01 的鍵盤、AT-M06",
       "outputs": [
-        "Assets/Scripts/Presentation/KeyboardInputBinder.cs"
+        "Assets/Scripts/Presentation/KeyboardInputBinder.cs",
+        "Assets/Tests/EditMode/KeyboardInputBinderTests.cs"
       ],
       "manualResults": [
         {
@@ -1068,7 +1070,9 @@
       "log": [
         "2026-10-06 程式與 `ProjectBuilder` 已寫好並以 Unity 內附 Roslyn 編譯通過；本機 Unity 批次模式因授權主機名稱不符無法啟動，資產產生與手動驗收待在編輯器執行 `Cube Rhythm/Build Project`。",
         "2026-12-23 使用者回報手動驗收全部通過，已記入 `manualResults`。",
-        "2026-12-29 文件與遊戲同步，程式不變：施工說明的顏色鍵改為 ←／→ 或 A／D（DEC-58），Esc 繼續改為先倒數 3 秒（DEC-54）。"
+        "2026-12-29 文件與遊戲同步，程式不變：施工說明的顏色鍵改為 ←／→ 或 A／D（DEC-58），Esc 繼續改為先倒數 3 秒（DEC-54）。",
+        "2026-12-30 使用者回報換高、燈號與按鍵失效。編輯器切到 Android 平台後 `UNITY_ANDROID` 成立，鍵盤元件在 Editor 也被關掉，與 DEC-16 不符。改為只在手機玩家建置停用；AT-A108 在 Android 目標下修正前失敗、修正後通過，Android 與 macOS 目標各 107/107。",
+        "2026-12-30 使用者在編輯器重新執行，回報按鍵恢復正常。"
       ]
     },
     {
