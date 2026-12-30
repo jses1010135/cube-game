@@ -114,7 +114,9 @@ namespace CubeRhythm.Presentation
             if (_highScoreValue != null)
             {
                 // 存檔每 3 秒才寫一次，破紀錄時直接跟著目前分數。
-                _highScoreValue.text = "最高分 " + Mathf.Max(session.HighScore, total);
+                // 教學的擊殺分不算紀錄（DEC-71）。
+                int current = session.Phase == GamePhase.Tutorial ? 0 : total;
+                _highScoreValue.text = "最高分 " + Mathf.Max(session.HighScore, current);
             }
         }
 
@@ -139,7 +141,7 @@ namespace CubeRhythm.Presentation
 
         private void OnPhaseChanged(GamePhase phase)
         {
-            SetRootActive(phase == GamePhase.Playing || phase == GamePhase.Boss);
+            SetRootActive(phase == GamePhase.Playing || phase == GamePhase.Boss || phase == GamePhase.Tutorial);
         }
 
         private void SetRootActive(bool active)

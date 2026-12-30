@@ -42,6 +42,13 @@ namespace CubeRhythm.Presentation
             return Current == ColorKeyScheme.ArrowLeftRight ? "顏色鍵：← →" : "顏色鍵：A D";
         }
 
+        public static string KeyName(PadKey key)
+        {
+            if (key == PadKey.SwitchHeight) return "空白鍵";
+            bool arrows = Current == ColorKeyScheme.ArrowLeftRight;
+            return key == PadKey.Red ? (arrows ? "←" : "A") : (arrows ? "→" : "D");
+        }
+
         public static string RedHint()
         {
             return Current == ColorKeyScheme.ArrowLeftRight ? "←\n紅" : "A\n紅";

@@ -36,7 +36,7 @@ namespace CubeRhythm.Presentation
 
         private void Awake()
         {
-            // DEC-60。與虛擬鍵同一組右下角矩形：紅左、綠右。
+            // DEC-60。右下角：紅左、綠右。手機的虛擬鍵另外上移（DEC-72）。
             PlaceHint("RedHint", VirtualPadView.RedKeyPosition);
             PlaceHint("GreenHint", VirtualPadView.GreenKeyPosition);
         }
@@ -113,7 +113,7 @@ namespace CubeRhythm.Presentation
 
         private void OnPhaseChanged(GamePhase phase)
         {
-            SetVisible((phase == GamePhase.Playing || phase == GamePhase.Boss) && ShouldShowOnThisBuild());
+            SetVisible((phase == GamePhase.Playing || phase == GamePhase.Boss || phase == GamePhase.Tutorial) && ShouldShowOnThisBuild());
         }
 
         private void SetVisible(bool visible)

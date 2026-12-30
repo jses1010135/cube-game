@@ -17,6 +17,7 @@ namespace CubeRhythm.Presentation
         private Text _inputLabel;
         private Text _highScoreLabel;
         private PadLayoutEditorView _padEditor;
+        private TutorialView _tutorial;
 
         /// <summary>
         /// DEC-59。場景載入、各物件 Awake 之後、Controller.Start 切到 Menu 之前補上開始介面，
@@ -131,7 +132,7 @@ namespace CubeRhythm.Presentation
             highScore.anchoredPosition = new Vector2(0f, 90f);
             _highScoreLabel = highScore.GetComponent<Text>();
             _highScoreLabel.fontSize = 16;
-            CreateButton(menu, font, "開始", new Vector2(0f, 40f), () => session?.StartNew());
+            CreateButton(menu, font, "開始", new Vector2(0f, 40f), StartGame);
             CreateButton(menu, font, "設定", new Vector2(0f, -20f), ShowSettings);
 #if !UNITY_WEBGL
             // 瀏覽器不能結束程式，網頁版不放退出鈕（DEC-61）。
@@ -151,8 +152,51 @@ namespace CubeRhythm.Presentation
             }
 
             CreateButton(settings, font, "返回", new Vector2(0f, -70f), ShowMenu);
+            BuildTutorial(root, font);
             settingsPanel.SetActive(false);
             menuPanel.SetActive(false);
+        }
+
+        /// <summary>FR-13。教學還沒完成過就先教學。</summary>
+        private void StartGame()
+        {
+            if (session == null)
+            {
+                return;
+            }
+
+            if (TutorialView.IsDone)
+            {
+                session.StartNew();
+            }
+            else
+            {
+                _tutorial.Begin(session);
+            }
+        }
+
+        private void BuildTutorial(RectTransform root, Font font)
+        {
+            var go = new GameObject("Tutorial", typeof(RectTransform));
+            var rt = go.GetComponent<RectTransform>();
+            rt.SetParent(root, false);
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = Vector2.zero;
+            rt.offsetMax = Vector2.zero;
+            _tutorial = go.AddComponent<TutorialView>();
+
+            GameObject score = CreateOverlay(rt, "Score", font, out RectTransform panel);
+            CreateCaption(panel, font, "分數規則").anchoredPosition = new Vector2(0f, 150f);
+            RectTransform rules = CreateCaption(panel, font, TutorialView.ScoreRules);
+            rules.sizeDelta = new Vector2(640f, 190f);
+            rules.anchoredPosition = new Vector2(0f, 25f);
+            var text = rules.GetComponent<Text>();
+            text.fontSize = 18;
+            text.lineSpacing = 1.2f;
+            CreateButton(panel, font, "開始遊戲", new Vector2(0f, -120f), _tutorial.Finish);
+            _tutorial.Build(rt, score, font);
+            go.SetActive(false);
         }
 
         private void BuildPadEditor(RectTransform root, Font font)

@@ -31,6 +31,8 @@ namespace CubeRhythm.Contracts
         public const float BossDashMultiplier = 2f;
         public const string HighScoreKey = "cube_rhythm_high_score";
         public const int HighScoreSaveIntervalSteps = 180; // 3 秒（DEC-66）
+        public const float TutorialSwitchGapPx = 330f; // 停下來等換高時，小怪中心與主角的距離（DEC-71）
+        public const float TutorialLightLeadPx = 60f; // 停下來等出燈時離碰撞的距離，要小於 LightSimFrames × SpeedInitial
     }
 
     /// <summary>

@@ -1408,6 +1408,72 @@
       ]
     },
     {
+      "id": "T-P6-13",
+      "title": "首次遊玩教學",
+      "phase": "P6",
+      "dependsOn": [
+        "T-P4-04",
+        "T-P6-04",
+        "T-P6-08",
+        "T-P6-11"
+      ],
+      "spec": [
+        "§6.7",
+        "FR-13"
+      ],
+      "decisions": [
+        "DEC-71"
+      ],
+      "layout": "第 7c 節",
+      "cases": [
+        "AT-A109",
+        "AT-A110",
+        "AT-A111",
+        "AT-A112",
+        "AT-M24"
+      ],
+      "outputs": [
+        "Assets/Scripts/Presentation/TutorialView.cs",
+        "Assets/Tests/EditMode/TutorialTests.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-12-30 使用者要求首次遊玩教學，程式完成（DEC-71）。在專案副本以 Unity 6000.7.1f1 批次模式執行 Edit Mode，111/111 通過（取代 `test-results/EditMode.xml`），含新增的 AT-A109～A112；用副本是因為編輯器正開著原專案。待 AT-M24 手動驗收。",
+        "2026-12-30 在專案副本建 WebGL，用桌面瀏覽器與模擬手機瀏覽器（760×360）各走一次教學：高亮、鍵帽、暫停、分數規則、從 0 分開局、重新整理後不再教學都正常。Windows／macOS 版與手機實機未測。同一份建置已放進 `docs/page/main`；其他平台的建置尚未更新。模擬觸控時主控台有 `SuspendError: trying to suspend without WebAssembly.promising`，更新前已發布的版本也有，與教學無關。"
+      ]
+    },
+    {
+      "id": "T-P6-14",
+      "title": "紅綠虛擬鍵對齊換高鍵底部",
+      "phase": "P6",
+      "dependsOn": [
+        "T-P6-04",
+        "T-P6-11"
+      ],
+      "spec": [
+        "§6.3",
+        "FR-09"
+      ],
+      "decisions": [
+        "DEC-60",
+        "DEC-72"
+      ],
+      "layout": "第 6 節",
+      "cases": [
+        "AT-A99",
+        "AT-M25"
+      ],
+      "outputs": [
+        "Assets/Scripts/Presentation/PadLayoutSettings.cs",
+        "Assets/Tests/EditMode/PadLayoutTests.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-12-30 使用者要求手機紅綠鍵預設上移到切齊換高鍵。先做成下緣切齊，使用者看後改為紅綠鍵頂部對齊換高鍵底部；程式與 AT-A99 已改（DEC-72）。",
+        "2026-12-30 在專案副本以 Unity 6000.7.1f1 批次模式執行 Edit Mode，111/111 通過（取代 `test-results/EditMode.xml`）。重建網頁版並放進 `docs/page/main`；在模擬手機瀏覽器（760×360）確認位置、教學高亮與三個鍵的觸控都對。待 AT-M25 手機實機驗收。"
+      ]
+    },
+    {
       "id": "T-P6-06",
       "title": "場景接線",
       "phase": "P6",
@@ -1528,7 +1594,11 @@
         "AT-A102",
         "AT-A103",
         "AT-A104",
-        "AT-A105"
+        "AT-A105",
+        "AT-A109",
+        "AT-A110",
+        "AT-A111",
+        "AT-A112"
       ],
       "outputs": [],
       "manualResults": [],
@@ -1541,7 +1611,8 @@
         "2026-12-23 15:32 使用者在 Unity Test Runner 執行 Edit Mode，101/101 通過（`TestResults_20261223_153229.xml`，取代 `test-results/EditMode.xml`），含離開對局存最高分的 AT-A102～A104。",
         "2026-12-23 在專案副本以 Unity 6000.6.0f1 批次模式執行 Edit Mode，101/101 通過（取代 `test-results/EditMode.xml`），含改寫的 AT-A48 與新增的 AT-A105。用副本是因為編輯器正開著原專案。",
         "2026-12-24 升級後在專案副本以 Unity 6000.7.1f1 批次模式執行 Edit Mode，101/101 通過（取代 `test-results/EditMode.xml`）。各平台尚未用新版重新建置。",
-        "2026-12-26 提交升級後由編輯器轉換的場景、Prefab 與設定前，在專案副本以 Unity 6000.7.1f1 批次模式重跑 Edit Mode，101/101 通過（取代 `test-results/EditMode.xml`）；場景與 Prefab 沒有遺失的腳本或參照。"
+        "2026-12-26 提交升級後由編輯器轉換的場景、Prefab 與設定前，在專案副本以 Unity 6000.7.1f1 批次模式重跑 Edit Mode，101/101 通過（取代 `test-results/EditMode.xml`）；場景與 Prefab 沒有遺失的腳本或參照。",
+        "2026-12-30 在專案副本以 Unity 6000.7.1f1 批次模式執行 Edit Mode，111/111 通過（取代 `test-results/EditMode.xml`），含首次遊玩教學的 AT-A109～A112。"
       ]
     },
     {

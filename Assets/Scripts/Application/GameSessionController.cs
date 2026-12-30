@@ -176,7 +176,23 @@ namespace CubeRhythm.Application
 
         public event Action<GamePhase> PhaseChanged;
 
+        /// <summary>FR-13、DEC-71。只在 Tutorial 階段有意義。</summary>
+        public TutorialStep TutorialStep { get; private set; }
+        /// <summary>畫面停住，等玩家做 TutorialStep 要的動作。</summary>
+        public bool TutorialWaiting { get; private set; }
+        public event Action TutorialChanged;
+
         public void StartNew()
+        {
+            Begin(GamePhase.Playing);
+        }
+
+        public void StartTutorial()
+        {
+            Begin(GamePhase.Tutorial);
+        }
+
+        private void Begin(GamePhase phase)
         {
             Speed.Reset();
             Height.Reset();
@@ -192,13 +208,14 @@ namespace CubeRhythm.Application
             Life.Reset();
             ClearResumeCountdown();
             SetPaused(false);
-            SetPhase(GamePhase.Playing);
+            SetTutorial(TutorialStep.Red, false);
+            SetPhase(phase);
         }
 
-        /// <summary>DEC-66。離開前把破紀錄的分數留下來。開始介面時沒有進行中的一局，不寫。</summary>
+        /// <summary>DEC-66。離開前把破紀錄的分數留下來。開始介面與教學沒有正式的一局，不寫。</summary>
         public void SaveHighScore()
         {
-            if (Phase == GamePhase.Menu)
+            if (Phase == GamePhase.Menu || Phase == GamePhase.Tutorial)
             {
                 return;
             }
@@ -304,6 +321,11 @@ namespace CubeRhythm.Application
                 return;
             }
 
+            if (Phase == GamePhase.Tutorial && !AcceptTutorialInput(TutorialStep.SwitchHeight))
+            {
+                return;
+            }
+
             Height.SwitchHeight();
         }
 
@@ -314,7 +336,87 @@ namespace CubeRhythm.Application
                 return false;
             }
 
+            if (Phase == GamePhase.Tutorial && !AcceptTutorialInput(color == LightColor.Red ? TutorialStep.Red : TutorialStep.Green))
+            {
+                return false;
+            }
+
             return Light.TryActivateLight(color);
+        }
+
+        /// <summary>教學只收目前要求的那個鍵，收到就進下一步並繼續移動。</summary>
+        private bool AcceptTutorialInput(TutorialStep input)
+        {
+            if (!TutorialWaiting || TutorialStep != input)
+            {
+                return false;
+            }
+
+            SetTutorial(input + 1, false);
+            return true;
+        }
+
+        private void SetTutorial(TutorialStep step, bool waiting)
+        {
+            if (TutorialStep == step && TutorialWaiting == waiting)
+            {
+                return;
+            }
+
+            TutorialStep = step;
+            TutorialWaiting = waiting;
+            TutorialChanged?.Invoke();
+        }
+
+        /// <summary>FR-13。紅色小怪走下排、綠色走上排各一隻，走到該按鍵的位置就停住。</summary>
+        private float StepTutorial()
+        {
+            Spawner.RecordPreviousPositions();
+            if (TutorialWaiting)
+            {
+                return 0f;
+            }
+
+            if (Spawner.Alive.Count == 0)
+            {
+                if (TutorialStep == TutorialStep.Score)
+                {
+                    SetTutorial(TutorialStep.Score, true);
+                    return 0f;
+                }
+
+                bool red = TutorialStep == TutorialStep.Red;
+                Spawner.SpawnDefined(new MobState
+                {
+                    Lane = red ? Lane.Low : Lane.High,
+                    Shape = red ? EnemyShape.Circle : EnemyShape.Triangle,
+                    Color = red ? LightColor.Red : LightColor.Green,
+                    X = SpawnX
+                });
+            }
+
+            float stepPixels = Speed.CurrentSpeed;
+            Spawner.MoveAll(stepPixels);
+            ContactOutcome outcome = Collision.Resolve(
+                _layout.playerX, _layout.PlayerHalfWidth, Height.Lane, Light.Color, Spawner, Boss, _layout, _rng);
+            Score.AddKill(outcome.MobsKilled * GameBalance.MobKillScore);
+            Light.DecayOneStep();
+
+            // 換高步驟開始時紅色小怪可能還在場，要等到綠色那隻接近才停。
+            if (Spawner.Alive.Count > 0 && TutorialStep != TutorialStep.Score)
+            {
+                MobState mob = Spawner.Alive[0];
+                LightColor expected = TutorialStep == TutorialStep.Red ? LightColor.Red : LightColor.Green;
+                float gap = TutorialStep == TutorialStep.SwitchHeight
+                    ? GameBalance.TutorialSwitchGapPx
+                    : _layout.PlayerHalfWidth + _layout.MobHalfWidth + GameBalance.TutorialLightLeadPx;
+                if (mob.Color == expected && mob.X - _layout.playerX <= gap)
+                {
+                    SetTutorial(TutorialStep, true);
+                }
+            }
+
+            return stepPixels;
         }
 
         /// <summary>一個模擬步。回傳本步的世界位移像素，供地面捲動；Result 或暫停時回傳 0。</summary>
@@ -323,6 +425,11 @@ namespace CubeRhythm.Application
             if (Phase == GamePhase.Result || Phase == GamePhase.Menu || IsPaused)
             {
                 return 0f;
+            }
+
+            if (Phase == GamePhase.Tutorial)
+            {
+                return StepTutorial();
             }
 
             // 0. 記下移動前的位置，只供畫面補間（DEC-64）。
@@ -491,6 +598,7 @@ namespace CubeRhythm.Application
         public event Action<GamePhase> PhaseChanged;
         public event Action<bool> PauseChanged;
         public event Action<int> ResumeCountdownChanged;
+        public event Action TutorialChanged;
         public float ResumeCountdownRemaining => _sim != null ? _sim.ResumeCountdownRemaining : 0f;
         /// <summary>本渲染幀補間後的世界位移像素，供地面捲動（DEC-64）。</summary>
         public event Action<float> WorldScrolled;
@@ -535,6 +643,7 @@ namespace CubeRhythm.Application
             _sim.Life.LivesChanged += lives => LivesChanged?.Invoke(lives);
             _sim.Life.Died += () => Died?.Invoke();
             _sim.PhaseChanged += phase => PhaseChanged?.Invoke(phase);
+            _sim.TutorialChanged += () => TutorialChanged?.Invoke();
             _sim.PauseChanged += paused => PauseChanged?.Invoke(paused);
             _sim.ResumeCountdownChanged += seconds => ResumeCountdownChanged?.Invoke(seconds);
             _clock.OnOverrun = message => Debug.LogWarning(message);
@@ -641,10 +750,20 @@ namespace CubeRhythm.Application
 
         public void StartNew()
         {
+            Begin(_sim.StartNew);
+        }
+
+        public void StartTutorial()
+        {
+            Begin(_sim.StartTutorial);
+        }
+
+        private void Begin(Action start)
+        {
             _clock.Reset();
             _scroll.Reset();
             ApplyCameraEdges();
-            _sim.StartNew();
+            start();
             ClearMobViews();
             if (bossView != null)
             {

@@ -52,13 +52,18 @@ namespace CubeRhythm.Tests
         {
             Vector2[] c = Centers(Canvas, PadLayoutSettings.Area(Canvas, 0f, 0f, 0f));
             AssertPoint(66f, 250f, c[0]);
-            AssertPoint(790f, 62f, c[1]);
-            AssertPoint(894f, 62f, c[2]);
+            AssertPoint(790f, 118f, c[1]);
+            AssertPoint(894f, 118f, c[2]);
 
             c = Centers(Canvas, PadLayoutSettings.Area(Canvas, 10f, 20f, 15f));
             AssertPoint(76f, 250f, c[0]);
-            AssertPoint(770f, 77f, c[1]);
-            AssertPoint(874f, 77f, c[2]);
+            AssertPoint(770f, 118f, c[1]);
+            AssertPoint(874f, 118f, c[2]);
+
+            // DEC-72。紅綠鍵頂部對齊換高鍵底部。
+            float bottom = c[0].y - PadLayoutSettings.SizeOf(PadKey.SwitchHeight).y * 0.5f;
+            Assert.AreEqual(bottom, c[1].y + PadLayoutSettings.SizeOf(PadKey.Red).y * 0.5f, 0.01f);
+            Assert.AreEqual(bottom, c[2].y + PadLayoutSettings.SizeOf(PadKey.Green).y * 0.5f, 0.01f);
         }
 
         [Test]

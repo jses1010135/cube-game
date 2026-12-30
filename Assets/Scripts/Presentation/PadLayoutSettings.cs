@@ -11,7 +11,7 @@ namespace CubeRhythm.Presentation
 
     /// <summary>
     /// X-18、DEC-65。手機虛擬鍵的位置。座標是鍵的中心，原點在畫布左下角。
-    /// 自訂位置以畫布寬高的比例存在本機；沒存過就用 DEC-60 的預設位置。
+    /// 自訂位置以畫布寬高的比例存在本機；沒存過就用預設位置（DEC-72）。
     /// </summary>
     public static class PadLayoutSettings
     {
@@ -53,19 +53,20 @@ namespace CubeRhythm.Presentation
             return new Rect(leftInset, bottomInset, canvasSize.x - leftInset - rightInset, canvasSize.y - bottomInset - HudHeight);
         }
 
-        /// <summary>DEC-60 的預設位置。</summary>
+        /// <summary>預設位置。左右排列見 DEC-60；紅綠鍵頂部對齊換高鍵底部（DEC-72）。</summary>
         public static Vector2 DefaultCenter(PadKey key, Vector2 canvasSize, Rect area)
         {
             const float margin = VirtualPadView.ColorKeyMargin;
             Vector2 size = SizeOf(key);
+            float switchBottom = canvasSize.y - 200f - SizeOf(PadKey.SwitchHeight).y;
             switch (key)
             {
                 case PadKey.SwitchHeight:
-                    return new Vector2(area.xMin + margin + size.x * 0.5f, canvasSize.y - 200f - size.y * 0.5f);
+                    return new Vector2(area.xMin + margin + size.x * 0.5f, switchBottom + size.y * 0.5f);
                 case PadKey.Red:
-                    return new Vector2(area.xMax - margin - size.x * 1.5f - VirtualPadView.ColorKeyGap, area.yMin + margin + size.y * 0.5f);
+                    return new Vector2(area.xMax - margin - size.x * 1.5f - VirtualPadView.ColorKeyGap, switchBottom - size.y * 0.5f);
                 default:
-                    return new Vector2(area.xMax - margin - size.x * 0.5f, area.yMin + margin + size.y * 0.5f);
+                    return new Vector2(area.xMax - margin - size.x * 0.5f, switchBottom - size.y * 0.5f);
             }
         }
 

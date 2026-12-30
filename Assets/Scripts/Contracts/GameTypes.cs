@@ -6,7 +6,18 @@ namespace CubeRhythm.Contracts
         Playing = 0,
         Boss = 1,
         Result = 2,
-        Menu = 3
+        Menu = 3,
+        /// <summary>首次遊玩教學（FR-13）。不累加距離、不扣命、不寫最高分。</summary>
+        Tutorial = 4
+    }
+
+    /// <summary>FR-13。教學目前要玩家做的事。</summary>
+    public enum TutorialStep
+    {
+        Red,
+        SwitchHeight,
+        Green,
+        Score
     }
 
     /// <summary>主角燈號與敵人顏色共用的顏色列舉。敵人不會是 <c>None</c>。</summary>

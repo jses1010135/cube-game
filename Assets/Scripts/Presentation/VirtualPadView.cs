@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace CubeRhythm.Presentation
 {
     /// <summary>
-    /// C-14。左換高、右下角紅綠左右排列（紅左、綠右，DEC-60）。Editor、iOS、Android 顯示；桌面玩家建置關閉（DEC-16）。
+    /// C-14。左換高、右側紅綠左右排列（紅左、綠右，DEC-60；頂部對齊換高鍵底部，DEC-72）。Editor、iOS、Android 顯示；桌面玩家建置關閉（DEC-16）。
     /// 安全區只內縮，不把鍵推進碰撞區（DEC-36）。玩家可在手機的設定頁移動三個鍵（DEC-65）。
     /// </summary>
     public sealed class VirtualPadView : MonoBehaviour
@@ -14,7 +14,7 @@ namespace CubeRhythm.Presentation
         /// <summary>參考解析度下鍵與碰撞區的空隙（LAY-03、LAY-06）。</summary>
         public const float MaxSafeAreaShift = 20f;
 
-        /// <summary>DEC-60。顏色鍵的尺寸與右下角錨點位置；桌面輸入引導共用。</summary>
+        /// <summary>DEC-60。顏色鍵的尺寸，以及桌面輸入引導的右下角位置。手機的預設位置在 PadLayoutSettings（DEC-72）。</summary>
         public static readonly Vector2 ColorKeySize = new Vector2(92f, 84f);
         public const float ColorKeyMargin = 20f;
         public const float ColorKeyGap = 12f;
@@ -123,7 +123,7 @@ namespace CubeRhythm.Presentation
 
         private void OnPhaseChanged(GamePhase phase)
         {
-            bool show = (phase == GamePhase.Playing || phase == GamePhase.Boss) && ShouldShowOnThisBuild();
+            bool show = (phase == GamePhase.Playing || phase == GamePhase.Boss || phase == GamePhase.Tutorial) && ShouldShowOnThisBuild();
             SetButtonsVisible(show);
             if (show)
             {
