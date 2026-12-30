@@ -910,10 +910,18 @@
         "Assets/Art/Generated/slash.png",
         "Assets/Art/Generated/lantern.png"
       ],
-      "manualResults": [],
+      "manualResults": [
+        {
+          "case": "AT-M22",
+          "date": "2026-12-30",
+          "result": "pass",
+          "note": "使用者回報通過"
+        }
+      ],
       "log": [
         "2026-12-30 使用者選定「浪人對妖怪」（DEC-70）。先做主角與提燈妖，其餘角色等使用者看過再畫。",
-        "2026-12-30 程式、圖、預製物與場景完成。在專案副本以 6000.7.1f1 批次模式執行 `BuildAll` 與 Edit Mode 測試，102/102 通過，AT-A106 通過。待使用者看過（AT-M22）。"
+        "2026-12-30 程式、圖、預製物與場景完成。在專案副本以 6000.7.1f1 批次模式執行 `BuildAll` 與 Edit Mode 測試，102/102 通過，AT-A106 通過。待使用者看過（AT-M22）。",
+        "2026-12-30 使用者回報 AT-M22 通過，已記入 `manualResults`。"
       ]
     },
     {
@@ -945,9 +953,17 @@
         "Assets/Art/Generated/tengu.png",
         "Assets/Art/Generated/skeleton.png"
       ],
-      "manualResults": [],
+      "manualResults": [
+        {
+          "case": "AT-M23",
+          "date": "2026-12-30",
+          "result": "pass",
+          "note": "使用者回報通過"
+        }
+      ],
       "log": [
-        "2026-12-30 使用者看過浪人與提燈妖的截圖，同意畫其餘角色。唐傘妖、塗壁、輪入道、大天狗、骸骨武者完成，並拿掉 BOSS 內燈。在專案副本以 6000.7.1f1 批次模式執行 `BuildAll` 與 Edit Mode 測試，106/106 通過。待使用者試玩（AT-M23）。"
+        "2026-12-30 使用者看過浪人與提燈妖的截圖，同意畫其餘角色。唐傘妖、塗壁、輪入道、大天狗、骸骨武者完成，並拿掉 BOSS 內燈。在專案副本以 6000.7.1f1 批次模式執行 `BuildAll` 與 Edit Mode 測試，106/106 通過。待使用者試玩（AT-M23）。",
+        "2026-12-30 使用者回報 AT-M23 通過，已記入 `manualResults`。"
       ]
     },
     {
