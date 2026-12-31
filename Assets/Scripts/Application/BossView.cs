@@ -3,29 +3,21 @@ using UnityEngine;
 
 namespace CubeRhythm.Application
 {
-    /// <summary>BOSS 視圖。預兆與衝刺時顯示燈號色；回程與冷卻改中性。</summary>
+    /// <summary>BOSS 視圖。預兆與衝刺時顯示燈號色；回程與冷卻改灰色。</summary>
     public sealed class BossView : MonoBehaviour
     {
-        [SerializeField] private SpriteRenderer outline;
-        [SerializeField] private SpriteRenderer fill;
-        [SerializeField] private Sprite triangleSprite;
-        [SerializeField] private Sprite circleSprite;
-        [SerializeField] private Sprite rectSprite;
+        [SerializeField] private SpriteRenderer body;
+        /// <summary>外形 × 灰、紅、綠，共 9 張。顏色畫在圖裡（DEC-74）。</summary>
+        [SerializeField] private Sprite[] sprites;
 
-        private int _boundId = -1;
-
-        public void Configure(SpriteRenderer outlineRenderer, SpriteRenderer fillRenderer, Sprite triangle, Sprite circle, Sprite rect)
+        public void Configure(SpriteRenderer bodyRenderer, Sprite[] shapeColorSprites)
         {
-            outline = outlineRenderer;
-            fill = fillRenderer;
-            triangleSprite = triangle;
-            circleSprite = circle;
-            rectSprite = rect;
+            body = bodyRenderer;
+            sprites = shapeColorSprites;
         }
 
         public void Hide()
         {
-            _boundId = -1;
             if (gameObject.activeSelf)
             {
                 gameObject.SetActive(false);
@@ -39,41 +31,10 @@ namespace CubeRhythm.Application
                 gameObject.SetActive(true);
             }
 
-            if (_boundId != runtime.Id)
-            {
-                _boundId = runtime.Id;
-                Sprite sprite = SpriteFor(runtime.Shape);
-                if (outline != null) outline.sprite = sprite;
-                if (fill != null) fill.sprite = sprite;
-            }
-
             transform.position = new Vector3(runtime.RenderX(alpha), laneY, 0f);
             bool showColor = runtime.Motion == BossMotion.Telegraph || runtime.Motion == BossMotion.Dash;
-            Color color = Palette.Of(runtime.TelegraphColor);
-            if (outline != null)
-            {
-                outline.color = showColor ? color : Palette.NeutralStroke;
-                outline.flipX = false;
-            }
-
-            if (fill != null)
-            {
-                fill.color = showColor ? color : Palette.EnemyFill;
-                fill.flipX = false;
-            }
-        }
-
-        private Sprite SpriteFor(EnemyShape shape)
-        {
-            switch (shape)
-            {
-                case EnemyShape.Triangle:
-                    return triangleSprite;
-                case EnemyShape.Circle:
-                    return circleSprite;
-                default:
-                    return rectSprite;
-            }
+            // LightColor 的順序是無、紅、綠，和圖的順序相同。
+            body.sprite = sprites[(int)runtime.Shape * 3 + (showColor ? (int)runtime.TelegraphColor : 0)];
         }
     }
 }

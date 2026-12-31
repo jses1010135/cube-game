@@ -14,6 +14,8 @@ namespace CubeRhythm.Application
         public float playerX = -230f;
         public float highY = 50f;
         public float lowY = -90f;
+        /// <summary>開始介面時主角站在大屋頂上的高度（DEC-76）。</summary>
+        public float roofY = -72f;
         public float bossAnchorX = -50f;
         public Vector2 playerSize = new Vector2(52f, 52f);
         public Vector2 mobSize = new Vector2(44f, 44f);
@@ -30,6 +32,12 @@ namespace CubeRhythm.Application
         {
             return lane == Lane.High ? highY : lowY;
         }
+
+        /// <summary>FR-16。起跳弧線，progress 0 到 1。只供畫面。</summary>
+        public float TakeoffY(float progress)
+        {
+            return Mathf.Lerp(roofY, lowY, progress) + 90f * 4f * progress * (1f - progress);
+        }
     }
 
     /// <summary>第一版配色（版面對照第 8 節）。不是平衡常數。</summary>
@@ -37,31 +45,18 @@ namespace CubeRhythm.Application
     {
         public static readonly Color Red = new Color32(226, 59, 59, 255);
         public static readonly Color Green = new Color32(46, 155, 74, 255);
-        public static readonly Color PlayerFill = new Color32(230, 230, 230, 255);
-        public static readonly Color NeutralStroke = new Color32(136, 136, 136, 255);
-        public static readonly Color EnemyFill = new Color32(208, 208, 208, 255);
         public static readonly Color HudBackground = new Color32(30, 30, 30, 255);
+        /// <summary>深色底板上的紅、綠文字。原本的紅綠太暗，看不清楚。</summary>
+        public static readonly Color RedText = new Color32(255, 138, 122, 255);
+        public static readonly Color GreenText = new Color32(126, 224, 138, 255);
+        public static readonly Color PixelOutline = new Color32(24, 22, 38, 255);
+        public static readonly Color HudGold = new Color32(255, 226, 140, 255);
         public static readonly Color HudText = new Color32(245, 245, 245, 255);
         public static readonly Color HudMuted = new Color32(170, 170, 170, 255);
         public static readonly Color RestartButton = new Color32(70, 110, 220, 255);
         public static readonly Color RestartText = new Color32(255, 255, 255, 255);
-        public static readonly Color Ground = new Color32(48, 52, 58, 255);
-        public static readonly Color GroundStripe = new Color32(66, 72, 80, 255);
         public static readonly Color CameraClear = new Color32(24, 24, 28, 255);
         public static readonly Color PadFill = new Color32(40, 40, 46, 220);
         public static readonly Color PadStroke = new Color32(200, 200, 200, 255);
-
-        public static Color Of(LightColor color)
-        {
-            switch (color)
-            {
-                case LightColor.Red:
-                    return Red;
-                case LightColor.Green:
-                    return Green;
-                default:
-                    return NeutralStroke;
-            }
-        }
     }
 }

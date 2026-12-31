@@ -15,6 +15,7 @@ namespace CubeRhythm.Presentation
         [SerializeField] private GameObject root;
         [SerializeField] private Button pauseButton;
         [SerializeField] private bool showDistance = true;
+        private static readonly Color LostLife = new Color(1f, 1f, 1f, 0.2f);
         private Text _highScoreValue;
 
         public void Configure(GameSessionController controller, Text score, Text distance, Image[] lives, GameObject hudRoot, Button pause = null)
@@ -108,7 +109,7 @@ namespace CubeRhythm.Presentation
         {
             if (scoreValue != null)
             {
-                scoreValue.text = total.ToString();
+                scoreValue.text = "分數 " + total;
             }
 
             if (_highScoreValue != null)
@@ -128,7 +129,7 @@ namespace CubeRhythm.Presentation
                 {
                     if (lifeCells[i] != null)
                     {
-                        lifeCells[i].enabled = i < lives;
+                        lifeCells[i].color = i < lives ? Color.white : LostLife;
                     }
                 }
             }

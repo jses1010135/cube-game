@@ -15,6 +15,7 @@ MonoBehaviour:
   playerX: -230
   highY: 50
   lowY: -90
+  roofY: -72
   bossAnchorX: -50
   playerSize: {x: 52, y: 52}
   mobSize: {x: 44, y: 44}

@@ -115,6 +115,8 @@ namespace CubeRhythm.Application
         private readonly IRandomSource _rng;
         private readonly IHighScoreRepository _repository;
         private int _stepsSinceSave;
+        private int _takeoffStepsElapsed;
+        private bool _tutorialAfterTakeoff;
 
         public GameSimulation(PlayfieldLayout layout, IRandomSource rng, IHighScoreRepository repository)
         {
@@ -196,6 +198,34 @@ namespace CubeRhythm.Application
             Begin(GamePhase.Tutorial);
         }
 
+        public void StartTakeoff(bool tutorial)
+        {
+            _takeoffStepsElapsed = 0;
+            _tutorialAfterTakeoff = tutorial;
+            Begin(GamePhase.Takeoff);
+        }
+
+        /// <summary>FR-16。起跳進度 0 到 1，含補間。只供畫面。</summary>
+        public float TakeoffProgress(float alpha)
+        {
+            return Phase == GamePhase.Takeoff
+                ? Math.Max(0f, _takeoffStepsElapsed - 1f + alpha) / GameBalance.TakeoffSimSteps
+                : 0f;
+        }
+
+        /// <summary>背景由慢加速到起始速度，不累加距離。最後一步切到教學或對局。</summary>
+        private float StepTakeoff()
+        {
+            _takeoffStepsElapsed++;
+            float stepPixels = GameBalance.SpeedInitial * _takeoffStepsElapsed / GameBalance.TakeoffSimSteps;
+            if (_takeoffStepsElapsed >= GameBalance.TakeoffSimSteps)
+            {
+                SetPhase(_tutorialAfterTakeoff ? GamePhase.Tutorial : GamePhase.Playing);
+            }
+
+            return stepPixels;
+        }
+
         private void Begin(GamePhase phase)
         {
             Speed.Reset();
@@ -216,10 +246,10 @@ namespace CubeRhythm.Application
             SetPhase(phase);
         }
 
-        /// <summary>DEC-66。離開前把破紀錄的分數留下來。開始介面與教學沒有正式的一局，不寫。</summary>
+        /// <summary>DEC-66。離開前把破紀錄的分數留下來。開始介面、起跳與教學沒有正式的一局，不寫。</summary>
         public void SaveHighScore()
         {
-            if (Phase == GamePhase.Menu || Phase == GamePhase.Tutorial)
+            if (Phase == GamePhase.Menu || Phase == GamePhase.Takeoff || Phase == GamePhase.Tutorial)
             {
                 return;
             }
@@ -240,7 +270,7 @@ namespace CubeRhythm.Application
 
         public void Pause()
         {
-            if (Phase == GamePhase.Result || Phase == GamePhase.Menu || IsPaused)
+            if (Phase == GamePhase.Result || Phase == GamePhase.Menu || Phase == GamePhase.Takeoff || IsPaused)
             {
                 return;
             }
@@ -320,7 +350,7 @@ namespace CubeRhythm.Application
 
         public void SwitchHeight()
         {
-            if (Phase == GamePhase.Result || Phase == GamePhase.Menu || IsPaused)
+            if (Phase == GamePhase.Result || Phase == GamePhase.Menu || Phase == GamePhase.Takeoff || IsPaused)
             {
                 return;
             }
@@ -335,7 +365,7 @@ namespace CubeRhythm.Application
 
         public bool TryActivateLight(LightColor color)
         {
-            if (Phase == GamePhase.Result || Phase == GamePhase.Menu || IsPaused)
+            if (Phase == GamePhase.Result || Phase == GamePhase.Menu || Phase == GamePhase.Takeoff || IsPaused)
             {
                 return false;
             }
@@ -442,6 +472,11 @@ namespace CubeRhythm.Application
                 return 0f;
             }
 
+            if (Phase == GamePhase.Takeoff)
+            {
+                return StepTakeoff();
+            }
+
             if (Phase == GamePhase.Tutorial)
             {
                 return StepTutorial();
@@ -509,6 +544,7 @@ namespace CubeRhythm.Application
             if (outcome.MobsKilled > 0)
             {
                 Score.AddKill(outcome.MobsKilled * GameBalance.MobKillScore);
+                Life.CountMobKills(outcome.MobsKilled);
                 SoundCued?.Invoke(MobKillCue);
             }
 
@@ -632,7 +668,13 @@ namespace CubeRhythm.Application
         public event Action TutorialChanged;
         public event Action<SoundCue> SoundCued;
         public float ResumeCountdownRemaining => _sim != null ? _sim.ResumeCountdownRemaining : 0f;
-        /// <summary>本渲染幀補間後的世界位移像素，供地面捲動（DEC-64）。</summary>
+        /// <summary>FR-16。起跳進度 0 到 1，供背景的大屋頂。</summary>
+        public float TakeoffProgress => _sim != null ? _sim.TakeoffProgress(_clock.Alpha) : 0f;
+        /// <summary>FR-18。陣亡墜落還在演，結束畫面要等它。</summary>
+        public bool PlayerFalling => player != null && player.IsFalling;
+        /// <summary>目前世界速度（BOSS 期間是凍結速度），供氣流線。</summary>
+        public float WorldSpeed => _sim != null ? _sim.Speed.CurrentSpeed : GameBalance.SpeedInitial;
+        /// <summary>本渲染幀補間後的世界位移像素，供背景捲動（DEC-64）。</summary>
         public event Action<float> WorldScrolled;
 
         public void Configure(PlayfieldLayout playfield, Camera camera, PlayerMotor playerMotor, MobEnemy mobTemplate, Transform mobParent, BossView boss)
@@ -674,6 +716,10 @@ namespace CubeRhythm.Application
             _sim.Score.ScoreChanged += total => ScoreChanged?.Invoke(total);
             _sim.Life.LivesChanged += lives => LivesChanged?.Invoke(lives);
             _sim.Life.Died += () => Died?.Invoke();
+            _sim.Life.Healed += () =>
+            {
+                if (player != null) player.PlayHeal();
+            };
             _sim.PhaseChanged += phase => PhaseChanged?.Invoke(phase);
             _sim.SoundCued += cue => SoundCued?.Invoke(cue);
             _sim.TutorialChanged += () => TutorialChanged?.Invoke();
@@ -692,6 +738,11 @@ namespace CubeRhythm.Application
             if (_sim == null)
             {
                 EnsureSimulation();
+            }
+
+            if (player != null && !_sim.IsPaused)
+            {
+                player.Animate(Time.deltaTime);
             }
 
             if (_sim.ResumeCountdownRemaining > 0f)
@@ -731,6 +782,7 @@ namespace CubeRhythm.Application
             }
 
             _sim.ReturnToMenu();
+            ResetViews();
         }
 
         private void SaveHighScore()
@@ -783,24 +835,36 @@ namespace CubeRhythm.Application
 
         public void StartNew()
         {
-            Begin(_sim.StartNew);
+            Begin(sim => sim.StartNew());
         }
 
-        public void StartTutorial()
+        public void StartTakeoff(bool tutorial)
         {
-            Begin(_sim.StartTutorial);
+            Begin(sim => sim.StartTakeoff(tutorial));
         }
 
-        private void Begin(Action start)
+        private void Begin(Action<GameSimulation> start)
         {
+            EnsureSimulation();
             _clock.Reset();
             _scroll.Reset();
             ApplyCameraEdges();
-            start();
+            start(_sim);
+            ResetViews();
+        }
+
+        /// <summary>清掉上一局的敵人與特效，主角回到這個階段的位置。</summary>
+        private void ResetViews()
+        {
             ClearMobViews();
             if (bossView != null)
             {
                 bossView.Hide();
+            }
+
+            if (player != null)
+            {
+                player.StopEffects();
             }
 
             SyncPlayer();
@@ -828,6 +892,11 @@ namespace CubeRhythm.Application
             // 進入 Result 後不再有下一步，直接畫到最後結算的位置。
             float alpha = _sim.Phase == GamePhase.Result ? 1f : _clock.Alpha;
             SyncViews(alpha);
+            if (_sim.Phase == GamePhase.Result && player != null)
+            {
+                player.PlayFall();
+            }
+
             float scrolled = _scroll.Consume(alpha);
             if (scrolled > 0f)
             {
@@ -842,8 +911,18 @@ namespace CubeRhythm.Application
                 EnsureSimulation();
             }
 
+            Lane before = _sim.Height.Lane;
             _sim.SwitchHeight();
+            if (_sim.Height.Lane == before)
+            {
+                return;
+            }
+
             SyncPlayer();
+            if (player != null)
+            {
+                player.PlayTeleport(new Vector2(layout.playerX, layout.LaneY(before)));
+            }
         }
 
         public bool TryActivateLight(LightColor color)
@@ -890,7 +969,11 @@ namespace CubeRhythm.Application
                 return;
             }
 
-            player.Apply(new Vector2(layout.playerX, layout.LaneY(_sim.Height.Lane)), _sim.Light.Color);
+            bool onRoof = _sim.Phase == GamePhase.Menu;
+            float y = onRoof ? layout.roofY
+                : _sim.Phase == GamePhase.Takeoff ? layout.TakeoffY(TakeoffProgress)
+                : layout.LaneY(_sim.Height.Lane);
+            player.Apply(new Vector2(layout.playerX, y), _sim.Light, onRoof);
         }
 
         private void SyncMobs(float alpha)

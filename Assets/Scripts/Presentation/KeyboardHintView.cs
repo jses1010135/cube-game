@@ -85,8 +85,9 @@ namespace CubeRhythm.Presentation
 
         private void RefreshKeyLabels()
         {
-            SetBlockLabel("RedHint", ColorKeySettings.RedHint());
-            SetBlockLabel("GreenHint", ColorKeySettings.GreenHint());
+            SetBlockLabel("LeftHint", ColorKeySettings.Hint(PadKey.SwitchHeight));
+            SetBlockLabel("RedHint", ColorKeySettings.Hint(PadKey.Red));
+            SetBlockLabel("GreenHint", ColorKeySettings.Hint(PadKey.Green));
         }
 
         private void SetBlockLabel(string blockName, string value)

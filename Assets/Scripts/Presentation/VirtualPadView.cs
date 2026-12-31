@@ -103,6 +103,7 @@ namespace CubeRhythm.Presentation
             if (_switchTrigger != null) _switchTrigger.Pressed += OnSwitchHeight;
             if (_redTrigger != null) _redTrigger.Pressed += OnRed;
             if (_greenTrigger != null) _greenTrigger.Pressed += OnGreen;
+            PadLayoutSettings.Changed += PlaceKeys;
             if (session != null)
             {
                 session.PhaseChanged += OnPhaseChanged;
@@ -115,6 +116,7 @@ namespace CubeRhythm.Presentation
             if (_switchTrigger != null) _switchTrigger.Pressed -= OnSwitchHeight;
             if (_redTrigger != null) _redTrigger.Pressed -= OnRed;
             if (_greenTrigger != null) _greenTrigger.Pressed -= OnGreen;
+            PadLayoutSettings.Changed -= PlaceKeys;
             if (session != null)
             {
                 session.PhaseChanged -= OnPhaseChanged;

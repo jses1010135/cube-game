@@ -1,4 +1,5 @@
 using CubeRhythm.Contracts;
+using UnityEngine;
 
 namespace CubeRhythm.Application
 {
@@ -7,11 +8,19 @@ namespace CubeRhythm.Application
     {
         public LightColor Color { get; private set; } = LightColor.None;
         public int FramesRemaining { get; private set; }
+        private int _slashCount;
+
+        /// <summary>FR-17、DEC-77。目前（或上一次）的揮砍動作。只供畫面。</summary>
+        public SlashMotion Motion => (SlashMotion)(Mathf.Max(0, _slashCount - 1) % 3);
+
+        /// <summary>揮砍動畫格 0～4，每格 3 個模擬步。無燈時沒有意義。</summary>
+        public int AnimationFrame => (GameBalance.LightSimFrames - FramesRemaining) / 3;
 
         public void Reset()
         {
             Color = LightColor.None;
             FramesRemaining = 0;
+            _slashCount = 0;
         }
 
         /// <summary>只在無燈時接受。成功時剩餘幀數設為 GameBalance.LightSimFrames。</summary>
@@ -24,6 +33,7 @@ namespace CubeRhythm.Application
 
             Color = color;
             FramesRemaining = GameBalance.LightSimFrames;
+            _slashCount++;
             return true;
         }
 

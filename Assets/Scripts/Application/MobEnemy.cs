@@ -32,67 +32,29 @@ namespace CubeRhythm.Application
     /// <summary>C-07。小怪視圖：外形、顏色、朝向。不計算規則。</summary>
     public sealed class MobEnemy : MonoBehaviour
     {
-        [SerializeField] private SpriteRenderer outline;
-        [SerializeField] private SpriteRenderer fill;
-        [SerializeField] private Sprite triangleSprite;
-        [SerializeField] private Sprite circleSprite;
-        [SerializeField] private Sprite rectSprite;
+        [SerializeField] private SpriteRenderer body;
+        /// <summary>外形 × 紅綠，共 6 張。顏色畫在圖裡（DEC-74）。</summary>
+        [SerializeField] private Sprite[] sprites;
 
         public int BoundId { get; private set; }
 
-        public void Configure(SpriteRenderer outlineRenderer, SpriteRenderer fillRenderer, Sprite triangle, Sprite circle, Sprite rect)
+        public void Configure(SpriteRenderer bodyRenderer, Sprite[] shapeColorSprites)
         {
-            outline = outlineRenderer;
-            fill = fillRenderer;
-            triangleSprite = triangle;
-            circleSprite = circle;
-            rectSprite = rect;
+            body = bodyRenderer;
+            sprites = shapeColorSprites;
         }
 
         public void Bind(MobState state)
         {
             BoundId = state.Id;
-            Sprite sprite = SpriteFor(state.Shape);
-            if (outline != null)
-            {
-                outline.sprite = sprite;
-                outline.color = Palette.Of(state.Color);
-            }
-
-            if (fill != null)
-            {
-                fill.sprite = sprite;
-                fill.color = Palette.Of(state.Color);
-            }
+            body.sprite = sprites[(int)state.Shape * 2 + (state.Color == LightColor.Green ? 1 : 0)];
         }
 
         public void Apply(MobState state, float laneY, float alpha)
         {
             transform.position = new Vector3(state.RenderX(alpha), laneY, 0f);
-            // 三角貼圖的尖端預設朝左（朝主角）。朝右走時水平翻轉。
-            bool faceRight = state.Heading == MobHeading.Right;
-            if (outline != null)
-            {
-                outline.flipX = faceRight;
-            }
-
-            if (fill != null)
-            {
-                fill.flipX = faceRight;
-            }
-        }
-
-        private Sprite SpriteFor(EnemyShape shape)
-        {
-            switch (shape)
-            {
-                case EnemyShape.Triangle:
-                    return triangleSprite;
-                case EnemyShape.Circle:
-                    return circleSprite;
-                default:
-                    return rectSprite;
-            }
+            // 圖預設朝左（朝主角）。朝右走時水平翻轉。
+            body.flipX = state.Heading == MobHeading.Right;
         }
     }
 }

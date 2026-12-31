@@ -10,38 +10,41 @@ namespace CubeRhythm.Tests
         [Test]
         public void AT_A106_PlayerMotor_SlashFollowsLight()
         {
-            var root = new GameObject("Player");
+            PlayerMotor motor = PlayerFactory.New(out PlayerFactory.Renderers views);
             try
             {
-                var motor = root.AddComponent<PlayerMotor>();
-                SpriteRenderer blade = AddRenderer(root, "Blade");
-                SpriteRenderer slash = AddRenderer(root, "Slash");
-                motor.Configure(blade, slash);
-
-                foreach (LightColor light in new[] { LightColor.Red, LightColor.Green })
+                foreach (LightColor color in new[] { LightColor.Red, LightColor.Green })
                 {
-                    motor.Apply(new Vector2(-230f, 50f), light);
-                    Assert.IsTrue(slash.enabled);
-                    Assert.AreEqual(Palette.Of(light), slash.color);
-                    Assert.AreEqual(Palette.Of(light), blade.color);
+                    var light = new LightSignalController();
+                    light.TryActivateLight(color);
+                    motor.Apply(new Vector2(-230f, 50f), light, false);
+                    Assert.IsTrue(views.Slash.enabled);
+                    Assert.AreEqual("slash_" + color + "_Down_0", views.Slash.sprite.name);
+                    Assert.AreEqual("swing_" + color + "_Down_0", views.Body.sprite.name);
+
+                    // 第 1 格起換收尾姿勢；下一刀換動作。
+                    for (int i = 0; i < 14; i++) light.DecayOneStep();
+                    motor.Apply(new Vector2(-230f, 50f), light, false);
+                    Assert.AreEqual("slash_" + color + "_Down_4", views.Slash.sprite.name);
+                    Assert.AreEqual("swing_" + color + "_Down_1", views.Body.sprite.name);
+                    light.DecayOneStep();
+                    light.TryActivateLight(color);
+                    motor.Apply(new Vector2(-230f, 50f), light, false);
+                    Assert.AreEqual("slash_" + color + "_Up_0", views.Slash.sprite.name);
                 }
 
-                motor.Apply(new Vector2(-230f, -90f), LightColor.None);
-                Assert.IsFalse(slash.enabled);
-                Assert.AreEqual(Palette.PlayerFill, blade.color);
-                Assert.AreEqual(new Vector3(-230f, -90f, 0f), root.transform.position);
+                motor.Apply(new Vector2(-230f, -90f), new LightSignalController(), false);
+                Assert.IsFalse(views.Slash.enabled);
+                StringAssert.StartsWith("air", views.Body.sprite.name);
+                Assert.AreEqual(new Vector3(-230f, -90f, 0f), motor.transform.position);
+
+                motor.Apply(new Vector2(-230f, -72f), new LightSignalController(), true);
+                StringAssert.StartsWith("idle", views.Body.sprite.name);
             }
             finally
             {
-                Object.DestroyImmediate(root);
+                Object.DestroyImmediate(motor.gameObject);
             }
-        }
-
-        private static SpriteRenderer AddRenderer(GameObject root, string name)
-        {
-            var child = new GameObject(name);
-            child.transform.SetParent(root.transform, false);
-            return child.AddComponent<SpriteRenderer>();
         }
     }
 }

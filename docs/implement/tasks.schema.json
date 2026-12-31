@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "cube-rhythm/tasks.schema.json",
-  "title": "方塊節奏遊戲　任務清單",
+  "title": "飛行武士　任務清單",
   "description": "tasks.json 的格式。狀態不存在這裡，由 progress.py 依測試結果、產出檔與手動驗收紀錄算出。",
   "type": "object",
   "properties": {

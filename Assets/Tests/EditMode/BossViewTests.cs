@@ -17,16 +17,13 @@ namespace CubeRhythm.Tests
             try
             {
                 var view = root.AddComponent<BossView>();
-                var outline = new GameObject("Outline").AddComponent<SpriteRenderer>();
-                var fill = new GameObject("Fill").AddComponent<SpriteRenderer>();
-                outline.transform.SetParent(root.transform, false);
-                fill.transform.SetParent(root.transform, false);
-                view.Configure(outline, fill, null, null, null);
+                var body = root.AddComponent<SpriteRenderer>();
+                view.Configure(body, PlayerFactory.Frames("boss", 9));
 
                 view.Apply(new BossRuntime { Id = 1, TelegraphColor = LightColor.Green, Motion = motion }, 50f, 1f);
 
-                Assert.AreEqual(showsColor ? Palette.Green : Palette.NeutralStroke, outline.color);
-                Assert.AreEqual(showsColor ? Palette.Green : Palette.EnemyFill, fill.color);
+                // 每種外形 3 張：灰、紅、綠。預設外形是第一種。
+                Assert.AreEqual(showsColor ? "boss_2" : "boss_0", body.sprite.name);
             }
             finally
             {

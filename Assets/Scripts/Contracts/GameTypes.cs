@@ -8,7 +8,17 @@ namespace CubeRhythm.Contracts
         Result = 2,
         Menu = 3,
         /// <summary>首次遊玩教學（FR-13）。不累加距離、不扣命、不寫最高分。</summary>
-        Tutorial = 4
+        Tutorial = 4,
+        /// <summary>從屋頂起跳（FR-16、DEC-76）。不累加距離、不加速、不收輸入。</summary>
+        Takeoff = 5
+    }
+
+    /// <summary>FR-17。揮砍的三種動作，依序輪換。</summary>
+    public enum SlashMotion
+    {
+        Down,
+        Up,
+        Side
     }
 
     /// <summary>FR-13。教學目前要玩家做的事。</summary>

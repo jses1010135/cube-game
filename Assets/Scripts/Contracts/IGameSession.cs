@@ -9,8 +9,8 @@ namespace CubeRhythm.Contracts
         bool IsPaused { get; }
         event Action<bool> PauseChanged;
         void StartNew();
-        /// <summary>FR-13。進入教學；完成後由介面呼叫 StartNew 開始正式對局。</summary>
-        void StartTutorial();
+        /// <summary>FR-16。從屋頂起跳，結束後進入教學（FR-13）或正式對局。教學完成後由介面呼叫 StartNew。</summary>
+        void StartTakeoff(bool tutorial);
         /// <summary>先存最高分（只在破紀錄時寫入），再回到開始介面。</summary>
         void ReturnToMenu();
         /// <summary>只應由 GameSessionController.Update 呼叫。</summary>

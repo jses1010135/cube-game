@@ -5,7 +5,7 @@ using UnityEngine;
 namespace CubeRhythm.Presentation
 {
     /// <summary>
-    /// C-13。空白換高、顏色鍵紅／綠、Esc 暫停（DEC-53、DEC-58）。只在 Editor 與桌面啟用；按住不連續觸發；
+    /// C-13。換高、紅、綠用設定的按鍵，Esc 暫停（DEC-53、DEC-81）。只在 Editor 與桌面啟用；按住不連續觸發；
     /// 同一幀紅鍵與綠鍵都按下時先紅（DEC-14、DEC-15）。暫停時換高與出燈會被忽略。
     /// </summary>
     [DefaultExecutionOrder(0)]
@@ -32,25 +32,30 @@ namespace CubeRhythm.Presentation
                 return;
             }
 
-            if (Input.GetKeyDown(KeyCode.Space))
+            if (Input.GetKeyDown(ColorKeySettings.KeyOf(PadKey.SwitchHeight)))
             {
                 session.SwitchHeight();
             }
 
-            KeyCode redKey = ColorKeySettings.Current == ColorKeyScheme.AD ? KeyCode.A : KeyCode.LeftArrow;
-            KeyCode greenKey = ColorKeySettings.Current == ColorKeyScheme.AD ? KeyCode.D : KeyCode.RightArrow;
-            if (Input.GetKeyDown(redKey))
+            if (Input.GetKeyDown(ColorKeySettings.KeyOf(PadKey.Red)))
             {
                 session.TryActivateLight(LightColor.Red);
             }
 
-            if (Input.GetKeyDown(greenKey))
+            if (Input.GetKeyDown(ColorKeySettings.KeyOf(PadKey.Green)))
             {
                 session.TryActivateLight(LightColor.Green);
             }
 
             if (Input.GetKeyDown(KeyCode.Escape))
             {
+                // 設定頁開著時 Esc 是返回上一層，不能直接恢復對局。
+                var menu = FindAnyObjectByType<StartMenuView>();
+                if (menu != null && menu.Back())
+                {
+                    return;
+                }
+
                 if (session.ResumeCountdownRemaining > 0f)
                 {
                     return;

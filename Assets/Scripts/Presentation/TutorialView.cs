@@ -13,9 +13,11 @@ namespace CubeRhythm.Presentation
     {
         public const string PrefsKey = "cube_rhythm_tutorial_done";
         public const string ScoreRules =
-            "每前進 10 公尺　+1 分\n擊敗小怪　+1 分\n擊敗 BOSS　+5 分（每 1 公里出現一隻，期間距離不計分）\n\n沒擋住會扣 1 命，共 3 命；站在不同高度可以閃過，但不得分";
+            "每前進 10 公尺　+1 分\n擊敗小怪　+1 分\n擊敗 BOSS　+5 分\n每 1 公里出現一隻 BOSS，期間距離不計分\n\n沒擋住會扣 1 命，每擊敗 2 隻小怪回 1 命\n站在不同高度可以閃過，但不得分";
 
-        private const float FrameWidth = 5f;
+        /// <summary>橫幅裡一行文字的寬度。超過會折行蓋到下一行。</summary>
+        public const float TextWidth = 590f;
+        private const float FrameWidth = 6f;
 
         // 0～3 是鍵四周的暗幕，4～7 是亮框；順序都是左、右、下、上。
         private readonly Image[] _spotlight = new Image[8];
@@ -54,7 +56,7 @@ namespace CubeRhythm.Presentation
                 return web ? "請把手機橫放，用兩手拇指操作" : "用兩手拇指操作；按鍵位置可在設定調整";
             }
 
-            return web ? "按鍵沒反應時，先點一下遊戲畫面" : "顏色鍵可在設定換成 A／D 或 ← →；Esc 暫停";
+            return web ? "按鍵沒反應時，先點一下遊戲畫面" : "按鍵可在設定更改；Esc 暫停";
         }
 
         private static string KeyLabel(PadKey key, bool touch)
@@ -98,23 +100,22 @@ namespace CubeRhythm.Presentation
             Image banner = AddImage("Banner", new Color(0.09f, 0.09f, 0.11f, 0.94f));
             _banner = banner.gameObject;
             Place(banner.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -92f), new Vector2(600f, 64f));
-            _message = AddText(banner.rectTransform, font, 20, Palette.HudText, new Vector2(0f, 12f));
-            _tip = AddText(banner.rectTransform, font, 14, Palette.HudMuted, new Vector2(0f, -16f));
+            _message = AddText(banner.rectTransform, font, 24, Palette.HudText, new Vector2(0f, 14f));
+            _tip = AddText(banner.rectTransform, font, 24, Palette.HudMuted, new Vector2(0f, -14f));
 
             Image keycap = AddImage("Keycap", Palette.HudText);
             _keycap = keycap.gameObject;
-            Place(keycap.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 66f), new Vector2(150f, 72f));
-            _keycapLabel = AddText(keycap.rectTransform, font, 32, Palette.CameraClear, Vector2.zero);
+            Place(keycap.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 66f), new Vector2(180f, 72f));
+            _keycapLabel = AddText(keycap.rectTransform, font, 48, Palette.CameraClear, Vector2.zero);
 
             _score.transform.SetAsLastSibling();
         }
 
-        /// <summary>進入教學。面板平常關著，不收事件。</summary>
-        public void Begin(GameSessionController session)
+        /// <summary>起跳結束、進入 Tutorial 階段時由 StartMenuView 呼叫。面板平常關著，不收事件。</summary>
+        public void Show(GameSessionController session)
         {
             _session = session;
             gameObject.SetActive(true);
-            session.StartTutorial();
             Refresh();
         }
 
@@ -256,7 +257,7 @@ namespace CubeRhythm.Presentation
             var go = new GameObject("Text", typeof(RectTransform));
             var rt = go.GetComponent<RectTransform>();
             rt.SetParent(parent, false);
-            Place(rt, new Vector2(0.5f, 0.5f), position, new Vector2(590f, 48f));
+            Place(rt, new Vector2(0.5f, 0.5f), position, new Vector2(TextWidth, 64f));
             var text = go.AddComponent<Text>();
             text.font = font;
             text.fontSize = size;

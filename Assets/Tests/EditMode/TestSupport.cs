@@ -83,4 +83,73 @@ namespace CubeRhythm.Tests
             return sim.Spawner.SpawnDefined(new MobState { Lane = lane, Color = color, X = x, Heading = heading, Hp = GameBalance.MobHp });
         }
     }
+
+    /// <summary>每張圖都有名字的主角，測試只看換上哪一張。</summary>
+    public static class PlayerFactory
+    {
+        public struct Renderers
+        {
+            public SpriteRenderer Body;
+            public SpriteRenderer Slash;
+            public SpriteRenderer Ghost;
+            public SpriteRenderer Flash;
+            public SpriteRenderer Heal;
+        }
+
+        public static PlayerMotor New(out Renderers views)
+        {
+            var root = new GameObject("Player");
+            views = new Renderers
+            {
+                Body = Child(root, "Body"),
+                Slash = Child(root, "Slash"),
+                Ghost = Child(root, "Ghost"),
+                Flash = Child(root, "Flash"),
+                Heal = Child(root, "Heal")
+            };
+            var swing = new List<Sprite>();
+            var slash = new List<Sprite>();
+            foreach (string color in new[] { "Red", "Green" })
+            {
+                foreach (string motion in new[] { "Down", "Up", "Side" })
+                {
+                    swing.AddRange(Frames("swing_" + color + "_" + motion, 2));
+                    slash.AddRange(Frames("slash_" + color + "_" + motion, 5));
+                }
+            }
+
+            var motor = root.AddComponent<PlayerMotor>();
+            motor.Configure(views.Body, views.Slash, views.Ghost, views.Flash, views.Heal, new PlayerArt
+            {
+                idle = Frames("idle", 4),
+                air = Frames("air", 4),
+                swing = swing.ToArray(),
+                slash = slash.ToArray(),
+                fall = Frames("fall", 8),
+                ghost = Frames("ghost", 3),
+                flash = Frames("flash", 3),
+                heal = Frames("heal", 7)
+            });
+            return motor;
+        }
+
+        public static Sprite[] Frames(string name, int count)
+        {
+            var frames = new Sprite[count];
+            for (int i = 0; i < count; i++)
+            {
+                frames[i] = Sprite.Create(Texture2D.whiteTexture, new Rect(0f, 0f, 1f, 1f), Vector2.zero);
+                frames[i].name = name + "_" + i;
+            }
+
+            return frames;
+        }
+
+        private static SpriteRenderer Child(GameObject root, string name)
+        {
+            var child = new GameObject(name);
+            child.transform.SetParent(root.transform, false);
+            return child.AddComponent<SpriteRenderer>();
+        }
+    }
 }

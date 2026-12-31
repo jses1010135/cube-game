@@ -32,6 +32,10 @@
     {
       "id": "P7",
       "name": "總驗收"
+    },
+    {
+      "id": "P8",
+      "name": "像素風改版"
     }
   ],
   "tasks": [
@@ -905,10 +909,9 @@
       "outputs": [
         "Assets/Scripts/Application/PlayerMotor.cs",
         "Assets/Tests/EditMode/PlayerMotorTests.cs",
-        "Assets/Art/Generated/ronin.png",
-        "Assets/Art/Generated/blade.png",
-        "Assets/Art/Generated/slash.png",
-        "Assets/Art/Generated/lantern.png"
+        "Assets/Art/Pixel/ronin_idle_0.png",
+        "Assets/Art/Pixel/slash_down_red_0.png",
+        "Assets/Art/Pixel/lantern_red.png"
       ],
       "manualResults": [
         {
@@ -921,7 +924,8 @@
       "log": [
         "2026-12-30 使用者選定「浪人對妖怪」（DEC-70）。先做主角與提燈妖，其餘角色等使用者看過再畫。",
         "2026-12-30 程式、圖、預製物與場景完成。在專案副本以 6000.7.1f1 批次模式執行 `BuildAll` 與 Edit Mode 測試，102/102 通過，AT-A106 通過。待使用者看過（AT-M22）。",
-        "2026-12-30 使用者回報 AT-M22 通過，已記入 `manualResults`。"
+        "2026-12-30 使用者回報 AT-M22 通過，已記入 `manualResults`。",
+        "2026-12-31 產出檔已由像素風改版（T-P8-01、T-P8-03）取代，`outputs` 改指向新檔。"
       ]
     },
     {
@@ -947,11 +951,11 @@
       "outputs": [
         "Assets/Scripts/Application/BossView.cs",
         "Assets/Tests/EditMode/BossViewTests.cs",
-        "Assets/Art/Generated/umbrella.png",
-        "Assets/Art/Generated/wall.png",
-        "Assets/Art/Generated/wheel.png",
-        "Assets/Art/Generated/tengu.png",
-        "Assets/Art/Generated/skeleton.png"
+        "Assets/Art/Pixel/umbrella_red.png",
+        "Assets/Art/Pixel/wall_red.png",
+        "Assets/Art/Pixel/wheel_red.png",
+        "Assets/Art/Pixel/tengu_red.png",
+        "Assets/Art/Pixel/skeleton_red.png"
       ],
       "manualResults": [
         {
@@ -963,7 +967,8 @@
       ],
       "log": [
         "2026-12-30 使用者看過浪人與提燈妖的截圖，同意畫其餘角色。唐傘妖、塗壁、輪入道、大天狗、骸骨武者完成，並拿掉 BOSS 內燈。在專案副本以 6000.7.1f1 批次模式執行 `BuildAll` 與 Edit Mode 測試，106/106 通過。待使用者試玩（AT-M23）。",
-        "2026-12-30 使用者回報 AT-M23 通過，已記入 `manualResults`。"
+        "2026-12-30 使用者回報 AT-M23 通過，已記入 `manualResults`。",
+        "2026-12-31 產出檔已由像素風改版（T-P8-01、T-P8-03）取代，`outputs` 改指向新檔。"
       ]
     },
     {
@@ -1305,7 +1310,7 @@
       ],
       "outputs": [
         "Assets/Scripts/Presentation/UiFont.cs",
-        "Assets/Resources/Fonts/NotoSansTC-Regular.otf",
+        "Assets/Resources/Fonts/Cubic_11.ttf",
         "Assets/Tests/EditMode/UiFontTests.cs"
       ],
       "manualResults": [
@@ -1320,7 +1325,8 @@
         "2026-12-05 WebGL 版中文空白，改打包 Noto Sans TC 並統一用 `UiFont.Get()`（DEC-63）；`BuildWebGL` 改輸出 `docs/page/main`。Unity 編輯器開著，批次模式不能跑，待重建場景、WebGL 與測試。",
         "2026-12-05 使用者在編輯器重建場景與 WebGL，推上 GitHub Pages（`main.data` 含字型，16.5 MB）。AT-A93 未跑、AT-M16 待使用者在瀏覽器確認。",
         "2026-12-23 AT-A93 在 Unity Test Runner 通過。AT-M16 待使用者在瀏覽器確認。",
-        "2026-12-23 使用者回報手動驗收全部通過，已記入 `manualResults`。"
+        "2026-12-23 使用者回報手動驗收全部通過，已記入 `manualResults`。",
+        "2026-12-31 字型由 T-P8-05 換成俐方體 11 號，`outputs` 改指向新檔。"
       ]
     },
     {
@@ -1800,6 +1806,374 @@
       "log": [
         "2026-12-23 使用者回報手動驗收全部通過，已記入 `manualResults`。",
         "2026-12-30 使用者以 6000.7.1f1 建置 Android 版 `main/cubegameM.apk`（arm64，最低 Android 8.0，測試簽章），已提交。檢查過 APK 內容完整、Unity 版本與套件資訊；尚未在實機或模擬器執行。"
+      ]
+    },
+    {
+      "id": "T-P8-01",
+      "title": "像素圖與匯入",
+      "phase": "P8",
+      "dependsOn": [
+        "T-P5-08"
+      ],
+      "spec": [
+        "§6.9",
+        "FR-15",
+        "NFR-05"
+      ],
+      "decisions": [
+        "DEC-74"
+      ],
+      "cases": [
+        "AT-A119",
+        "AT-M27"
+      ],
+      "outputs": [
+        "Assets/Tests/EditMode/PixelArtTests.cs",
+        "Assets/Art/Pixel/ronin_idle_0.png",
+        "Assets/Art/Pixel/lantern_red.png",
+        "Assets/Art/Pixel/umbrella_red.png",
+        "Assets/Art/Pixel/wall_red.png",
+        "Assets/Art/Pixel/wheel_red.png",
+        "Assets/Art/Pixel/tengu_red.png",
+        "Assets/Art/Pixel/skeleton_red.png"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-12-31 規格完成（系統規格書 4.0），程式尚未開始。",
+        "2026-12-31 圖由 `docs/implement/art/export.py` 產生，大天狗與骸骨武者已補畫；小怪與 BOSS 改為單一 renderer 換圖；刪除 `Assets/Art/Generated`。在專案副本以 6000.7.1f1 批次模式執行 `BuildAll` 與 Edit Mode 測試，135/135 通過；網頁版在內建瀏覽器實玩檢查（桌面 960×540、手機 760×352）。待使用者看畫面（AT-M27）。"
+      ]
+    },
+    {
+      "id": "T-P8-02",
+      "title": "起跳與開始介面",
+      "phase": "P8",
+      "dependsOn": [
+        "T-P4-04",
+        "T-P6-13",
+        "T-P8-01"
+      ],
+      "spec": [
+        "§6.11",
+        "§7.1",
+        "FR-12",
+        "FR-16"
+      ],
+      "decisions": [
+        "DEC-76"
+      ],
+      "layout": "第 11 節",
+      "cases": [
+        "AT-A120",
+        "AT-A121",
+        "AT-A122",
+        "AT-A123"
+      ],
+      "outputs": [
+        "Assets/Tests/EditMode/TakeoffTests.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-12-31 規格完成（系統規格書 4.0），程式尚未開始。",
+        "2026-12-31 完成 `Takeoff`、按任意處開始、設定鈕移左上、退出遊戲移到設定頁。在專案副本以 6000.7.1f1 批次模式執行 `BuildAll` 與 Edit Mode 測試，135/135 通過；網頁版在內建瀏覽器實玩檢查（桌面 960×540、手機 760×352）。Esc 不會開始、設定鈕不會誤開始、返回後不會自己開始。"
+      ]
+    },
+    {
+      "id": "T-P8-03",
+      "title": "天守閣場景與日夜",
+      "phase": "P8",
+      "dependsOn": [
+        "T-P5-06",
+        "T-P8-01",
+        "T-P8-02"
+      ],
+      "spec": [
+        "§6.10",
+        "FR-15"
+      ],
+      "decisions": [
+        "DEC-75"
+      ],
+      "cases": [
+        "AT-A124",
+        "AT-A125",
+        "AT-A126",
+        "AT-A127",
+        "AT-M28",
+        "AT-M29"
+      ],
+      "outputs": [
+        "Assets/Scripts/Presentation/SceneryView.cs",
+        "Assets/Tests/EditMode/SceneryTests.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-12-31 規格完成（系統規格書 4.0），程式尚未開始。",
+        "2026-12-31 完成 `SceneryView`，刪除 `GroundView`。氣流線在開始介面不畫、起跳時淡入（規格補上）。在專案副本以 6000.7.1f1 批次模式執行 `BuildAll` 與 Edit Mode 測試，135/135 通過；網頁版在內建瀏覽器實玩檢查（桌面 960×540、手機 760×352）。自動操作玩到擊敗第一隻 BOSS，日夜切換正常、無接縫。待使用者試玩（AT-M28、AT-M29）。"
+      ]
+    },
+    {
+      "id": "T-P8-04",
+      "title": "揮砍、刀光與傳送",
+      "phase": "P8",
+      "dependsOn": [
+        "T-P8-01"
+      ],
+      "spec": [
+        "§6.12",
+        "FR-17"
+      ],
+      "decisions": [
+        "DEC-77"
+      ],
+      "cases": [
+        "AT-A106",
+        "AT-A107",
+        "AT-A128",
+        "AT-A129",
+        "AT-A130",
+        "AT-M30"
+      ],
+      "outputs": [
+        "Assets/Tests/EditMode/SlashMotionTests.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-12-31 規格完成（系統規格書 4.0），程式尚未開始。",
+        "2026-12-31 完成三種揮砍、刀光殘影與傳送特效。AT-A106、AT-A107 改為檢查換上的圖。在專案副本以 6000.7.1f1 批次模式執行 `BuildAll` 與 Edit Mode 測試，135/135 通過；網頁版在內建瀏覽器實玩檢查（桌面 960×540、手機 760×352）。待使用者試玩（AT-M30）。"
+      ]
+    },
+    {
+      "id": "T-P8-05",
+      "title": "像素字型與介面",
+      "phase": "P8",
+      "dependsOn": [
+        "T-P8-03"
+      ],
+      "spec": [
+        "§6.9",
+        "FR-15",
+        "NFR-05"
+      ],
+      "decisions": [
+        "DEC-74"
+      ],
+      "layout": "第 11 節",
+      "cases": [
+        "AT-A93",
+        "AT-M31"
+      ],
+      "outputs": [
+        "Assets/Resources/Fonts/Cubic_11.ttf",
+        "Assets/Resources/Fonts/Cubic_11-OFL.txt"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-12-31 規格完成（系統規格書 4.0），程式尚未開始。",
+        "2026-12-31 使用者同意後下載俐方體 11 號；24 級的字點剛好 2 單位。全部文字改 24／48／72 級，頂欄改三段文字與愛心，紅綠文字改較亮的顏色，刪除 Noto Sans TC。AT-A93 改為掃描全部字串。在專案副本以 6000.7.1f1 批次模式執行 `BuildAll` 與 Edit Mode 測試，139/139 通過；瀏覽器桌面 960×540 與手機 760×352 看過開始、設定、按鍵調整、教學、對局、暫停與結束畫面。待使用者確認（AT-M31）。"
+      ]
+    },
+    {
+      "id": "T-P8-07",
+      "title": "陣亡時被擊落",
+      "phase": "P8",
+      "dependsOn": [
+        "T-P8-02",
+        "T-P8-04"
+      ],
+      "spec": [
+        "§6.13",
+        "FR-18"
+      ],
+      "decisions": [
+        "DEC-78"
+      ],
+      "cases": [
+        "AT-A131",
+        "AT-A132",
+        "AT-M33"
+      ],
+      "outputs": [
+        "Assets/Art/Pixel/ronin_fall_0.png",
+        "Assets/Tests/EditMode/PlayerFallTests.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-12-31 使用者要求陣亡以被擊落形式呈現。在專案副本以 6000.7.1f1 批次模式執行 `BuildAll` 與 Edit Mode 測試，135/135 通過；網頁版在內建瀏覽器實玩檢查（桌面 960×540、手機 760×352）。瀏覽器只看過下面高度的陣亡；上面高度由 AT-A131 檢查。待使用者試玩（AT-M33）。"
+      ]
+    },
+    {
+      "id": "T-P8-08",
+      "title": "回血與綠色光環",
+      "phase": "P8",
+      "dependsOn": [
+        "T-P8-04"
+      ],
+      "spec": [
+        "§5.6",
+        "§6.14",
+        "FR-19"
+      ],
+      "decisions": [
+        "DEC-79",
+        "DEC-84"
+      ],
+      "cases": [
+        "AT-A133",
+        "AT-A134",
+        "AT-A140",
+        "AT-M34"
+      ],
+      "outputs": [
+        "Assets/Art/Pixel/heal_ring_0.png",
+        "Assets/Tests/EditMode/HealTests.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-12-31 使用者要求每擊殺兩隻小怪回一格血。在專案副本以 6000.7.1f1 批次模式執行 `BuildAll` 與 Edit Mode 測試，139/139 通過；瀏覽器中被撞一次後擊殺兩隻，愛心補回、光環正常。黑夜只看過合成圖。待使用者試玩（AT-M34）。",
+        "2026-12-31 使用者回報被撞也像算進回血計數。原因是被撞前的擊殺會保留；改為扣命時歸零（DEC-84）。新增 AT-A140，修正前失敗、修正後通過；Edit Mode 145/145 通過。網頁版未重建。"
+      ]
+    },
+    {
+      "id": "T-P8-09",
+      "title": "改名為飛行武士",
+      "phase": "P8",
+      "dependsOn": [
+        "T-P8-05"
+      ],
+      "spec": [
+        "FR-12"
+      ],
+      "decisions": [
+        "DEC-80"
+      ],
+      "cases": [
+        "AT-M35"
+      ],
+      "outputs": [
+        "Assets/Scripts/Presentation/StartMenuView.cs",
+        "docs/index.html"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-12-31 使用者要求改名。在專案副本以 6000.7.1f1 批次模式執行 `BuildAll` 與 Edit Mode 測試，139/139 通過；網頁版以同一網址由舊名建置換成新名建置，音效設定保留。桌面與手機 App 的建置未做。待使用者確認（AT-M35）。"
+      ]
+    },
+    {
+      "id": "T-P8-10",
+      "title": "桌面按鍵自訂",
+      "phase": "P8",
+      "dependsOn": [
+        "T-P8-05"
+      ],
+      "spec": [
+        "§6.3",
+        "FR-12"
+      ],
+      "decisions": [
+        "DEC-81"
+      ],
+      "cases": [
+        "AT-A135",
+        "AT-A136",
+        "AT-A137",
+        "AT-M36"
+      ],
+      "outputs": [
+        "Assets/Scripts/Presentation/KeyEditorView.cs",
+        "Assets/Tests/EditMode/KeySettingsTests.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-12-31 使用者要求預設 A／D 並可自由更改。在專案副本以 6000.7.1f1 批次模式執行 `BuildAll` 與 Edit Mode 測試，143/143 通過；桌面瀏覽器實際操作：改鍵、互換、對局生效、重新載入保留、恢復預設都正常。待使用者試玩（AT-M36）。"
+      ]
+    },
+    {
+      "id": "T-P8-11",
+      "title": "結束畫面回到主畫面",
+      "phase": "P8",
+      "dependsOn": [
+        "T-P8-07"
+      ],
+      "spec": [
+        "§6.5",
+        "FR-08"
+      ],
+      "decisions": [
+        "DEC-82"
+      ],
+      "cases": [
+        "AT-A138",
+        "AT-M37"
+      ],
+      "outputs": [
+        "Assets/Scripts/Presentation/ResultView.cs",
+        "Assets/Tests/EditMode/ResultViewTests.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-12-31 使用者要求。在專案副本以 6000.7.1f1 批次模式執行 `BuildAll` 與 Edit Mode 測試，143/143 通過；桌面瀏覽器實際操作：陣亡後回到主畫面正常。BOSS 戰中陣亡未試。待使用者試玩（AT-M37）。"
+      ]
+    },
+    {
+      "id": "T-P8-12",
+      "title": "暫停介面的設定",
+      "phase": "P8",
+      "dependsOn": [
+        "T-P8-10"
+      ],
+      "spec": [
+        "§6.4",
+        "FR-10"
+      ],
+      "decisions": [
+        "DEC-83"
+      ],
+      "cases": [
+        "AT-A139",
+        "AT-M38"
+      ],
+      "outputs": [
+        "Assets/Scripts/Presentation/PauseView.cs",
+        "Assets/Tests/EditMode/PauseSettingsTests.cs"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-12-31 使用者要求暫停時也能更改按鍵與開關音效。在專案副本以 6000.7.1f1 批次模式執行 `BuildAll` 與 Edit Mode 測試，144/144 通過；瀏覽器桌面與模擬手機操作：換鍵、音效切換、拖曳虛擬鍵、Esc 逐層退回、繼續後生效。拖曳頁頂端與分數列疊字已修正。實體手機未測。待使用者試玩（AT-M38）。"
+      ]
+    },
+    {
+      "id": "T-P8-06",
+      "title": "改版總驗收與網頁版",
+      "phase": "P8",
+      "dependsOn": [
+        "T-P8-02",
+        "T-P8-03",
+        "T-P8-04",
+        "T-P8-05",
+        "T-P8-07",
+        "T-P8-08",
+        "T-P8-09",
+        "T-P8-10",
+        "T-P8-11",
+        "T-P8-12"
+      ],
+      "spec": [
+        "NFR-01",
+        "NFR-03"
+      ],
+      "decisions": [
+        "DEC-74"
+      ],
+      "cases": [
+        "AT-M32"
+      ],
+      "outputs": [
+        "docs/page/main/index.html"
+      ],
+      "manualResults": [],
+      "log": [
+        "2026-12-31 規格完成（系統規格書 4.0），程式尚未開始。",
+        "2026-12-31 03、04、05 的舊描述已同步到像素風版本；網頁畫布改為 960×540；以 6000.7.1f1 批次模式重建網頁版，Edit Mode 145/145 通過。本機用桌面與模擬手機瀏覽器各開一局正常、沒有錯誤訊息；教學沒有重走，實體手機未測。待使用者試玩（AT-M32）。"
       ]
     }
   ]

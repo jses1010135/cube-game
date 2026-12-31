@@ -5,7 +5,7 @@ using UnityEngine.UI;
 namespace CubeRhythm.Presentation
 {
     /// <summary>
-    /// C-21、FR-10。暫停面板：當前積分、繼續遊戲、退出。配色沿用結束畫面（DEC-49）。
+    /// C-21、FR-10。暫停面板：當前積分、繼續遊戲、設定、回到開始介面、退出。配色沿用結束畫面（DEC-49）。
     /// 繼續遊戲改走倒數（DEC-54）。倒數面板若沒指定，執行時會自己建一個。
     /// </summary>
     public sealed class PauseView : MonoBehaviour
@@ -16,10 +16,12 @@ namespace CubeRhythm.Presentation
         [SerializeField] private Button resumeButton;
         [SerializeField] private Button quitButton;
         [SerializeField] private Button returnToMenuButton;
+        [SerializeField] private Button settingsButton;
+        private bool _inSettings;
         [SerializeField] private GameObject countdownPanel;
         [SerializeField] private Text countdownValue;
 
-        public void Configure(GameSessionController controller, GameObject pausePanel, Text score, Button resume, Button quit, GameObject countdown = null, Text countdownText = null, Button returnToMenu = null)
+        public void Configure(GameSessionController controller, GameObject pausePanel, Text score, Button resume, Button quit, GameObject countdown = null, Text countdownText = null, Button returnToMenu = null, Button settings = null)
         {
             session = controller;
             panel = pausePanel;
@@ -29,6 +31,7 @@ namespace CubeRhythm.Presentation
             countdownPanel = countdown;
             countdownValue = countdownText;
             returnToMenuButton = returnToMenu;
+            settingsButton = settings;
         }
 
         private void Awake()
@@ -55,7 +58,7 @@ namespace CubeRhythm.Presentation
             rt.offsetMax = Vector2.zero;
             var image = root.AddComponent<Image>();
             Color backdrop = Palette.CameraClear;
-            backdrop.a = 0.94f;
+            backdrop.a = 0.75f;
             image.color = backdrop;
 
             var textGo = new GameObject("Value", typeof(RectTransform));
@@ -105,7 +108,7 @@ namespace CubeRhythm.Presentation
             textRt.offsetMax = Vector2.zero;
             var text = textGo.AddComponent<Text>();
             text.font = font;
-            text.fontSize = 16;
+            text.fontSize = 24;
             text.alignment = TextAnchor.MiddleCenter;
             text.color = Palette.RestartText;
             text.text = label;
@@ -121,6 +124,7 @@ namespace CubeRhythm.Presentation
             if (quitButton != null) quitButton.gameObject.SetActive(false); // DEC-61：瀏覽器不能結束程式
 #endif
             if (returnToMenuButton != null) returnToMenuButton.onClick.AddListener(OnReturnToMenu);
+            if (settingsButton != null) settingsButton.onClick.AddListener(OnSettings);
             if (session != null)
             {
                 session.PauseChanged += OnPauseChanged;
@@ -135,6 +139,7 @@ namespace CubeRhythm.Presentation
             if (resumeButton != null) resumeButton.onClick.RemoveListener(OnResume);
             if (quitButton != null) quitButton.onClick.RemoveListener(OnQuit);
             if (returnToMenuButton != null) returnToMenuButton.onClick.RemoveListener(OnReturnToMenu);
+            if (settingsButton != null) settingsButton.onClick.RemoveListener(OnSettings);
             if (session != null)
             {
                 session.PauseChanged -= OnPauseChanged;
@@ -165,7 +170,7 @@ namespace CubeRhythm.Presentation
         private void ApplyPanels()
         {
             bool counting = session != null && session.ResumeCountdownRemaining > 0f;
-            bool showPause = session != null && session.IsPaused && !counting;
+            bool showPause = session != null && session.IsPaused && !counting && !_inSettings;
             if (panel != null && panel.activeSelf != showPause)
             {
                 panel.SetActive(showPause);
@@ -185,6 +190,24 @@ namespace CubeRhythm.Presentation
         private void OnQuit()
         {
             session?.Quit();
+        }
+
+        /// <summary>DEC-83。設定頁的遮罩透得出後面，所以先把暫停面板收起來。</summary>
+        private void OnSettings()
+        {
+            var menu = FindAnyObjectByType<StartMenuView>();
+            if (menu == null)
+            {
+                return;
+            }
+
+            _inSettings = true;
+            ApplyPanels();
+            menu.OpenSettings(() =>
+            {
+                _inSettings = false;
+                ApplyPanels();
+            });
         }
 
         private void OnReturnToMenu()

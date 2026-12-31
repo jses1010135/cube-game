@@ -11,11 +11,13 @@ namespace CubeRhythm.Contracts
         public const float PixelsPerKilometer = 20000f;
         public const float PixelsBeforeMobsResume = 5000f;
         public const int LightSimFrames = 15;
+        public const int TakeoffSimSteps = 48; // 0.8 秒（DEC-76）
         public const float ResumeCountdownSeconds = 3f;
         public const float SpeedInitial = 6f;
         public const float SpeedMax = 13f;
         public const float SpeedAccelPerStep = 0.001f;
         public const int PlayerLives = 3;
+        public const int KillsPerHeal = 2; // 每擊殺幾隻小怪回 1 命（DEC-79）
         public const int MobHp = 1;
         public const int MobMaxAlive = 2;
         public const float MobMinGapPx = 280f;

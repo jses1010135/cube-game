@@ -26,8 +26,8 @@ namespace CubeRhythm.Presentation
         {
             _root = root;
             AddHandle(PadKey.SwitchHeight, "換高", Palette.PadStroke, Palette.HudText, font);
-            AddHandle(PadKey.Red, "紅", Palette.Red, Palette.Red, font);
-            AddHandle(PadKey.Green, "綠", Palette.Green, Palette.Green, font);
+            AddHandle(PadKey.Red, "紅", Palette.Red, Palette.RedText, font);
+            AddHandle(PadKey.Green, "綠", Palette.Green, Palette.GreenText, font);
         }
 
         public void Show()
@@ -83,7 +83,7 @@ namespace CubeRhythm.Presentation
             textRt.offsetMax = Vector2.zero;
             var text = textGo.AddComponent<Text>();
             text.font = font;
-            text.fontSize = 16;
+            text.fontSize = 24;
             text.alignment = TextAnchor.MiddleCenter;
             text.color = textColor;
             text.text = label;

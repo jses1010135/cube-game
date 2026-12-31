@@ -83,6 +83,9 @@ namespace CubeRhythm.Presentation
             return ClampCenter(key, saved, area);
         }
 
+        /// <summary>暫停中也能調整，畫面上的虛擬鍵要立刻跟著移動。</summary>
+        public static event System.Action Changed;
+
         /// <summary>三個鍵一起存，之後預設值改變也不會和自訂位置混在一起。</summary>
         public static void Save(Vector2[] centers, Vector2 canvasSize)
         {
@@ -94,6 +97,7 @@ namespace CubeRhythm.Presentation
             }
 
             PlayerPrefs.Save();
+            Changed?.Invoke();
         }
 
         public static void ResetToDefault()
@@ -105,6 +109,7 @@ namespace CubeRhythm.Presentation
             }
 
             PlayerPrefs.Save();
+            Changed?.Invoke();
         }
 
         /// <summary>整個鍵都留在範圍內。</summary>
